@@ -1,107 +1,131 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1960c6">
   <title>Nguyễn Chí Cường — Business Analyst</title>
-  <meta name="description" content="Portfolio Business Analyst của Nguyễn Chí Cường. Xem ba case study về truy xuất chuỗi lạnh Mekong Shrimp Foods, giao tác Coffee POS và dự báo ETA trong giao hàng chặng cuối.">
+  <meta name="description" content="Portfolio của Nguyễn Chí Cường về Business Analysis và Smart Logistics. Xem các dự án truy xuất chuỗi lạnh, quản lý bán hàng và dự báo ETA.">
   <meta property="og:title" content="Nguyễn Chí Cường — Business Analyst">
-  <meta property="og:description" content="Các dự án phân tích nghiệp vụ, hệ thống thông tin và Smart Logistics.">
-  <meta property="og:image" content="https://haha03092006.github.io/Dehan-Portfolio/assets/freight.webp">
+  <meta property="og:description" content="Business Analysis · Smart Logistics · Portfolio VI/EN">
+  <meta property="og:image" content="https://haha03092006.github.io/Dehan-Portfolio/assets/cover-social.webp">
   <link rel="icon" href="assets/brand.svg">
-  <link rel="preload" href="assets/inter-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/freight.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/silver.webp" as="image">
+  <link rel="preload" href="assets/harbor-water.webp" as="image">
+  <link rel="stylesheet" href="story.css?v=1">
   <script src="content.js?v=4" defer></script>
-  <script src="app.js?v=4" defer></script>
-  <script src="scene.js?v=4" defer></script>
+  <script src="silver.js?v=1" defer></script>
+  <script src="app.js?v=5" defer></script>
+  <script src="story.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects" data-en="Skip to projects">Đến dự án</a>
-  <header>
-    <div class="wrap navbar">
-      <a class="brand" href="#home" aria-label="Nguyễn Chí Cường">
-        <img src="assets/brand.svg" width="40" height="32" alt="">
-        <span>Chí Cường</span>
-      </a>
-      <nav id="nav">
-        <a href="#home" data-en="About">Giới thiệu</a>
-        <a href="#projects" data-en="Projects">Dự án</a>
-        <a href="#skills" data-en="Skills">Năng lực</a>
-      </nav>
-      <div class="actions">
-        <button class="language" type="button" id="language" aria-expanded="false" aria-controls="languages"><span data-icon="globe"></span><span id="language-code">VI</span><span data-icon="chevron"></span></button>
-        <div class="language-list" id="languages" hidden>
-          <button type="button" lang="vi" value="vi">Tiếng Việt</button>
-          <button type="button" lang="en" value="en">English</button>
-        </div>
-        <a class="button contact-button" href="#contact"><span data-en="Contact">Liên hệ</span><span data-icon="out"></span></a>
-        <button class="icon-button menu" id="menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button>
-      </div>
+  <div class="landscape" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="mist"></div>
+    <div class="harbor">
+      <div class="sun"></div>
+      <div class="tide"></div>
+      <div class="quay"></div>
+      <div class="vessel"></div>
+      <div class="swifts"><i></i><i></i><i></i></div>
+    </div>
+    <div class="shade"></div>
+  </div>
+  <header class="top">
+    <a class="brand" href="#home"><img src="assets/brand.svg" alt="" width="33" height="25">Nguyễn Chí Cường</a>
+    <nav id="nav">
+      <a href="#home" data-en="Home">Trang chủ</a>
+      <a href="#contents" data-en="Contents">Mục lục</a>
+      <a href="#projects" data-en="Projects">Dự án</a>
+      <a href="#contact" data-en="Contact">Liên hệ</a>
+      <button type="button" class="resume" data-en="Save PDF">Lưu PDF</button>
+    </nav>
+    <div class="tools">
+      <button id="language" type="button"><span class="vi">VI</span><span class="en">EN</span></button>
+      <button type="button" class="resume" data-en="Save PDF">Lưu PDF</button>
+      <button type="button" class="menu icon-button" id="menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button>
     </div>
   </header>
   <main>
-    <section id="home" class="hero">
-      <div class="wrap intro">
-        <div class="introduction">
-          <p class="availability"><i></i><span data-en="Open to internships">Sẵn sàng thực tập</span></p>
-          <h1>Nguyễn Chí Cường<span>Business Analyst</span></h1>
-          <p class="lead" data-en="I’m a third-year UTH student specialising in Smart Logistics. I map warehouse and delivery workflows and turn them into testable software requirements.">Tôi là sinh viên năm 3 tại UTH, định hướng Smart Logistics. Tôi phân tích quy trình kho vận và chuyển nhu cầu vận hành thành yêu cầu phần mềm có thể kiểm thử.</p>
-          <div class="buttons">
-            <a class="button primary" href="#projects"><span data-en="View 3 case studies">Xem 3 case study</span><span data-icon="down"></span></a>
-            <a class="button secondary resume" href="#print"><span data-icon="download"></span><span data-en="Print or save PDF">In hoặc lưu PDF</span></a>
-          </div>
-        </div>
-        <div class="illustration" id="fleet">
-          <div class="model-stage">
-            <img src="assets/freight.webp" alt="" fetchpriority="high" width="1440" height="936">
-          </div>
-          <div class="model-controls" hidden>
-            <button type="button" class="spin-left"><span data-icon="left"></span></button>
-            <button type="button" class="spin-home"><span data-icon="orbit"></span><span data-en="Drag to rotate">Kéo để xoay</span></button>
-            <button type="button" class="spin-right"><span data-icon="right"></span></button>
-          </div>
-        </div>
+    <section class="scene high" id="home" aria-label="Portfolio">
+      <div class="watermark" aria-hidden="true">PORTFOLIO</div>
+      <h1 class="hero-word scene-body">
+        <span class="sr">Nguyễn Chí Cường · Business Analyst · Portfolio</span>
+        <span class="metal" data-metal="cover" aria-hidden="true"></span>
+      </h1>
+      <a class="explore" href="#contents"><span data-en="Scroll to explore">Cuộn để khám phá</span><span data-icon="down"></span></a>
+    </section>
+    <section class="scene high" id="contents">
+      <h2 class="watermark" data-en="Table of contents">Mục lục</h2>
+      <div class="chapters scene-body">
+        <a href="#about"><span class="metal" data-metal="one" aria-hidden="true"></span><span data-en="About me">Giới thiệu</span></a>
+        <a href="#skills"><span class="metal" data-metal="two" aria-hidden="true"></span><span data-en="Skills">Năng lực</span></a>
+        <a href="#projects"><span class="metal" data-metal="three" aria-hidden="true"></span><span data-en="My projects">Dự án</span></a>
       </div>
     </section>
-    <section class="projects" id="projects">
-      <div class="wrap">
-      <div class="section-heading">
-        <h2 data-en="Selected projects">Dự án tiêu biểu</h2>
-        <div class="filters" role="group" aria-label="Lọc dự án">
-          <button type="button" value="all" aria-pressed="true" data-en="All">Tất cả</button>
-          <button type="button" value="logistics">Logistics</button>
-          <button type="button" value="systems" data-en="Systems">Hệ thống</button>
+    <section class="scene" id="about">
+      <div class="watermark" aria-hidden="true">ABOUT ME</div>
+      <div class="about-layout scene-body">
+        <figure class="polaroid">
+          <button type="button" class="portrait" aria-describedby="portrait-caption">
+            <img src="assets/portrait.webp" width="850" height="1275" alt="Nguyễn Chí Cường" class="shown">
+            <img src="assets/portrait-eureka.webp" width="850" height="1512" alt="Chí Cường tại sự kiện Euréka" aria-hidden="true">
+            <img src="assets/portrait-city.webp" width="850" height="1332" alt="Chí Cường tại TP. Hồ Chí Minh" aria-hidden="true">
+          </button>
+          <figcaption id="portrait-caption" aria-live="polite" aria-atomic="true"><b>Chí Cường</b><span><span id="portrait-index">1 / 3</span><span data-icon="arrow"></span></span></figcaption>
+        </figure>
+        <div class="bio">
+          <h2><span data-en="Hello!">Xin chào!</span><b data-en="I’m Chí Cường">Tôi là Chí Cường</b></h2>
+          <p data-en="I’m a third-year student at UTH focused on Smart Logistics. I study how warehouses and delivery teams work, then turn operational needs into testable software requirements.">Tôi là sinh viên năm 3 tại UTH, theo đuổi hướng Smart Logistics. Tôi tìm hiểu cách kho hàng và đội giao nhận vận hành, rồi chuyển nhu cầu của họ thành yêu cầu phần mềm có thể kiểm thử.</p>
+          <p class="availability"><i></i><span data-en="Open to Business Analyst internships">Sẵn sàng thực tập Business Analyst</span></p>
+          <div class="about-links"><a class="mail" href="#contact"><span data-icon="mail"></span><span data-en="Get in touch">Liên hệ</span></a><a href="#projects"><span data-en="View my work">Xem dự án</span><span data-icon="out"></span></a></div>
         </div>
       </div>
-      <div class="project-grid" id="grid"></div>
-      <p class="screen-reader" id="matches" aria-live="polite"></p>
+      <div class="signature metal" data-metal="bio" aria-hidden="true"></div>
+    </section>
+    <section class="scene" id="skills">
+      <h2 class="watermark" data-en="Skills">Năng lực</h2>
+      <div class="scene-body skill-orbit" id="skill-list"></div>
+      <div class="signature metal" data-metal="ability" aria-hidden="true"></div>
+    </section>
+    <section class="scene showcase" id="projects"></section>
+    <section class="scene showcase" id="coffee"></section>
+    <section class="scene showcase" id="eta"></section>
+    <section class="scene" id="library">
+      <div class="watermark" aria-hidden="true">INDEX</div>
+      <div class="library scene-body">
+        <div class="list-top">
+          <h2 data-en="Project index">Tất cả dự án</h2>
+          <div class="filters" role="group" aria-label="Lọc dự án">
+            <button type="button" value="all" aria-pressed="true" data-en="All">Tất cả</button>
+            <button type="button" value="logistics" aria-pressed="false">Logistics</button>
+            <button type="button" value="systems" aria-pressed="false" data-en="Systems">Hệ thống</button>
+          </div>
+        </div>
+      <div id="grid"></div><span class="sr" id="matches" aria-live="polite"></span>
       </div>
     </section>
-    <section id="skills">
-      <div class="wrap skill-layout">
-        <div class="skill-intro">
-          <h2 data-en="Skills in practice">Năng lực</h2>
-          <p data-en="My coursework at the University of Transport Ho Chi Minh City (UTH) combines logistics operations with software design and data analysis.">Tại Trường Đại học Giao thông vận tải TP.HCM (UTH), tôi kết hợp kiến thức vận hành logistics với phân tích dữ liệu và thiết kế phần mềm.</p>
-        </div>
-        <div class="skill-list" id="skill-list"></div>
+    <section class="scene high" id="contact">
+      <div class="watermark" aria-hidden="true">PORTFOLIO</div>
+      <div class="scene-body goodbye">
+        <h2 class="sr" data-en="Thank you">Cảm ơn bạn</h2>
+        <div class="metal" data-metal="end" aria-hidden="true"></div>
+        <div id="contact-links"></div>
       </div>
-    </section>
-    <section id="contact">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 data-en="Get in touch">Liên hệ với tôi</h2>
-          <p data-en="I’m looking for a Business Analyst internship or trainee position.">Tôi đang tìm vị trí Business Analyst Intern hoặc Trainee.</p>
-        </div>
-        <div class="contact-actions" id="contact-links"></div>
-      </div>
+      <a href="#home" class="explore"><span data-en="Back to top">Về đầu trang</span><span data-icon="up"></span></a>
     </section>
   </main>
-  <footer class="wrap">
-    <a class="brand" href="#home"><img src="assets/brand.svg" width="32" height="24" alt="">Nguyễn Chí Cường</a>
-    <a class="text-link resume" href="#print"><span data-icon="download"></span><span data-en="Print or save PDF">In hoặc lưu PDF</span></a>
+  <footer class="rail">
+    <div class="identity"><b>BUSINESS ANALYST</b><span>Smart Logistics</span></div>
+    <div class="stepper">
+      <span class="count"><b id="current-page">01</b> / 09</span>
+      <button type="button" class="icon-button" id="previous" disabled><span data-icon="up"></span></button>
+      <button type="button" class="icon-button" id="next"><span data-icon="down"></span></button>
+    </div>
   </footer>
+  <div class="print"></div>
   <dialog id="project" aria-labelledby="detail-title">
     <div class="dialog-top">
       <span id="detail-type"></span>

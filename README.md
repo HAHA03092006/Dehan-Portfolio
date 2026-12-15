@@ -1,29 +1,31 @@
-# Dehan Portfolio
+# Nguyễn Chí Cường · Business Analyst
 
-Portfolio tiếng Việt và tiếng Anh của Nguyễn Chí Cường, tập trung vào phân tích nghiệp vụ và Smart Logistics.
+[Portfolio](https://haha03092006.github.io/Dehan-Portfolio/) · [Giới thiệu](https://haha03092006.github.io/Dehan-Portfolio/#about) · [Dự án](https://haha03092006.github.io/Dehan-Portfolio/#projects) · [English](https://haha03092006.github.io/Dehan-Portfolio/?lang=en)
 
-## Chỉnh sửa
+Chín cảnh nối tiếp nhau trên nền cảng container. Cuộn, vuốt hoặc dùng phím mũi tên để chuyển cảnh. Chạm vào tấm ảnh ở phần Giới thiệu để xem lần lượt chân dung, ảnh tại Euréka và ảnh tại TP. Hồ Chí Minh. Mỗi thẻ năng lực mở dự án minh họa. Mục Tất cả dự án cho phép lọc theo logistics và hệ thống.
 
-Mở `index.html` bằng trình duyệt để xem trước. Website sử dụng HTML, CSS và JavaScript. Mô hình xe dùng Three.js r169 lưu cục bộ, không tải mã từ dịch vụ bên ngoài.
+## Ba dự án nổi bật
+
+- [Mekong Shrimp Foods](https://haha03092006.github.io/Dehan-Portfolio/#mekong-shrimp-foods) trình bày cách đối soát khối lượng và truy xuất lô hàng.
+- [Coffee POS](https://haha03092006.github.io/Dehan-Portfolio/#coffee-pos) mô tả cách tái hiện chênh lệch tồn kho khi hai quầy bán đồng thời.
+- [ETA động](https://haha03092006.github.io/Dehan-Portfolio/#eta-dong) so sánh sai số dự báo trên các chặng giao hàng mô phỏng.
+
+Các trang chi tiết có bản tiếng Việt và tiếng Anh. Mỗi dự án trên kèm một bản PDF tiếng Việt hai trang trong `case-studies/`. Nút Lưu PDF mở hộp thoại in hồ sơ theo ngôn ngữ hiện tại.
+
+## Mã nguồn
+
+Mở `index.html` bằng trình duyệt hoặc chạy máy chủ tĩnh từ thư mục gốc. Không cần cài thêm gói JavaScript.
 
 | Tệp | Nội dung |
 | --- | --- |
-| `index.html` | Giới thiệu, tiêu đề, điều hướng và lời mời liên hệ. Thuộc tính `data-en` chứa tiếng Anh. |
-| `content.js` | Email, tài khoản GitHub, kỹ năng và từng dự án. Dùng dấu `\|` để ngăn cách hai ngôn ngữ. |
-| `style.css` | Màu, bố cục, giao diện di động và bản in. |
-| `app.js` | Bộ lọc, chuyển ngôn ngữ, cửa sổ chi tiết và in hồ sơ. |
-| `scene.js` | Hình học xe và mặt đường, ánh sáng, máy ảnh và điều khiển xoay. |
-| `assets/` | Bìa SVG, sơ đồ, ảnh dự phòng, phông chữ Inter và bản dựng Three.js kèm giấy phép. |
-| `case-studies/` | PDF tiếng Việt đã ẩn danh. |
+| `index.html` | Cấu trúc các cảnh, điều hướng, ảnh chân dung và siêu dữ liệu chia sẻ |
+| `content.js` | Dữ liệu dự án và thông tin liên hệ. Dấu `\|` phân cách hai ngôn ngữ |
+| `app.js` | Nội dung song ngữ, bộ lọc, ảnh, minh chứng và bản in |
+| `story.css` | Bố cục, các lớp phong cảnh, chế độ di động và bản in |
+| `story.js` | Chuyển cảnh theo vị trí cuộn, hiệu ứng chiều sâu và điều hướng bằng phím |
+| `silver.js` | Tạo hình học chữ nổi và dựng chất liệu phản chiếu bằng WebGL 2 |
+| `assets/` | Ảnh WebP, hình SVG, phông chữ và giấy phép |
 
-Để thêm dự án, sao chép một đối tượng trong danh sách `projects` của `content.js`. Đặt `category` thành `logistics` hoặc `systems`. Lưu hình vào `assets/` ở định dạng SVG, đặt `cover` bằng tên ảnh bỏ đuôi. Để `diagrams` là `[]` nếu không có sơ đồ. Dự án có `pdf` dùng bìa ngang 960 × 510 và đường dẫn riêng theo `slug`. Dự án còn lại dùng biểu tượng vuông.
+Trình duyệt không có WebGL 2 hoặc bật giảm chuyển động sử dụng bản chữ dựng sẵn trong `assets/silver.webp`. Phông Anton và Inter đi kèm giấy phép trong `assets/Display-LICENSE.txt` và `assets/Inter-LICENSE.txt`.
 
-## Hiển thị 3D
-
-Kéo xe theo chiều ngang, dùng phím mũi tên hoặc hai nút xoay để đổi góc nhìn. Nhấn Home hoặc nút giữa để trở về góc ban đầu. Nếu trình duyệt không hỗ trợ WebGL 2, trang giữ ảnh `assets/freight.webp` dựng từ mô hình. Khi thay đổi mô hình, cập nhật ảnh này và kiểm tra lại trên điện thoại.
-
-Các tệp `*-studio.svg` có thể hiển thị độc lập. Trên máy tính, hai đoạn định danh `#base-layer` và `#object-layer` tách nền và vật thể trên bìa. Thiết bị cảm ứng và chế độ giảm chuyển động dùng hình hoàn chỉnh. Mã nguồn Three.js tuân theo giấy phép trong `assets/Three-LICENSE.txt`.
-
-## GitHub Pages
-
-Trong Settings → Pages, chọn Deploy from a branch, nhánh main và thư mục / (root). Thay đổi đã commit lên main sẽ được xuất bản lại. Khi đổi tên tài khoản hoặc kho, cập nhật đường dẫn ảnh chia sẻ trong thẻ og:image của index.html.
+GitHub Pages xuất bản từ thư mục gốc của nhánh `main`. Khi đổi địa chỉ trang, cập nhật cả đường dẫn ảnh `og:image` và liên kết chia sẻ trong `app.js`.

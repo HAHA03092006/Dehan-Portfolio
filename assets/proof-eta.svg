@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" role="img" aria-labelledby="title desc">
+  <title id="title">Travel-time forecast error per simulated leg</title>
+  <desc id="desc">Across 1,434 simulated test legs, mean absolute error declined by 51.8 percent, from 3.57 minutes for a static estimate to 1.72 minutes with online correction.</desc>
+  <defs>
+    <linearGradient id="blue" x1=".03" x2=".97" y2="1">
+      <stop stop-color="#1031c2"/><stop offset=".58" stop-color="#184de4"/><stop offset="1" stop-color="#0738bb"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2=".98" y2="0">
+      <stop stop-color="#9fbfff"/><stop offset="1" stop-color="#f5fbff"/>
+    </linearGradient>
+    <linearGradient id="better">
+      <stop stop-color="#80f8c8"/><stop offset="1" stop-color="#d5ff7f"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#a1bfff" stroke-width="1.25" fill="none" opacity=".28"/>
+    </pattern>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#fff}
+      .axis{font-size:29px;font-weight:700;letter-spacing:-.4px}
+      .value{font-size:54px;letter-spacing:-2px;font-weight:700}
+      .unit{font-size:31px;letter-spacing:-1px}
+    </style>
+  </defs>
+  <path d="M0 0H960V510H0Z" fill="url(#blue)"/>
+  <path d="M0 0H960V510H0Z" fill="url(#grid)"/>
+  <g transform="translate(67 60)" stroke="#d6ff90" stroke-width="4" fill="none" stroke-linecap="round">
+    <circle cy="4" r="20"/><path d="M0-16V-24M-6-24H6M14-10L19-15M0 4L9-5"/>
+  </g>
+  <text x="106" y="75" font-size="36" font-weight="700" letter-spacing="1">ETA ERROR</text>
+  <text x="913" y="73" font-size="32" text-anchor="end" font-weight="700">1 434 simulated legs</text>
+  <path d="M46 104H914" stroke="#97b6ff" stroke-width="1.5" opacity=".7"/>
+  <g transform="translate(40 0)">
+    <text x="0" y="288" font-size="112" font-weight="700" letter-spacing="-5" style="fill:#d5ff87">−<tspan dx="8">51.8</tspan><tspan dx="3" font-size="76" letter-spacing="-4">%</tspan></text>
+    <text x="8" y="341" font-size="36" font-weight="700" letter-spacing="-.6">MAE per leg</text>
+    <path d="M8 408H250Q268 408 280 420L314 454M289 455H315V429" stroke="#c7fc9b" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <!-- Both road faces use the same scale and baseline. -->
+  <g transform="translate(467 0)">
+    <path d="M-10 400H456" stroke="#afcaff" stroke-width="2"/>
+    <path d="M45 400V155.81H171V400Z" fill="url(#road)"/>
+    <path d="M171 155.81L190 144.81V389L171 400Z" fill="#769cf3"/>
+    <path d="M45 155.81L64 144.81H190L171 155.81Z" fill="#eff7ff"/>
+    <path d="M108 392V239" stroke="#426be2" stroke-width="6" stroke-dasharray="23 17"/>
+    <path d="M57 393V245M159 393V245" stroke="#779ef1" stroke-width="3"/>
+    <text x="108" y="204" class="value" text-anchor="middle" style="fill:#123aaf">3.57</text>
+    <text x="108" y="233" class="unit" text-anchor="middle" style="fill:#123aaf">min</text>
+    <path d="M273 400V282.35H399V400Z" fill="url(#better)"/>
+    <path d="M399 282.35L418 271.35V389L399 400Z" fill="#4bcda8"/>
+    <path d="M273 282.35L292 271.35H418L399 282.35Z" fill="#ecffc8"/>
+    <path d="M336 393V372" stroke="#269d89" stroke-width="6"/>
+    <text x="336" y="331" class="value" text-anchor="middle" style="fill:#064d51">1.72</text>
+    <text x="336" y="360" class="unit" text-anchor="middle" style="fill:#064d51">min</text>
+    <text x="115" y="455" text-anchor="middle" class="axis">Static</text>
+    <text x="345" y="455" text-anchor="middle" class="axis">Corrected</text>
+  </g>
+</svg>

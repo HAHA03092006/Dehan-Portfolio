@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" role="img" aria-labelledby="title desc">
+  <title id="title">Mass balance of a simulated seafood batch</title>
+  <desc id="desc">25 tonnes in. 20 tonnes of product, 4.5 tonnes of by-products and 0.5 tonnes of processing loss. Zero kilograms unaccounted for.</desc>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2=".7">
+      <stop stop-color="#0b3852"/><stop offset="1" stop-color="#042333"/>
+    </linearGradient>
+    <linearGradient id="product">
+      <stop stop-color="#128e9c"/><stop offset=".58" stop-color="#37d1bb"/><stop offset="1" stop-color="#a0f5cc"/>
+    </linearGradient>
+    <linearGradient id="secondary">
+      <stop stop-color="#367cc3"/><stop offset="1" stop-color="#83cdff"/>
+    </linearGradient>
+    <pattern id="grain" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.15" fill="#a5e6f5" opacity=".18"/>
+    </pattern>
+    <path id="thread" d="M267 175C438 175 452 111 631 111"/>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#f5ffff}
+      .label{font-size:31px;fill:#c3e1e5}
+      .number{font-weight:700;font-size:62px;letter-spacing:-2.5px}
+      .unit{font-size:40px;letter-spacing:0}
+    </style>
+  </defs>
+  <path fill="url(#sea)" d="M0 0H960V510H0Z"/>
+  <path fill="url(#grain)" d="M0 0H960V510H0Z"/>
+  <g fill="none" stroke="#98f9ca" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 39L62 29 82 39V62L62 73 42 62ZM42 39L62 50 82 39M62 50V73M52 34L72 45V55"/>
+  </g>
+  <text x="103" y="63" font-size="35" font-weight="700" letter-spacing="1">MASS BALANCE</text>
+  <g transform="translate(-73)" fill="none" stroke="#9aefc7" stroke-width="3.8" stroke-linecap="round">
+    <circle cx="794" cy="51" r="17"/><path d="M786 51L792 57 803 45"/>
+  </g>
+  <text x="757" y="63" font-size="35" font-weight="700" style="fill:#a4f8cf">0 kg gap</text>
+  <path d="M42 88H918" stroke="#6594a5" opacity=".58"/>
+  <!-- One tonne occupies eight vertical units at each end of a ribbon. -->
+  <path fill="url(#product)" d="M267 175C438 175 452 111 631 111V271C452 271 438 335 267 335Z"/>
+  <g fill="none" stroke="#e3fff0" stroke-width="1.4" opacity=".38">
+    <use href="#thread" y="20"/><use href="#thread" y="40"/><use href="#thread" y="60"/>
+    <use href="#thread" y="80"/><use href="#thread" y="100"/><use href="#thread" y="120"/><use href="#thread" y="140"/>
+  </g>
+  <path fill="url(#secondary)" d="M267 335C442 335 462 317 631 317V353C462 353 442 371 267 371Z"/>
+  <path fill="none" stroke="#d0f9ff" stroke-width="1.4" opacity=".52" d="M267 353C442 353 462 335 631 335"/>
+  <path fill="#ffb468" d="M267 371C461 371 453 448 631 448V452C453 452 461 375 267 375Z"/>
+  <path d="M267 175V375" stroke="#d2f7ee" stroke-width="12"/>
+  <path d="M631 111V271" stroke="#b5ffdc" stroke-width="11"/>
+  <path d="M631 317V353" stroke="#a3d9ff" stroke-width="11"/>
+  <circle cx="631" cy="450" r="7.5" fill="#ffb468"/>
+  <text x="44" y="293" font-size="110" font-weight="700" letter-spacing="-7">25<tspan dx="10" font-size="58">t</tspan></text>
+  <text x="50" y="335" class="label">Input</text>
+  <text x="673" y="191" class="number" style="fill:#adffda">20<tspan dx="8" class="unit">t</tspan></text>
+  <text x="676" y="230" class="label">Product</text>
+  <text x="673" y="335" class="number" style="fill:#9dd6ff">4.5<tspan dx="8" class="unit">t</tspan></text>
+  <text x="676" y="374" class="label">By-product</text>
+  <text x="673" y="447" class="number" style="fill:#ffb468">0.5<tspan dx="8" class="unit">t</tspan></text>
+  <text x="676" y="484" class="label">Loss</text>
+</svg>
