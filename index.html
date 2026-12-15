@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Nguyễn Chí Cường — Business Analyst</title>
-  <meta name="description" content="Portfolio của Nguyễn Chí Cường, sinh viên UTH theo hướng Business Analyst. Khám phá các dự án chuỗi lạnh, TradeLens, VNSW và hệ thống điểm danh.">
+  <meta name="description" content="Portfolio Business Analyst của Nguyễn Chí Cường. Xem ba case study về truy xuất chuỗi lạnh Mekong Shrimp Foods, giao tác Coffee POS và dự báo ETA trong giao hàng chặng cuối.">
   <meta property="og:title" content="Nguyễn Chí Cường — Business Analyst">
   <meta property="og:description" content="Các dự án phân tích nghiệp vụ, hệ thống thông tin và Smart Logistics.">
   <meta property="og:image" content="https://HAHA03092006.github.io/Dehan-Portfolio/assets/container.webp">
   <link rel="icon" href="assets/brand.svg">
   <link rel="preload" href="assets/inter-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/container.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="content.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="content.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects" data-en="Skip to projects">Đến dự án</a>
@@ -30,8 +30,8 @@
         <a href="#skills" data-en="Skills">Năng lực</a>
       </nav>
       <div class="actions">
-        <button class="language" type="button" id="language"><span data-icon="globe"></span><span id="language-code">VI</span><span data-icon="chevron"></span></button>
-        <div class="language-list" hidden>
+        <button class="language" type="button" id="language" aria-expanded="false" aria-controls="languages"><span data-icon="globe"></span><span id="language-code">VI</span><span data-icon="chevron"></span></button>
+        <div class="language-list" id="languages" hidden>
           <button type="button" lang="vi" value="vi">Tiếng Việt</button>
           <button type="button" lang="en" value="en">English</button>
         </div>
@@ -46,16 +46,17 @@
         <div class="introduction">
           <p class="availability"><i></i><span data-en="Open to internships">Sẵn sàng thực tập</span></p>
           <h1>Nguyễn Chí Cường<span>Business Analyst</span></h1>
-          <p class="lead" data-en="I’m a third-year student at UTH focused on Smart Logistics. I turn warehouse and transport workflows into clear, testable software requirements.">Tôi là sinh viên năm 3 tại UTH, theo đuổi hướng Smart Logistics. Tôi phân tích quy trình kho vận và chuyển nhu cầu vận hành thành yêu cầu phần mềm có thể kiểm thử.</p>
+          <p class="lead" data-en="I’m a third-year UTH student specialising in Smart Logistics. I map warehouse and delivery workflows and turn them into testable software requirements.">Tôi là sinh viên năm 3 tại UTH, định hướng Smart Logistics. Tôi phân tích quy trình kho vận và chuyển nhu cầu vận hành thành yêu cầu phần mềm có thể kiểm thử.</p>
           <div class="buttons">
-            <a class="button primary" href="#projects"><span data-icon="folder"></span><span data-en="View projects">Xem dự án</span></a>
+            <a class="button primary" href="#projects"><span data-en="View 3 case studies">Xem 3 case study</span><span data-icon="down"></span></a>
             <a class="button secondary resume" href="#print"><span data-icon="download"></span><span data-en="Print or save PDF">In hoặc lưu PDF</span></a>
           </div>
         </div>
         <div class="illustration" aria-hidden="true"><img src="assets/container.webp" fetchpriority="high" alt="" width="1536" height="1024"></div>
       </div>
     </section>
-    <section class="wrap projects" id="projects">
+    <section class="projects" id="projects">
+      <div class="wrap">
       <div class="section-heading">
         <h2 data-en="Selected projects">Dự án tiêu biểu</h2>
         <div class="filters" role="group" aria-label="Lọc dự án">
@@ -66,6 +67,7 @@
       </div>
       <div class="project-grid" id="grid"></div>
       <p class="screen-reader" id="matches" aria-live="polite"></p>
+      </div>
     </section>
     <section id="skills">
       <div class="wrap skill-layout">
@@ -93,7 +95,10 @@
   <dialog id="project" aria-labelledby="detail-title">
     <div class="dialog-top">
       <span id="detail-type"></span>
-      <button type="button" id="close-project" class="icon-button" autofocus><span data-icon="close"></span></button>
+      <div class="dialog-tools">
+        <button type="button" id="detail-language"></button>
+        <button type="button" id="close-project" class="icon-button" autofocus><span data-icon="close"></span></button>
+      </div>
     </div>
     <article id="detail"></article>
   </dialog>

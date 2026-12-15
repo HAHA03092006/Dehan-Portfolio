@@ -18,13 +18,33 @@ const skills = [
 
 const projects = [
   {
+    "slug": "mekong-shrimp-foods",
     "category": "logistics",
-    "title": "Chuỗi lạnh kết nối|Connected cold chain",
-    "tags": "Quy tắc nghiệp vụ · BPMN · UAT|Business rules · BPMN · UAT",
-    "question": "Nếu container mất tín hiệu trên biển, khi nào điều phối viên cần mở điều tra?|When does a container going offline at sea warrant an investigation?",
-    "overview": "Tôi phụ trách nội dung đồ án E-Logistics của nhóm 7 và xây dựng website phụ lục. Với tình huống giả định xuất khẩu tôm đông lạnh sang Hoa Kỳ, tôi tách sự cố truyền dữ liệu khỏi quyết định về chất lượng lô hàng.|I wrote the content for our E-Logistics group project and built its appendix website. In a simulated frozen shrimp shipment to the US, I separated connectivity incidents from product quality decisions.",
-    "heading": "Chọn tình huống để xem quy tắc xử lý|Select a scenario to explore the rules",
+    "title": "Mekong Shrimp Foods",
+    "tags": "Chuỗi lạnh · BPMN · UAT|Cold chain · BPMN · UAT",
+    "question": "Khi hai lô tôm được trộn vào cùng một mẻ, làm sao xác định đủ các bên cần thu hồi hàng?|When two shrimp lots enter one batch, which deliveries need to be recalled?",
+    "highlight": "Đối soát đủ <b>25 tấn nguyên liệu</b> và truy được cả hai bên nhận hàng trong mô phỏng thu hồi.|Reconciled <b>25 tonnes of inputs</b> and traced both recipients in a simulated recall.",
+    "overview": "Tôi phân tích quy trình kho vận, thiết kế API, lập mô hình tài chính và xây dựng nguyên mẫu web cho doanh nghiệp xuất khẩu tôm giả định. Các thành viên khác hỗ trợ thuyết trình.|I mapped warehouse and transport workflows, designed the API, built the financial model and developed the web prototype for a fictional shrimp exporter. My teammates helped present the work.",
+    "metrics": [
+      [
+        "25 tấn|25 t",
+        "Nguyên liệu mô phỏng|Simulated inputs"
+      ],
+      [
+        "0 kg",
+        "Chênh lệch đối soát|Mass discrepancy"
+      ],
+      [
+        "14",
+        "Ca UAT đã thiết kế|UAT cases designed"
+      ]
+    ],
+    "heading": "Từ truy xuất lô đến quyết định giữ hàng|From tracing lots to putting shipments on hold",
     "examples": [
+      [
+        "Truy từ nguyên liệu đến bên nhận|Trace inputs to recipients",
+        "Tôi liên kết mã đơn, lô và chuyến. Hai lô 12 và 13 tấn tạo ra 20 tấn thành phẩm, 4,5 tấn phụ phẩm và 0,5 tấn hao hụt. Truy từ một trong hai nguồn đều phải tìm được cả hai bên nhận, lần lượt 15 và 5 tấn.|I linked order, lot and shipment IDs. The two input lots of 12 and 13 tonnes yielded 20 tonnes of product, 4.5 tonnes of by-products and 0.5 tonnes of processing loss. Either input must trace to both recipients, who received 15 and 5 tonnes respectively."
+      ],
       [
         "Mất kết nối theo kế hoạch|Expected outage",
         "Ghi OFFLINE_EXPECTED. Thiết bị lưu số đo tại chỗ và tải bù khi kết nối trở lại.|Log OFFLINE_EXPECTED. Store readings locally and sync on reconnection."
@@ -36,9 +56,14 @@ const projects = [
       [
         "Nghi ngờ ảnh hưởng chất lượng|Potential quality issue",
         "QA xem xét số đo, hồ sơ hiệu chuẩn và bằng chứng kiểm tra trước khi quyết định giữ, giải phóng hoặc từ chối lô.|QA reviews readings, calibration records and inspection evidence before holding, releasing or rejecting the lot."
+      ],
+      [
+        "Kiểm tra quyền xuất kho|Test dispatch permissions",
+        "Tôi thiết kế 14 ca nghiệm thu, hiện đều chờ thực thi. Ca U01 yêu cầu cả giao diện kho và API chặn xuất lô đang bị QA giữ. Hệ thống phải lưu người yêu cầu, lý do, mã lô và mã chuyến.|I designed 14 acceptance tests, all pending execution. U01 requires both the warehouse UI and API to block dispatch during a QA hold and to record the requester, reason, lot and shipment."
       ]
     ],
-    "conclusion": "Kiểm thử U01 yêu cầu cả giao diện kho và API chặn xuất lô đang bị QA giữ, đồng thời ghi người yêu cầu, lý do, mã lô và mã chuyến. Mục tiêu thử nghiệm là xác nhận ít nhất 95% cảnh báo hợp lệ trong 15 phút.|Acceptance test U01 requires the warehouse UI and API to block dispatch of lots on QA hold and log requester, reason, lot and trip. The proposed pilot target is to acknowledge at least 95% of valid alerts within 15 minutes.",
+    "conclusion": "Ở kịch bản cơ sở, giá trị hiện tại ròng sau 5 năm là âm 419,8 triệu đồng với tỷ lệ chiết khấu 12%. Tôi đề xuất thử nghiệm 12 tuần với 5 container và ngân sách tối đa 198 triệu đồng để kiểm chứng quy trình trước khi mở rộng.|The base case yielded a negative five-year net present value of VND 419.8 million at a 12% discount rate. I proposed a 12-week pilot with five containers and a VND 198 million budget cap to validate the workflow before scaling.",
+    "pdf": "01_Mekong_Shrimp_Foods.pdf",
     "repository": "FINAL-ASSIGNMENT---Group-7",
     "cover": "projects",
     "position": "left top",
@@ -47,6 +72,94 @@ const projects = [
       "bpmn",
       "architecture"
     ]
+  },
+  {
+    "slug": "coffee-pos",
+    "category": "systems",
+    "title": "Coffee POS",
+    "tags": "Giao tác · MySQL · Kiểm thử|Transactions · MySQL · Testing",
+    "question": "Hai quầy đều thu tiền thành công. Vì sao phần mềm vẫn báo dư sữa đặc?|Both tills took payment. Why did the system overstate the milk left in stock?",
+    "highlight": "Tái hiện lỗi báo dư <b>70 hoặc 105 ml</b> sữa khi hai quầy cùng cập nhật tồn kho giả lập.|Reproduced a stock overstatement of <b>70 or 105 ml</b> when two tills updated a simulated inventory.",
+    "overview": "Tôi phân tích yêu cầu bán hàng, thiết kế cơ sở dữ liệu, viết thủ tục SQL và xây dựng giao diện demo. Các thành viên khác hỗ trợ thuyết trình.|I defined the sales requirements, designed the database, wrote SQL procedures and built the demo interface. My teammates helped present the work.",
+    "metrics": [
+      [
+        "15",
+        "Bảng dữ liệu|Database tables"
+      ],
+      [
+        "4",
+        "Thủ tục nghiệp vụ|Business procedures"
+      ],
+      [
+        "5",
+        "Tình huống đồng thời|Concurrency scenarios"
+      ]
+    ],
+    "heading": "Đối soát hai hóa đơn cùng dùng một nguyên liệu|Reconciling two sales against one ingredient",
+    "examples": [
+      [
+        "Tồn kho đúng là bao nhiêu?|What should be left?",
+        "Kho có 7.000 ml sữa đặc. Mỗi ly dùng 35 ml. Quầy A bán 2 ly, quầy B bán 3 ly. Nhật ký xuất kho ghi tổng cộng 175 ml. Sau hai hóa đơn, kho phải còn 6.825 ml.|Starting stock is 7,000 ml of condensed milk. At 35 ml per drink, till A sells two drinks and till B sells three. The stock ledger records 175 ml used, leaving 6,825 ml."
+      ],
+      [
+        "Đổi thứ tự thanh toán để tìm lỗi|Reproduce the lost update",
+        "Trong phép thử cô lập với kho giả lập trong bộ nhớ, cả hai quầy cùng đọc 7.000 ml. Nếu B ghi sau, hệ thống báo dư 70 ml. Nếu A ghi sau, hệ thống báo dư 105 ml. Khi hai quầy bán tuần tự, tồn kho khớp.|In an isolated replay with an in-memory stock ledger, both tills read 7,000 ml. The system overstated stock by 70 ml if B wrote last and 105 ml if A wrote last. Sequential sales reconciled correctly."
+      ],
+      [
+        "Tôi thiết kế giao tác thế nào?|How did I design the transaction?",
+        "Thủ tục sp_create_order trừ nguyên liệu trên số dư hiện tại. Việc lập đơn, xuất kho và ghi nhận thanh toán cùng nằm trong một giao tác. Nếu xảy ra lỗi SQL, hệ thống hoàn tác các thay đổi.|The sp_create_order procedure deducts ingredients from the current balance. Order creation, stock movements and payment form one transaction that rolls back on SQL errors."
+      ]
+    ],
+    "conclusion": "Bước tiếp theo là kiểm thử đồng thời trên MySQL. Tôi đề xuất khóa dòng tồn kho trước khi kiểm tra số dư trong giao tác. Nếu chỉ đủ sữa cho một ly, chỉ một trong hai đơn được thanh toán.|The next step is a concurrent test on MySQL. I proposed locking the stock row before checking availability inside the transaction. If there is only enough milk for one drink, only one sale should succeed.",
+    "pdf": "02_Coffee_POS.pdf",
+    "cover": "case-studies",
+    "position": "center top",
+    "coverSize": "100% 200%",
+    "diagrams": []
+  },
+  {
+    "slug": "eta-dong",
+    "category": "logistics",
+    "title": "ETA động cho chặng cuối|Dynamic last-mile ETA",
+    "tags": "Điều phối tuyến · Python · Mô phỏng|Routing · Python · Simulation",
+    "question": "Nên tính lại tuyến mỗi 15 phút hay khi có tín hiệu như đơn mới hoặc nguy cơ trễ hẹn?|Should dispatchers replan every 15 minutes or respond to events as they occur?",
+    "highlight": "Giảm <b>51,8% sai số</b> dự báo thời gian di chuyển so với cách tính tĩnh trên 1.434 chặng mô phỏng.|Cut travel-time prediction error by <b>51.8%</b> against a static baseline across 1,434 simulated legs.",
+    "overview": "Trong nghiên cứu cá nhân này, tôi xây dựng mô hình dự báo thời gian đến (ETA), thuật toán tối ưu tuyến và môi trường mô phỏng. Tôi so sánh bốn chiến lược trong ba bối cảnh, mỗi chiến lược chạy năm lần ở từng bối cảnh.|For this independent study, I built an estimated time of arrival (ETA) model, a route optimiser and a simulator. I compared four strategies across three scenarios, running each combination five times.",
+    "metrics": [
+      [
+        "1.434|1,434",
+        "Chặng kiểm tra|Test legs"
+      ],
+      [
+        "−51,8%|−51.8%",
+        "Sai số MAE mỗi chặng|Mean absolute error per leg"
+      ],
+      [
+        "60",
+        "Lượt mô phỏng|Simulation runs"
+      ]
+    ],
+    "heading": "Khi nào nên tính lại tuyến?|When should a route change?",
+    "examples": [
+      [
+        "Đo sai số dự báo theo thời gian|Evaluate travel time forecasts",
+        "Tôi dùng 42 ngày mô phỏng để huấn luyện, 6 ngày để hiệu chuẩn và 12 ngày để kiểm tra. Trên 1.434 chặng kiểm tra, sai số tuyệt đối trung bình giảm từ 3,57 phút với cách tính tĩnh xuống 1,72 phút với mô hình có hiệu chỉnh.|I used 42 simulated days for training, six for calibration and 12 for testing. Across 1,434 test legs, mean absolute error fell from 3.57 minutes for the static estimate to 1.72 minutes with online correction."
+      ],
+      [
+        "Xác định ba tín hiệu cần điều phối|Define three triggers for replanning",
+        "Hệ thống tính lại phần tuyến còn lại khi có đơn mới, khi cận trên của giờ đến dự báo vượt hạn giao hơn 3 phút hoặc khi hệ số hiệu chỉnh chung thay đổi quá ngưỡng.|The remaining route is replanned when a new order arrives, the upper ETA bound exceeds the deadline by more than three minutes, or the overall correction factor shifts beyond its threshold."
+      ],
+      [
+        "Đánh đổi giữa số lần tính lại và đúng hẹn|Balance replanning frequency and punctuality",
+        "Khi có đơn phát sinh, tỷ lệ đúng hẹn tăng từ 94,4% lên 96,3% so với tính lại mỗi 15 phút. Khi mưa và có sự cố, tỷ lệ này giảm từ 81,6% xuống 80,3%. Tỷ lệ tính trên các đơn giao thành công, với mức trễ cho phép 30 giây.|With new orders, on-time delivery rose from 94.4% to 96.3% compared with 15-minute replanning. In rain and disruptions, it fell from 81.6% to 80.3%. The measure covers successful deliveries with a 30-second grace period."
+      ]
+    ],
+    "conclusion": "Trong 15 lượt mô phỏng mỗi phương án, số lần tính lại tuyến giảm từ 578 xuống 375 khi chuyển từ lịch định kỳ sang xử lý theo sự kiện. Tôi đề xuất thử nghiệm theo từng điều kiện vận hành trước khi áp dụng thực tế.|Across 15 simulated runs per strategy, event-based replanning reduced recalculations from 578 to 375 versus a fixed schedule. I proposed field trials under different operating conditions before deployment.",
+    "pdf": "03_ETA_Dong.pdf",
+    "cover": "case-studies",
+    "position": "center bottom",
+    "coverSize": "100% 200%",
+    "diagrams": []
   },
   {
     "category": "systems",
