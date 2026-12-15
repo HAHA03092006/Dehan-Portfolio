@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 510" width="960" height="510" role="img" aria-labelledby="title desc">
+  <title id="title">Coffee POS</title>
+  <desc id="desc">Máy bán hàng với màn hình cảm ứng hiển thị thực đơn, hóa đơn và ly cà phê mang đi trên mặt bàn màu cát.</desc>
+  <defs>
+    <linearGradient id="sand" x1="0" y1="0" x2="1" y2=".77">
+      <stop stop-color="#f8d4ad" /><stop offset=".48" stop-color="#edb98e" /><stop offset="1" stop-color="#ce8760" />
+    </linearGradient>
+    <radialGradient id="sun" cx=".3" cy=".06" r=".86">
+      <stop stop-color="#fff4db" stop-opacity=".75" /><stop offset="1" stop-color="#ffe7cd" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#625853" /><stop offset=".33" stop-color="#332e2e" /><stop offset=".98" stop-color="#191718" />
+    </linearGradient>
+    <linearGradient id="frame" x2=".5" y2="1">
+      <stop stop-color="#3b3634" /><stop offset=".33" stop-color="#292627" /><stop offset="1" stop-color="#19181a" />
+    </linearGradient>
+    <linearGradient id="steel" x2=".98" y2=".12">
+      <stop stop-color="#4f4945" /><stop offset=".19" stop-color="#7c7169" /><stop offset=".53" stop-color="#4e4540" /><stop offset="1" stop-color="#302b2b" />
+    </linearGradient>
+    <linearGradient id="foot" x2=".25" y2="1">
+      <stop stop-color="#221e1e" /><stop offset=".75" stop-color="#544943" /><stop offset="1" stop-color="#69605a" />
+    </linearGradient>
+    <linearGradient id="porcelain" x2="1" y2=".1">
+      <stop stop-color="#f3e6d7" /><stop offset=".22" stop-color="#fffdf5" /><stop offset=".5" stop-color="#fff9ec" /><stop offset="1" stop-color="#cfac92" />
+    </linearGradient>
+    <linearGradient id="sleeve" x2="1" y2="0">
+      <stop stop-color="#683620" /><stop offset=".28" stop-color="#975236" /><stop offset=".53" stop-color="#84432b" /><stop offset="1" stop-color="#4b2418" />
+    </linearGradient>
+    <linearGradient id="drink" x2="1" y2="0">
+      <stop stop-color="#995735" /><stop offset=".36" stop-color="#d29562" /><stop offset=".65" stop-color="#c78351" /><stop offset="1" stop-color="#965331" />
+    </linearGradient>
+    <linearGradient id="lid" x2="1" y2="0">
+      <stop stop-color="#281d18" /><stop offset=".24" stop-color="#564139" /><stop offset=".5" stop-color="#392a23" /><stop offset=".88" stop-color="#201716" /><stop offset="1" stop-color="#34211d" />
+    </linearGradient>
+    <linearGradient id="lidTop" x2=".5" y2="1">
+      <stop stop-color="#655149" /><stop offset=".5" stop-color="#44332c" /><stop offset="1" stop-color="#30231f" />
+    </linearGradient>
+    <filter id="ambient" x="-.5" y="-1" width="2" height="3" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="contact" x="-.5" y="-.8" width="2" height="2.6" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <filter id="grain" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <g id="latte">
+      <ellipse cx="1" cy="18" rx="26" ry="5" fill="#925536" opacity=".18" />
+      <ellipse cx="0" cy="14" rx="26" ry="6" fill="#e4d4be" />
+      <ellipse cx="0" cy="12" rx="26" ry="6" fill="#fffaf0" />
+      <path d="M14 -5 C33 -10 29 10 15 9" stroke="#d6ae90" stroke-width="4" fill="none" />
+      <path d="M14 -6 C31 -11 28 8 15 8" stroke="#fffbf4" stroke-width="3.5" fill="none" />
+      <path d="M-18 -8Q-17 14 -6 15H6Q17 13 18 -8Z" fill="url(#porcelain)" />
+      <ellipse cy="-8" rx="18" ry="6.7" fill="#fffaf3" />
+      <ellipse cy="-8" rx="15.5" ry="5" fill="#af6341" />
+      <path d="M-9 -8Q-5 -13 0 -9Q7 -13 10 -9Q6 -5 0 -4Q-6 -5 -9 -8Z" fill="#f4d5ac" />
+    </g>
+    <g id="iced">
+      <ellipse cx="3" cy="21" rx="17" ry="4" fill="#a44e25" opacity=".15" />
+      <path d="M-14 -16H14L11 18Q9 23 0 23T-11 18Z" fill="#fff5e3" stroke="#c9aa8d" />
+      <path d="M-12 -12H12L9 18Q0 22 -9 18Z" fill="url(#drink)" />
+      <path d="M-11 -6L-1 -9L11 -5L10 1Q-2 -3 -10 3Z" fill="#844323" />
+      <path d="M-11 8Q-3 3 10 9L9 16Q1 19 -9 16Z" fill="#f4d19a" opacity=".85" />
+      <ellipse cy="-15" rx="14" ry="4.5" fill="#fbf2df" />
+      <ellipse cy="-15" rx="12" ry="3.5" fill="#884625" />
+      <path d="M-9 -16L-2 -18L1 -14L-6 -12ZM3 -16L9 -17L10 -14L4 -13Z" fill="#eac194" />
+      <path d="M5 -15L9 -26" stroke="#665345" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M-10 -10L-8 13" stroke="#fff9ea" stroke-opacity=".6" stroke-width="2" />
+    </g>
+    <g id="espresso">
+      <ellipse cy="17" rx="24" ry="4" fill="#763b28" opacity=".19" />
+      <ellipse cy="13" rx="24" ry="6" fill="#614333" />
+      <ellipse cy="12" rx="23" ry="5" fill="#976244" />
+      <path d="M10 -6C29 -9 25 9 12 7" fill="none" stroke="#6a3b2b" stroke-width="3.5" />
+      <path d="M-14 -8Q-13 11 -6 14H6Q14 10 14 -8Z" fill="url(#sleeve)" />
+      <ellipse cy="-8" rx="14" ry="5.4" fill="#b57548" />
+      <ellipse cy="-8" rx="11.5" ry="3.8" fill="#40221a" />
+      <path d="M-8 -8Q-3 -11 5 -10" stroke="#cc874a" stroke-width="1.6" fill="none" />
+    </g>
+    <g id="pastry">
+      <ellipse cx="0" cy="14" rx="26" ry="5" fill="#b36732" opacity=".27" />
+      <path d="M-25 12Q-27 -5 -11 -11Q0 -19 11 -11Q27 -5 25 12Q24 17 16 10Q0 -1 -16 10Q-25 17 -25 12" fill="#b66329" />
+      <path d="M-24 6Q-22 -5 -11 -10Q-13 -4 -15 4ZM24 6Q22 -5 11 -10Q13 -4 15 4Z" fill="#efac52" />
+      <path d="M-16 -8Q-13 -13 -8 -13L-7 3L-15 8ZM16 -8Q13 -13 8 -13L7 3L15 8Z" fill="#e49940" stroke="#a74f19" />
+      <path d="M-10 -13Q0 -18 10 -13L6 4H-6Z" fill="#f3b759" stroke="#b96224" />
+      <path d="M-6 -10Q-1 -13 6 -10M-13 -5L-11 -7M13 -5L11 -7" fill="none" stroke="#ffe09a" stroke-width="2.2" stroke-linecap="round" />
+    </g>
+  </defs>
+  <style>#base-layer:target ~ .front-art, #object-layer:target ~ .back-art{display:none}</style><g id="base-layer" /><g id="object-layer" /><g class="back-art"><path fill="url(#sand)" d="M0 0H960V510H0Z" />
+  <path fill="url(#sun)" d="M0 0H960V510H0Z" />
+  <path d="M716 -40H990V135L550 510H145Z" fill="#ffe8c9" opacity=".25" filter="url(#ambient)" />
+  <g transform="translate(-12 0)">
+    <path d="M205 378L457 330L741 387L610 473L238 444Z" fill="#78422e" opacity=".36" filter="url(#ambient)" />
+    <path d="M243 413L327 373L573 398L499 464Z" fill="#4b2419" opacity=".7" filter="url(#contact)" />
+    <path d="M249 412L335 370L565 395L565 406Q563 411 556 414L482 453Q473 459 458 457L255 432Q245 431 245 424V417Z" fill="#231e1e" />
+    <path d="M249 412L333 368Q337 365 350 366L555 390Q572 393 559 401L477 444Q470 448 462 447L252 423Q238 420 249 412Z" fill="url(#foot)" stroke="#837871" stroke-width="1.2" />
+    <path d="M310 406Q327 400 334 375L350 283L480 311L463 386Q456 414 441 422Z" fill="url(#steel)" />
+    <path d="M441 422Q458 411 463 386L480 311L505 314L489 393Q486 405 477 409Z" fill="#2f2a28" />
+    <path d="M336 392L349 314L486 340L471 386L419 411Z" fill="#161316" opacity=".65" filter="url(#ambient)" />
+    <g transform="matrix(1 .093 -.155 .925 165 37)">
+      <rect x="9" y="12" width="545" height="314" rx="25" fill="#151315" />
+      <rect x="5" y="7" width="545" height="314" rx="24" fill="url(#rim)" />
+      <rect width="545" height="314" rx="23" fill="url(#frame)" stroke="#82756b" stroke-width="2" />
+      <rect x="15" y="16" width="515" height="281" rx="13" fill="#151316" stroke="#151315" stroke-width="3" />
+      <rect x="16" y="17" width="513" height="279" rx="12" fill="#f7f3ee" />
+      <circle cx="273" cy="8" r="2.7" fill="#171618" /><circle cx="273" cy="8" r="1.3" fill="#5d5b57" />
+      <g fill="#382d27" font-family="Arial, sans-serif">
+        <path d="M345 17H517Q529 17 529 29V284Q529 296 517 296H345Z" fill="#fffdfa" />
+        <path d="M345 18V295" stroke="#dfd7cc" />
+        <text x="35" y="49" font-size="19" font-weight="700">Menu</text>
+        <rect x="198" y="32" width="128" height="23" rx="11.5" fill="#eee7e0" />
+        <circle cx="212" cy="42.5" r="4.5" fill="none" stroke="#89796e" stroke-width="1.5" />
+        <path d="M215 45L219 49" stroke="#89796e" stroke-width="1.5" />
+        <text x="226" y="47" font-size="10.5" fill="#827368">Search</text>
+        <rect x="34" y="66" width="51" height="22" rx="11" fill="#ad4e26" />
+        <g font-size="10.5" font-weight="600">
+          <text x="53" y="81" fill="#fff8ed">All</text>
+          <text x="101" y="81">Coffee</text><text x="166" y="81">Tea</text><text x="217" y="81">Bakery</text>
+        </g>
+        <g fill="#fffdfa" stroke="#e7dbcd" stroke-width=".8">
+          <rect x="34" y="102" width="92" height="83" rx="9" /><rect x="135" y="102" width="92" height="83" rx="9" />
+          <rect x="236" y="102" width="92" height="83" rx="9" /><rect x="34" y="194" width="92" height="83" rx="9" />
+          <rect x="135" y="194" width="92" height="83" rx="9" /><rect x="236" y="194" width="92" height="83" rx="9" />
+        </g>
+        <g fill="#f4dfcb">
+          <rect x="38" y="106" width="84" height="49" rx="6" />
+          <rect x="139" y="106" width="84" height="49" rx="6" fill="#f0d3bd" />
+          <rect x="240" y="106" width="84" height="49" rx="6" fill="#ebe2d4" />
+          <rect x="38" y="198" width="84" height="49" rx="6" fill="#ead9c6" />
+          <rect x="139" y="198" width="84" height="49" rx="6" fill="#f1e2be" />
+          <rect x="240" y="198" width="84" height="49" rx="6" fill="#f0d5bf" />
+        </g>
+        <use xlink:href="#latte" transform="translate(80 127)" />
+        <use xlink:href="#iced" transform="translate(181 131) scale(.88)" />
+        <use xlink:href="#espresso" transform="translate(282 128)" />
+        <use xlink:href="#espresso" transform="translate(80 219) scale(1.13)" />
+        <use xlink:href="#pastry" transform="translate(181 222)" />
+        <use xlink:href="#latte" transform="translate(282 219)" />
+        <g font-weight="600" font-size="10.6">
+          <text x="43" y="173">Latte</text><text x="144" y="173">Iced coffee</text><text x="245" y="173">Espresso</text>
+          <text x="43" y="265">Mocha</text><text x="144" y="265">Croissant</text><text x="245" y="265">Flat white</text>
+        </g>
+        <g fill="#ab4a26">
+          <circle cx="113" cy="113" r="8" /><circle cx="214" cy="113" r="8" />
+        </g>
+        <g fill="#fff" font-size="10" font-weight="700"><text x="110" y="116.5">1</text><text x="211" y="116.5">2</text></g>
+        <text x="361" y="48" font-size="16" font-weight="700">Order #024</text>
+        <text x="361" y="67" font-size="10.5" fill="#8b7768">Takeaway</text>
+        <path d="M361 79H513M361 173H513M361 212H513" stroke="#e3dacf" />
+        <rect x="361" y="91" width="31" height="31" rx="6" fill="#f5e2ce" />
+        <rect x="361" y="131" width="31" height="31" rx="6" fill="#f2d4bc" />
+        <use xlink:href="#latte" transform="translate(376 104) scale(.5)" />
+        <use xlink:href="#iced" transform="translate(377 147) scale(.51)" />
+        <g font-size="11" font-weight="600">
+          <text x="399" y="104">Latte</text><text x="399" y="144">Iced coffee</text>
+          <text x="513" y="104" text-anchor="end">45k</text><text x="513" y="144" text-anchor="end">70k</text>
+        </g>
+        <g font-size="10" fill="#796858">
+          <text x="399" y="117">1 × 45k</text><text x="399" y="157">2 × 35k</text>
+          <text x="362" y="196">Subtotal</text><text x="513" y="196" text-anchor="end">115.000 ₫</text>
+        </g>
+        <g font-size="14" font-weight="700"><text x="361" y="234">Total</text><text x="513" y="234" text-anchor="end">115.000 ₫</text></g>
+        <rect x="361" y="248" width="153" height="33" rx="8" fill="#b84d25" />
+        <text x="438" y="269" text-anchor="middle" fill="#fff9ef" font-size="12" font-weight="700">Checkout</text>
+      </g>
+      <path d="M25 3H520" stroke="#b2a393" opacity=".3" stroke-width="1.4" />
+      <rect x="498" y="304" width="11" height="2.5" rx="1.25" fill="#c9895c" />
+    </g>
+  </g>
+  <path d="M0 0H960V510H0Z" filter="url(#grain)" opacity=".068" style="mix-blend-mode:multiply" />
+</g><g class="front-art"><g transform="translate(804 183) rotate(3)">
+    <ellipse cx="34" cy="250" rx="106" ry="26" fill="#73371d" opacity=".41" filter="url(#ambient)" />
+    <ellipse cx="3" cy="248" rx="68" ry="15" fill="#532515" opacity=".7" filter="url(#contact)" />
+    <path d="M-87 36H87L64 239C62 261 -62 261 -64 239Z" fill="url(#porcelain)" />
+    <path d="M-65 230C-62 252 62 252 65 230" fill="none" stroke="#a87855" opacity=".45" stroke-width="2" />
+    <path d="M-85 97Q0 131 85 97L74 197Q0 227 -74 197Z" fill="#5e311f" opacity=".22" />
+    <path d="M-85 93Q0 128 85 93L74 191Q0 224 -74 191Z" fill="url(#sleeve)" />
+    <path d="M-85 93Q0 128 85 93M-74 189Q0 221 74 189" fill="none" stroke="#c3865c" opacity=".7" stroke-width="1.5" />
+    <g transform="translate(-11 155) rotate(-28)">
+      <ellipse rx="17" ry="23" fill="#f7d2a2" />
+      <path d="M5 -22C-13 -7 10 3 -5 22" fill="none" stroke="#864226" stroke-width="4" />
+    </g>
+    <path d="M-87 37L-85 58C-60 79 61 81 85 56L87 37Z" fill="#6c3b24" opacity=".2" />
+    <path d="M-96 28V41C-95 81 95 81 96 41V28Z" fill="url(#lid)" />
+    <ellipse cy="28" rx="96" ry="28" fill="#382721" />
+    <path d="M-90 27L-82 5H82L90 27C90 62 -90 62 -90 27Z" fill="url(#lid)" />
+    <ellipse cy="5" rx="82" ry="25" fill="url(#lidTop)" stroke="#6b5548" stroke-width="1.5" />
+    <ellipse cy="4" rx="68" ry="19" fill="#30221f" stroke="#806250" stroke-width="1" />
+    <ellipse cy="7" rx="64" ry="15" fill="url(#lidTop)" />
+    <path d="M-91 32C-80 58 65 67 94 32" fill="none" stroke="#7d6354" opacity=".64" stroke-width="1.5" />
+    <path d="M-44 -7Q-24 -14 -5 -13" fill="none" stroke="#191413" stroke-width="5" stroke-linecap="round" />
+    <path d="M-67 2Q-64 13 -30 18" fill="none" stroke="#b0967c" opacity=".4" stroke-width="1.5" />
+  </g>
+  </g></svg>

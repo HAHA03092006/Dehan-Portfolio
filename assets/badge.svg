@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Thẻ điểm danh đã xác nhận">
+  <defs>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a38bea"/><stop offset=".5" stop-color="#7455bd"/><stop offset="1" stop-color="#50338d"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#e9dcff"/><stop offset=".55" stop-color="#cbb3f9"/><stop offset="1" stop-color="#aa8beb"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".8" y2=".8">
+      <stop stop-color="#b299e1"/><stop offset="1" stop-color="#7953b4"/>
+    </linearGradient>
+    <linearGradient id="check" x2=".6" y2="1">
+      <stop stop-color="#9c72df"/><stop offset="1" stop-color="#633ca5"/>
+    </linearGradient>
+    <filter id="blur" x="-.4" y="-1" width="1.8" height="3">
+      <feGaussianBlur stdDeviation="2.8"/>
+    </filter>
+  </defs>
+  <ellipse cx="48" cy="83" rx="29" ry="4.5" fill="#503986" opacity=".23" filter="url(#blur)"/>
+  <g transform="rotate(-10 47 47)">
+    <path d="M39 28L20 8Q17 4 23 3L31 3L49 22L64 4L75 6Q79 7 75 11L53 33Z" fill="url(#strap)"/>
+    <path d="M30 4L47 25M66 6L52 23" fill="none" stroke="#c6acff" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="20" y="25" width="56" height="58" rx="9" fill="url(#edge)"/>
+    <rect x="18" y="21" width="56" height="58" rx="9" fill="url(#case)" stroke="#d8c4fc" stroke-width="1.2"/>
+    <rect x="23" y="34" width="46" height="39" rx="5.5" fill="#fdfaff"/>
+    <rect x="36" y="25" width="20" height="5" rx="2.5" fill="#7452a7"/>
+    <rect x="41" y="17" width="10" height="11" rx="2" fill="url(#strap)"/>
+    <rect x="42" y="20" width="8" height="3" rx="1.5" fill="#d9c7f4"/>
+    <circle cx="38" cy="47" r="7" fill="#a38bd4"/>
+    <path d="M27 63Q27 55 38 55T49 63V65H27Z" fill="#8363c0"/>
+    <path d="M53 43H63M53 49H60" stroke="#c4b1e4" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+  <circle cx="69" cy="68" r="15" fill="#5d3d91"/>
+  <circle cx="68" cy="65.5" r="14.5" fill="url(#check)" stroke="#d4b9ff" stroke-width="1.2"/>
+  <path d="M61 65L66 70L75 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

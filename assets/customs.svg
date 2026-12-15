@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Bộ chứng từ được phê duyệt">
+  <defs>
+    <linearGradient id="back" x2=".75" y2="1">
+      <stop stop-color="#86d5c0"/><stop offset="1" stop-color="#117b70"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".65" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#ddf1e9"/>
+    </linearGradient>
+    <linearGradient id="seal" x2=".6" y2="1">
+      <stop stop-color="#4abaae"/><stop offset=".65" stop-color="#178677"/><stop offset="1" stop-color="#096c66"/>
+    </linearGradient>
+    <filter id="blur" x="-.4" y="-1" width="1.8" height="3">
+      <feGaussianBlur stdDeviation="2.7"/>
+    </filter>
+  </defs>
+  <ellipse cx="49" cy="83" rx="30" ry="4.5" fill="#1d635c" opacity=".21" filter="url(#blur)"/>
+  <g transform="rotate(-13 46 45)">
+    <rect x="15" y="15" width="54" height="66" rx="6" fill="#176c66"/>
+    <rect x="14" y="12" width="54" height="66" rx="6" fill="url(#back)"/>
+    <path d="M19 17H54M18 21V72" fill="none" stroke="#a6e9cf" stroke-linecap="round" stroke-width="1.8"/>
+  </g>
+  <g transform="rotate(6 49 46)">
+    <path d="M29 11H59L75 26V76Q75 81 70 81H29Q24 81 24 76V16Q24 11 29 11Z" fill="#67aa9b"/>
+    <path d="M28 8H59L74 23V73Q74 78 69 78H28Q23 78 23 73V13Q23 8 28 8Z" fill="url(#paper)" stroke="#b4d8cd" stroke-width="1.3"/>
+    <path d="M59 8L74 23H63Q59 23 59 19Z" fill="#82beae"/>
+    <path d="M32 21H47" fill="none" stroke="#198a79" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M32 32H64M32 40H57" stroke="#80b4a9" stroke-width="3.4"/>
+      <path d="M32 50H62V65H32ZM32 57H61M42 50V65" stroke="#8dbdb1" stroke-width="2.2"/>
+    </g>
+  </g>
+  <circle cx="68" cy="68" r="17" fill="#115c56"/>
+  <circle cx="67" cy="65" r="17" fill="url(#seal)" stroke="#89d6c4" stroke-width="1.35"/>
+  <path d="M59 65L65 71L76 59" fill="none" stroke="#f8fff9" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

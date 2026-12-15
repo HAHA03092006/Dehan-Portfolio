@@ -8,7 +8,12 @@ const t = text => text.split('|')[Number(en)] || text.split('|')[0]
 const dialog = $('#project')
 const nav = $('#nav')
 const languages = $('#languages')
+const tilt = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
 const paths = {
+  out:'M5 19 19 5M6 5h13v13',
+  left:'m15 5-7 7 7 7',
+  right:'m9 5 7 7-7 7',
+  orbit:'M6 7C3.4 8.1 2 9.9 2 12c0 3.1 4.5 5.5 10 5.5s10-2.4 10-5.5c0-2.1-1.6-4-5-5m-1 3-1-4 4-1M9 12h6',
   down:'M12 3v17m-7-7 7 7 7-7',
   arrow:'M3 12h18m-7-7 7 7-7 7',
   download:'M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5',
@@ -86,8 +91,9 @@ function detail(i, print = false) {
     const src = 'assets/' + name + '.webp'
     return `<h3>${label}</h3><a target="_blank" rel="noopener" href="${src}"><img loading="lazy" alt="${label}" src="${src}"></a>`
   }).join('')
-  return `<h2 id="${print ? 'p' + i : 'detail-title'}">${t(title)}</h2>
-    <p class="question">${t(question)}</p>${results}
+  const art = !print && pdf ? `<img width="166" height="88" class="detail-art" src="assets/${projects[i].cover}.svg" alt="">` : ''
+  return `<div class="detail-heading"><div><h2 id="${print ? 'p' + i : 'detail-title'}">${t(title)}</h2>
+    <p class="question">${t(question)}</p></div>${art}</div>${results}
     ${pdf ? `<h3 class="role">${t('Phần tôi phụ trách|My contribution')}</h3>` : ''}
     <p>${t(overview)}</p>${documentLink}<h3>${t(heading)}</h3>${rows}
     ${pdf ? `<h3>${t('Kết luận và đề xuất|Findings and recommendations')}</h3>` : ''}
@@ -95,16 +101,20 @@ function detail(i, print = false) {
 }
 
 function card(project, i) {
-  const {category, cover, position, coverSize, tags, title, highlight, question, pdf} = project
+  const {category, cover, tags, title, highlight, question, pdf} = project
   if (filter !== 'all' && category !== filter) return ''
   const download = pdf
     ? `<a class="download-case" href="case-studies/${pdf}" download hreflang="vi"
          aria-label="${t('Tải PDF tiếng Việt|Download Vietnamese PDF')} · ${t(title)}">${icon('download')} PDF${en ? ' (VI)' : ''}</a>`
     : ''
   const cta = pdf ? t('Xem case study|View case study') : t('Xem dự án|View project')
-  return `<div class="project-item">
+  const layers = tilt.matches ? ['#base-layer', '#object-layer'] : ['']
+  const art = pdf
+    ? `<span class="photo ${cover}">${layers.map(hash => `<img src="assets/${cover}.svg${hash}" alt="" width="960" height="510" decoding="async">`).join('')}</span>`
+    : `<span class="mini-icon"><img src="assets/${cover}.svg" alt="" width="64" height="64" loading="lazy"></span>`
+  return `<div class="project-item ${pdf ? 'feature' : 'compact'}">
     <button class="card" data-id="${i}" aria-haspopup="dialog">
-      <span class="photo" style="background-image:url(assets/${cover}.webp);background-position:${position};background-size:${coverSize}"></span>
+      ${art}
       <small>${t(tags)}</small><h3>${t(title)}</h3><p>${t(highlight || question)}</p>
       <span class="case-label">${cta} ${icon('arrow')}</span>
     </button>${download}
@@ -169,6 +179,11 @@ function render() {
   $('#detail-language').ariaLabel = t('Switch to English|Chuyển sang tiếng Việt')
   $('#close-project').ariaLabel = t('Đóng dự án|Close project')
   $('#menu').ariaLabel = t('Điều hướng|Navigation')
+  $('.spin-left').ariaLabel = t('Xoay mô hình sang trái|Rotate model left')
+  $('.spin-right').ariaLabel = t('Xoay mô hình sang phải|Rotate model right')
+  $('.spin-home').ariaLabel = t('Đặt lại góc nhìn 3D|Reset 3D view')
+  $('.spin-home').title = $('.spin-home').ariaLabel
+  $('.model-stage').ariaLabel = t('Mô hình xe container. Kéo ngang hoặc dùng phím mũi tên để xoay.|Container truck. Drag horizontally or use arrow keys to turn.')
   $('.filters').ariaLabel = t('Lọc dự án|Filter projects')
   $('#grid').innerHTML = projects.map(card).join('')
   $('#matches').textContent = all('.card').length + t(' dự án| projects')
@@ -274,3 +289,16 @@ window.addEventListener('resize', indicateSection)
 render()
 syncProject()
 indicateSection()
+
+// Keep the text on a steady plane. Only the artwork follows the pointer.
+$('#grid').addEventListener('pointermove', e => {
+  const item = e.target.closest('.project-item')
+  if (!tilt.matches || !item || e.pointerType !== 'mouse') return
+  const rect = item.getBoundingClientRect()
+  const x = (e.clientX-rect.left)/rect.width - .5
+  const y = (e.clientY-rect.top)/rect.height - .5
+  item.style.setProperty('--tiltX', (-y*7).toFixed(2)+'deg')
+  item.style.setProperty('--tiltY', (x*9).toFixed(2)+'deg')
+  item.style.setProperty('--slideX', (x*13).toFixed(2)+'px')
+  item.style.setProperty('--slideY', (y*9).toFixed(2)+'px')
+})

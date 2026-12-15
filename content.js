@@ -65,9 +65,7 @@ const projects = [
     "conclusion": "Ở kịch bản cơ sở, giá trị hiện tại ròng sau 5 năm là âm 419,8 triệu đồng với tỷ lệ chiết khấu 12%. Tôi đề xuất thử nghiệm 12 tuần với 5 container và ngân sách tối đa 198 triệu đồng để kiểm chứng quy trình trước khi mở rộng.|The base case yielded a negative five-year net present value of VND 419.8 million at a 12% discount rate. I proposed a 12-week pilot with five containers and a VND 198 million budget cap to validate the workflow before scaling.",
     "pdf": "01_Mekong_Shrimp_Foods.pdf",
     "repository": "FINAL-ASSIGNMENT---Group-7",
-    "cover": "projects",
-    "position": "left top",
-    "coverSize": "200% 200%",
+    "cover": "mekong-studio",
     "diagrams": [
       "bpmn",
       "architecture"
@@ -112,9 +110,7 @@ const projects = [
     ],
     "conclusion": "Bước tiếp theo là kiểm thử đồng thời trên MySQL. Tôi đề xuất khóa dòng tồn kho trước khi kiểm tra số dư trong giao tác. Nếu chỉ đủ sữa cho một ly, chỉ một trong hai đơn được thanh toán.|The next step is a concurrent test on MySQL. I proposed locking the stock row before checking availability inside the transaction. If there is only enough milk for one drink, only one sale should succeed.",
     "pdf": "02_Coffee_POS.pdf",
-    "cover": "case-studies",
-    "position": "center top",
-    "coverSize": "100% 200%",
+    "cover": "coffee-studio",
     "diagrams": []
   },
   {
@@ -156,9 +152,7 @@ const projects = [
     ],
     "conclusion": "Trong 15 lượt mô phỏng mỗi phương án, số lần tính lại tuyến giảm từ 578 xuống 375 khi chuyển từ lịch định kỳ sang xử lý theo sự kiện. Tôi đề xuất thử nghiệm theo từng điều kiện vận hành trước khi áp dụng thực tế.|Across 15 simulated runs per strategy, event-based replanning reduced recalculations from 578 to 375 versus a fixed schedule. I proposed field trials under different operating conditions before deployment.",
     "pdf": "03_ETA_Dong.pdf",
-    "cover": "case-studies",
-    "position": "center bottom",
-    "coverSize": "100% 200%",
+    "cover": "eta-studio",
     "diagrams": []
   },
   {
@@ -180,9 +174,7 @@ const projects = [
     ],
     "conclusion": "Gợi ý kiểm thử phân quyền của tôi là đăng nhập bằng tài khoản sinh viên và thử tạo phiên. Kết quả mong đợi là hệ thống từ chối thao tác này, kể cả khi người dùng biết mã của phiên khác.|My proposed access test is to sign in as a student and attempt to create a session. The system should deny the action even if the student knows another session code.",
     "repository": "Student-Attendance-System",
-    "cover": "systems",
-    "position": "left top",
-    "coverSize": "100% 200%",
+    "cover": "badge",
     "diagrams": []
   },
   {
@@ -203,9 +195,7 @@ const projects = [
       ]
     ],
     "conclusion": "Trong mô hình của nhóm, vị trí container và tình trạng vận đơn là hai trường riêng. Bên nhận cần kiểm tra cả hai trước khi điều xe.|Our model tracks container location and bill of lading status separately. The consignee checks both before arranging pickup.",
-    "cover": "projects",
-    "position": "left bottom",
-    "coverSize": "200% 200%",
+    "cover": "cargo",
     "diagrams": []
   },
   {
@@ -226,9 +216,7 @@ const projects = [
       ]
     ],
     "conclusion": "Tôi đề xuất dùng mã định danh và API có xác thực để chuyển đúng trường dữ liệu cần cho thủ tục. Chiết khấu chuyến sau chỉ hiển thị cho các bên giao dịch.|I proposed identifiers and an authenticated API to exchange only required fields. Future discounts remain visible only to the trading parties.",
-    "cover": "projects",
-    "position": "right bottom",
-    "coverSize": "200% 200%",
+    "cover": "customs",
     "diagrams": []
   }
 ]

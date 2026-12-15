@@ -4,7 +4,7 @@ Portfolio tiếng Việt và tiếng Anh của Nguyễn Chí Cường, tập tru
 
 ## Chỉnh sửa
 
-Mở `index.html` bằng trình duyệt để xem trước. Website sử dụng HTML, CSS và JavaScript thuần.
+Mở `index.html` bằng trình duyệt để xem trước. Website sử dụng HTML, CSS và JavaScript. Mô hình xe dùng Three.js r169 lưu cục bộ, không tải mã từ dịch vụ bên ngoài.
 
 | Tệp | Nội dung |
 | --- | --- |
@@ -12,9 +12,17 @@ Mở `index.html` bằng trình duyệt để xem trước. Website sử dụng 
 | `content.js` | Email, tài khoản GitHub, kỹ năng và từng dự án. Dùng dấu `\|` để ngăn cách hai ngôn ngữ. |
 | `style.css` | Màu, bố cục, giao diện di động và bản in. |
 | `app.js` | Bộ lọc, chuyển ngôn ngữ, cửa sổ chi tiết và in hồ sơ. |
-| `assets/` | Hình minh họa, sơ đồ và phông chữ Inter kèm giấy phép. |
+| `scene.js` | Hình học xe và mặt đường, ánh sáng, máy ảnh và điều khiển xoay. |
+| `assets/` | Bìa SVG, sơ đồ, ảnh dự phòng, phông chữ Inter và bản dựng Three.js kèm giấy phép. |
+| `case-studies/` | PDF tiếng Việt đã ẩn danh. |
 
-Để thêm dự án, sao chép một đối tượng trong danh sách `projects` của `content.js`. Đặt `category` thành `logistics` hoặc `systems`. Với ảnh riêng, lưu vào `assets/` ở định dạng WebP, đặt `cover` bằng tên ảnh bỏ đuôi, `coverSize` là `cover` và `position` là `center`. Để `diagrams` là `[]` nếu không có sơ đồ.
+Để thêm dự án, sao chép một đối tượng trong danh sách `projects` của `content.js`. Đặt `category` thành `logistics` hoặc `systems`. Lưu hình vào `assets/` ở định dạng SVG, đặt `cover` bằng tên ảnh bỏ đuôi. Để `diagrams` là `[]` nếu không có sơ đồ. Dự án có `pdf` dùng bìa ngang 960 × 510 và đường dẫn riêng theo `slug`. Dự án còn lại dùng biểu tượng vuông.
+
+## Hiển thị 3D
+
+Kéo xe theo chiều ngang, dùng phím mũi tên hoặc hai nút xoay để đổi góc nhìn. Nhấn Home hoặc nút giữa để trở về góc ban đầu. Nếu trình duyệt không hỗ trợ WebGL 2, trang giữ ảnh `assets/freight.webp` dựng từ mô hình. Khi thay đổi mô hình, cập nhật ảnh này và kiểm tra lại trên điện thoại.
+
+Các tệp `*-studio.svg` có thể hiển thị độc lập. Trên máy tính, hai đoạn định danh `#base-layer` và `#object-layer` tách nền và vật thể trên bìa. Thiết bị cảm ứng và chế độ giảm chuyển động dùng hình hoàn chỉnh. Mã nguồn Three.js tuân theo giấy phép trong `assets/Three-LICENSE.txt`.
 
 ## GitHub Pages
 

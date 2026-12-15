@@ -8,13 +8,14 @@
   <meta name="description" content="Portfolio Business Analyst của Nguyễn Chí Cường. Xem ba case study về truy xuất chuỗi lạnh Mekong Shrimp Foods, giao tác Coffee POS và dự báo ETA trong giao hàng chặng cuối.">
   <meta property="og:title" content="Nguyễn Chí Cường — Business Analyst">
   <meta property="og:description" content="Các dự án phân tích nghiệp vụ, hệ thống thông tin và Smart Logistics.">
-  <meta property="og:image" content="https://HAHA03092006.github.io/Dehan-Portfolio/assets/container.webp">
+  <meta property="og:image" content="https://haha03092006.github.io/Dehan-Portfolio/assets/freight.webp">
   <link rel="icon" href="assets/brand.svg">
   <link rel="preload" href="assets/inter-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/container.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="content.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <link rel="preload" href="assets/freight.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="content.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
+  <script src="scene.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects" data-en="Skip to projects">Đến dự án</a>
@@ -35,7 +36,7 @@
           <button type="button" lang="vi" value="vi">Tiếng Việt</button>
           <button type="button" lang="en" value="en">English</button>
         </div>
-        <a class="button contact-button" href="#contact"><span data-icon="mail"></span><span data-en="Contact">Liên hệ</span></a>
+        <a class="button contact-button" href="#contact"><span data-en="Contact">Liên hệ</span><span data-icon="out"></span></a>
         <button class="icon-button menu" id="menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button>
       </div>
     </div>
@@ -52,7 +53,16 @@
             <a class="button secondary resume" href="#print"><span data-icon="download"></span><span data-en="Print or save PDF">In hoặc lưu PDF</span></a>
           </div>
         </div>
-        <div class="illustration" aria-hidden="true"><img src="assets/container.webp" fetchpriority="high" alt="" width="1536" height="1024"></div>
+        <div class="illustration" id="fleet">
+          <div class="model-stage">
+            <img src="assets/freight.webp" alt="" fetchpriority="high" width="1440" height="936">
+          </div>
+          <div class="model-controls" hidden>
+            <button type="button" class="spin-left"><span data-icon="left"></span></button>
+            <button type="button" class="spin-home"><span data-icon="orbit"></span><span data-en="Drag to rotate">Kéo để xoay</span></button>
+            <button type="button" class="spin-right"><span data-icon="right"></span></button>
+          </div>
+        </div>
       </div>
     </section>
     <section class="projects" id="projects">
