@@ -1,0 +1,3465 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102841'/%3E%3Cpath d='M16 4L5 10V22L16 28L27 22V10L16 4ZM5 10L16 16L27 10M16 16V28M10 7L21 13V18' fill='none' stroke='%2355e2c3' stroke-width='2.2'/%3E%3C/svg%3E">
+  <meta name="description" content="Mô phỏng ưu tiên kiểm tra đơn hàng Olist theo năng lực của ca trực.">
+  <meta name="referrer" content="no-referrer">
+  <title>ShipSense · Mô phỏng ca kiểm tra</title>
+  <style>
+#ship{--ink:#152944;--sub:#5b6e85;--line:#e1e7ef;--teal:#00766d;--light:#edf9f7;--bg:#f4f6fa;color:var(--ink);background:var(--bg);font:14px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+*{box-sizing:border-box}
+button,input,textarea,select{color:inherit;font:inherit}
+button,select,summary,label:has(input[type=date]){cursor:pointer}
+button{background:none;border:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;font-weight:600}
+button:hover:not(:disabled){background:#e3eef2}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #5eb5ee;outline-offset:1px}
+button[aria-label]{width:34px;height:34px}
+h1,h2,p{margin:0}
+h1{font-size:29px;letter-spacing:-.8px;line-height:1.3}
+h2{font-size:17px;letter-spacing:-.35px}
+p,.muted{color:var(--sub);font-weight:400}
+p{margin-top:4px}
+svg{flex-shrink:0}
+.wrap{width:94%;max-width:1420px;margin:0 auto}
+.mast{background:#102841;color:white}
+.top,.brand,nav,.extra,.intro,.tools,.date,.rates,.kpi,.barhead,.filters,.pagination,.pagination div,.route,.order,.facts>div, .message,.foot,.actions{display:flex;align-items:center}
+.top{height:69px;gap:6%}
+.brand{gap:9px;font-size:23px;font-weight:700;letter-spacing:-.7px}
+.brand svg{color:#55e2c3;stroke-width:2}
+nav{gap:24px;height:100%}
+nav button{height:100%;color:#cedae8;border-radius:0;gap:10px;position:relative;padding:0 8px;font-weight:500}
+nav button:hover:not(:disabled),.extra button:hover:not(:disabled){background:#1c3957;color:white}
+nav button.active{color:#74f0d5;font-weight:600}
+nav button.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#59debe;border-radius:3px 3px 0 0}
+nav span{background:#ffa957;color:#192737;padding:0 6px;border-radius:15px;font-size:12px}
+.extra{margin-left:auto;gap:20px}
+.extra span,.badge{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border-radius:18px;padding:4px 10px;font-size:12px;font-weight:500}
+.extra span{color:#bcefe2;background:#203e53}
+.extra span:before,.badge:before{content:"";background:currentColor;border-radius:50%;width:6px;height:6px}
+.extra span:before{background:#5be5bd}
+.intro,.barhead,.pagination,.route,.order,.facts>div,.message,.foot{justify-content:space-between;gap:12px}
+.intro{margin:26px 0 22px}
+.tools{gap:13px}
+.date,.rates,.filters label,.filters select,.filters button,.pagination button,.outline{background:white;border:1px solid #d7dfe9;box-shadow:0 1px 2px #10284106;border-radius:9px}
+.date,.rates{height:41px;white-space:nowrap}
+.date button{color:var(--sub)}
+.date label{position:relative;display:flex;align-items:center;gap:9px;font-weight:600;padding:0 9px}
+.date input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.date:focus-within{outline:2px solid #5eb5ee}
+.rates{padding:3px}
+.rates button{height:100%;min-width:51px;color:var(--sub);font-size:13px}
+.rates button[aria-pressed=true],.primary{background:var(--teal);color:white}
+.rates button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled){background:#005f58}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.kpi,.panel{background:white;border:1px solid var(--line);box-shadow:0 2px 4px #16264b04;border-radius:14px;min-width:0}
+.kpi{gap:15px;padding:18px 21px}
+.bubble{width:45px;height:45px;display:grid;place-items:center;border-radius:13px}
+.blue{background:#eaf2ff;color:#3469d7}
+.violet{background:#f1edff;color:#7257cd}
+.green,.checked,.resolved{background:#dcf7ed;color:#057362}
+.orange,.escalated{background:#fff0dc;color:#9e5208}
+.label{font-size:13px;font-weight:500;color:#55667e;margin-bottom:2px}
+.kpi b{font-size:26px;line-height:1.23;letter-spacing:-.75px}
+small{font-size:13px;color:var(--sub)}
+.layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(385px,1fr);align-items:start;gap:20px}
+.barhead{min-height:69px;padding:15px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h2 span:not(.muted){font-size:12px;background:#e5f6f3;color:var(--teal);margin-left:5px;padding:4px 8px;vertical-align:2px;border-radius:12px}
+.filters{gap:8px;font-size:13px;color:#44566c}
+.filters label,.filters select,.filters button,.pagination button{border-radius:7px;height:34px}
+.filters label{display:flex;align-items:center;gap:6px;padding:0 9px;color:#7b879b}
+.filters input{width:100px;border:0;outline:0;color:var(--ink);background:none}
+.filters label:focus-within{border-color:var(--teal)}
+.filters select{width:135px;padding:0 6px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap;width:100%}
+td,th{padding:0 12px;height:50px;border-bottom:1px solid #e9edf3}
+th{background:#f8fafd;color:#546780;font-weight:600;font-size:12px;height:40px}
+td:first-child,th:first-child{padding-left:20px}
+td:last-child,th:last-child{padding-right:18px}
+.queue td:first-child{color:var(--sub)}
+.queue td i{font-style:normal;font-size:15px;color:#79899c;padding:0 4px}
+.queue td button{letter-spacing:.15px;font-weight:600}
+.queue tbody tr{cursor:pointer}
+.queue tbody tr:hover{background:#f4f8fa}
+.queue tr.chosen{background:#eaf8f5;box-shadow:inset 3px 0 var(--teal)}
+.chosen td button,.chosen td:first-child,.good,summary,.compare tbody tr:first-child strong{color:var(--teal)}
+.score{font-weight:600}
+.open{color:#566882;background:#eef2f7}
+.open:before{background:#8999ae}
+.pagination{padding:13px 19px;color:var(--sub);font-size:13px}
+.pagination div{gap:12px}
+.pagination button{width:29px;height:29px}
+.detail{padding:18px 21px}
+.order strong{font-size:17px}
+.order span{color:var(--sub);font-size:13px}
+.route{background:#eaf7f6;border-radius:10px;margin:14px 0;padding:14px 17px;color:#075e59}
+.route>div{max-width:40%;overflow-wrap:anywhere}
+.route>div:last-child{text-align:right}
+.route b{font-size:19px}
+.route small{display:block;font-size:12px;color:#3a696a}
+.route .track{display:flex;flex-grow:1;align-items:center;gap:7px;color:#0b8e82}
+.track:before,.track:after{content:"";flex:1;border-top:1.5px dashed #68b4aa}
+.facts>div{padding:4px 0;font-size:13px}
+.facts>div>span{color:var(--sub)}
+.warn{color:#b0570b}
+details{margin:8px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+summary{font-weight:500}
+.detail label{font-weight:600;font-size:13px}
+textarea{width:100%;border:1px solid #d7dfe9;min-height:66px;display:block;resize:vertical;border-radius:8px;padding:10px;margin-top:6px;font-size:13px;background:white}
+textarea::placeholder,input::placeholder{color:#728197}
+.actions{gap:9px;margin-top:13px}
+.primary,.outline{min-height:40px;padding:9px 12px;font-size:13px;border-radius:8px}
+.actions button{flex:auto}
+.actions .outline{color:#24516a}
+.event{overflow-wrap:anywhere;font-size:13px;white-space:pre-wrap;border-left:2px solid #209987;padding-left:12px;margin:12px 0}
+.event small{display:block;font-size:12px;margin:3px 0}
+.empty{padding:52px 24px;text-align:center;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);padding:18px 0 24px}
+.message{padding:6px 15px;color:#08644e;background:#d6f8ea;border-radius:8px;margin-bottom:15px}
+.error{background:#ffeded}
+.error,.validation{color:#aa2e24;font-size:13px}
+.compare{margin-bottom:18px;overflow:hidden}
+.compare h2,.compare p{padding:18px 20px 0}
+.compare p{padding:4px 20px 17px;font-size:13px}
+.compare h2+div,.compare div+p{margin-top:14px}
+.bar{display:inline-block;width:90px;vertical-align:middle;margin-right:5px}
+.bar i{display:block;border-radius:3px;background:#8fa6bf;height:10px}
+tr:first-child .bar i{background:var(--teal)}
+dialog{color:var(--ink);width:min(92%,500px);border:0;padding:0 22px 20px;border-radius:16px}
+dialog::backdrop{background:#091d3777}
+dialog .barhead{padding:10px 0}
+dialog p{margin:12px 0}
+@media(max-width:1199px){.wrap{width:96%}.layout{gap:12px}.metrics{gap:12px}.kpi{padding:15px}.barhead{padding:13px 14px}.detail{padding:16px}.top{gap:4%}nav{gap:10px}td,th{padding:0 7px}}
+@media(max-width:999px){.layout{grid-template-columns:1fr}.wrap{width:94%}.top{gap:12px}.intro{flex-wrap:wrap}.extra span{display:none}.kpi{gap:9px}.bubble{width:34px;height:34px}.kpi b{font-size:22px}.intro{margin-top:18px}nav{gap:4px}nav button{font-size:13px;gap:6px}.barhead{min-height:58px}}
+@media(max-width:760px){.top{height:auto;flex-wrap:wrap;gap:4px;padding-top:11px}.brand{font-size:21px}.extra span{display:flex}.extra{gap:5px}nav{order:3;width:100%;height:47px;justify-content:space-between}nav button{padding:0 4px}nav svg{display:none}.intro p{font-size:13px}h1{font-size:24px}.metrics{grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}.kpi{padding:11px}.label{font-size:12px}.intro{margin-bottom:14px}.tools{gap:6px;justify-content:space-between;width:100%}.date label{padding:0 1px;font-size:13px}.date button,.filters button{width:29px}.rates button{min-width:41px}.filters label{flex:1;min-width:0}.filters input{min-width:0;width:100%}.filters{width:100%}.filters select{width:120px}.foot{align-items:start;flex-direction:column;gap:4px}.actions{flex-wrap:wrap}td:first-child,th:first-child{padding-left:12px}.extra span{font-size:11px}.detail{padding:14px}.date,.rates{height:38px}}
+@media(max-width:380px){.bubble,.date label svg{display:none}.extra span{display:none}nav button{font-size:12px}.actions button{width:100%}}
+
+/* Màn hình hẹp giữ đủ trạng thái và điểm trên hai dòng. */
+@media(max-width:610px){
+  .queue table,.queue tbody{display:block}
+  .queue thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .queue tbody tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:26px 26px;padding:7px 9px;align-items:center;border-bottom:1px solid var(--line)}
+  .queue td,.queue td:first-child,.queue td:last-child{display:block;height:auto;border:0;padding:0 4px}
+  .queue td:first-child{grid-area:1 / 1 / 3 / 2;text-align:center;min-width:32px;font-size:12px}
+  .queue td:nth-child(2){grid-area:1 / 2}
+  .queue td:nth-child(3){grid-area:2 / 2;color:var(--sub);font-size:12px}
+  .queue td:nth-child(4){display:none}
+  .queue td:nth-child(5){grid-area:1 / 3;text-align:right}
+  .queue td:nth-child(5):before{content:'Điểm ';font-weight:400;color:var(--sub)}
+  .queue td:nth-child(6){grid-area:2 / 3;text-align:right}
+  .queue .badge{font-size:11px;padding:3px 7px}
+  .pagination{padding:12px}
+  .queue td i{padding:0}
+}
+
+body{margin:0;background:#f4f6fa}
+a{color:inherit;text-decoration:none}
+a.brand:hover{color:#74f0d5}
+.extra{gap:10px}
+.date select{background:transparent;border:0;min-height:36px;color:var(--ink);font-size:14px}
+.date label{gap:6px;padding:0 5px}
+.foot a,.foot button,.go-back{color:#23576a;font-weight:600}
+.foot a:hover,.foot button:hover,.go-back:hover{text-decoration:underline}
+.go-back{display:none}
+dialog{max-height:85vh}
+dialog p{color:#3d556b}
+dialog>.primary{width:100%;margin-top:4px}
+#confirm-reset .primary{background:#a63424}
+#confirm-reset .primary:hover{background:#8b2319}
+.barhead{row-gap:8px}
+aside{scroll-margin-block:12px}
+aside:focus{outline:0}
+td.score{font-variant-numeric:tabular-nums}
+.date label{font-variant-numeric:tabular-nums}
+button,input,select,textarea{touch-action:manipulation}
+@media(min-width:1000px){
+ aside{position:sticky;top:16px}
+}
+@media(max-width:999px){
+ .go-back{display:block;margin:18px auto 0;font-size:13px}
+ .top{gap:8px}
+}
+@media(max-width:880px) and (min-width:761px){
+ .intro{align-items:start;gap:12px}
+ .extra{gap:2px}
+ .kpi b{font-size:20px}
+ .kpi{padding:10px}
+ .label{font-size:12px}
+ nav button{padding:0 3px}
+ .mast .brand{font-size:20px}
+}
+@media(max-width:760px){
+ .foot{gap:12px;align-items:center;padding-bottom:32px}
+ .extra{gap:3px}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpi{line-height:1.2}
+ .date select{font-size:13px}
+ .filters input{font-size:14px}
+ .bubble{flex-shrink:0}
+ .intro{gap:14px}
+ .date label{gap:5px;padding:0 2px}
+ .date button[aria-label]{width:30px}
+ .rates button{min-width:39px}
+ .compare h2,.compare p{padding-left:14px;padding-right:14px}
+ .compare table,.compare tbody{display:block}
+ .compare thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .compare tr{display:grid;padding:11px 14px;border-top:1px solid var(--line);gap:4px}
+ .compare td,.compare td:first-child,.compare td:last-child{display:flex;align-items:center;gap:6px;padding:0;border:0;height:auto;white-space:normal;text-align:right;justify-content:flex-end}
+ .compare td:before{content:attr(data-title);margin-right:auto;color:var(--sub);text-align:left;font-weight:400;font-size:12px}
+ .compare td:first-child{font-weight:700}
+ .compare td .bar{width:54px;margin-right:0}
+ .actions button{min-height:44px}
+ nav button{flex:1 1 auto;white-space:nowrap}
+ nav span{font-size:11px}
+}
+@media(max-width:420px){
+ .kpi small{font-size:11px}
+ .date label svg{display:none}
+ .tools{gap:2px}
+ .rates button{min-width:37px}
+ .date select{font-size:12px}
+ nav button{font-size:12px;padding:0 2px;gap:3px}
+ .extra span{display:none}
+ .intro p{font-size:12px}
+}
+@media(max-width:350px){
+ .date button[aria-label]{width:22px}
+ nav button{font-size:11px}
+ .rates button{min-width:34px}
+ .pagination{font-size:12px;padding:10px}
+ .pagination div{gap:5px}
+ .order span{font-size:11px}
+}
+  </style>
+</head>
+<body>
+  <noscript>Cần bật JavaScript để xem mô phỏng trên trình duyệt.</noscript>
+  <div id="ship"></div>
+  <script>
+'use strict';
+// Bản mẫu ngoại tuyến. Olist, Brazilian E-Commerce Public Dataset, CC BY-NC-SA 4.0.
+// Giữ 20% đầu danh sách của ba ngày đã xếp theo điểm không làm tròn. Không lưu mã đầy đủ.
+const samples = {
+  "2018-04-01": {
+    "n": 201,
+    "late": 16,
+    "near": {
+      "5": 0,
+      "10": 0,
+      "20": 1
+    },
+    "rows": [
+      {
+        "order_id": "af090d1b",
+        "purchase_at": "2018-04-01 14:33",
+        "due_date": "2018-04-25",
+        "origin": "SP",
+        "destination": "MA",
+        "item_count": 1,
+        "freight": 22.85,
+        "promise_days": 24,
+        "route_median": 19.0,
+        "slack": 5.0,
+        "score": 0.1643588,
+        "delivered_at": "2018-04-21",
+        "late": 0,
+        "history_n": 336,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "921ccf9b",
+        "purchase_at": "2018-04-01 17:54",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "MA",
+        "item_count": 1,
+        "freight": 23.07,
+        "promise_days": 19,
+        "route_median": 19.0,
+        "slack": 0.0,
+        "score": 0.1577224,
+        "delivered_at": "2018-05-05",
+        "late": 1,
+        "history_n": 336,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "ebca4856",
+        "purchase_at": "2018-04-01 21:29",
+        "due_date": "2018-04-24",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 23.73,
+        "promise_days": 23,
+        "route_median": 18.0,
+        "slack": 5.0,
+        "score": 0.1412576,
+        "delivered_at": "2018-04-30",
+        "late": 1,
+        "history_n": 1415,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "718cb937",
+        "purchase_at": "2018-04-01 13:13",
+        "due_date": "2018-04-23",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 17.06,
+        "promise_days": 22,
+        "route_median": 18.0,
+        "slack": 4.0,
+        "score": 0.1362282,
+        "delivered_at": "2018-04-24",
+        "late": 1,
+        "history_n": 1413,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "17f97d00",
+        "purchase_at": "2018-04-01 07:56",
+        "due_date": "2018-04-26",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 23.41,
+        "promise_days": 25,
+        "route_median": 18.0,
+        "slack": 7.0,
+        "score": 0.131904,
+        "delivered_at": "2018-05-02",
+        "late": 1,
+        "history_n": 1413,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "e2fca022",
+        "purchase_at": "2018-04-01 21:29",
+        "due_date": "2018-04-26",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 22.31,
+        "promise_days": 25,
+        "route_median": 18.0,
+        "slack": 7.0,
+        "score": 0.1305955,
+        "delivered_at": "2018-04-05",
+        "late": 0,
+        "history_n": 1415,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "3f6484ca",
+        "purchase_at": "2018-04-01 23:05",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 21.88,
+        "promise_days": 19,
+        "route_median": 13.0,
+        "slack": 6.0,
+        "score": 0.1284054,
+        "delivered_at": "2018-05-06",
+        "late": 1,
+        "history_n": 5219,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "705402bc",
+        "purchase_at": "2018-04-01 00:11",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.93,
+        "promise_days": 19,
+        "route_median": 13.0,
+        "slack": 6.0,
+        "score": 0.1278409,
+        "delivered_at": "2018-04-30",
+        "late": 1,
+        "history_n": 5218,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "bd8ff252",
+        "purchase_at": "2018-04-01 16:46",
+        "due_date": "2018-04-26",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 31.0,
+        "promise_days": 25,
+        "route_median": 18.0,
+        "slack": 7.0,
+        "score": 0.1263739,
+        "delivered_at": "2018-04-13",
+        "late": 0,
+        "history_n": 1415,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "37362a3c",
+        "purchase_at": "2018-04-01 13:13",
+        "due_date": "2018-04-19",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 18,
+        "route_median": 13.0,
+        "slack": 5.0,
+        "score": 0.1187283,
+        "delivered_at": "2018-04-13",
+        "late": 0,
+        "history_n": 5219,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "390e5f12",
+        "purchase_at": "2018-04-01 10:03",
+        "due_date": "2018-04-24",
+        "origin": "SP",
+        "destination": "CE",
+        "item_count": 1,
+        "freight": 20.01,
+        "promise_days": 23,
+        "route_median": 18.0,
+        "slack": 5.0,
+        "score": 0.1163208,
+        "delivered_at": "2018-04-23",
+        "late": 0,
+        "history_n": 601,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "620b3433",
+        "purchase_at": "2018-04-01 17:28",
+        "due_date": "2018-04-25",
+        "origin": "SP",
+        "destination": "PE",
+        "item_count": 1,
+        "freight": 21.37,
+        "promise_days": 24,
+        "route_median": 17.0,
+        "slack": 7.0,
+        "score": 0.1162267,
+        "delivered_at": "2018-04-12",
+        "late": 0,
+        "history_n": 716,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "ca2b0202",
+        "purchase_at": "2018-04-01 18:44",
+        "due_date": "2018-04-25",
+        "origin": "SP",
+        "destination": "PE",
+        "item_count": 1,
+        "freight": 22.47,
+        "promise_days": 24,
+        "route_median": 17.0,
+        "slack": 7.0,
+        "score": 0.1149403,
+        "delivered_at": "2018-04-30",
+        "late": 1,
+        "history_n": 716,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "80700def",
+        "purchase_at": "2018-04-01 11:49",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 21.88,
+        "promise_days": 19,
+        "route_median": 14.0,
+        "slack": 5.0,
+        "score": 0.114141,
+        "delivered_at": "2018-04-23",
+        "late": 1,
+        "history_n": 915,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "1e43c5d7",
+        "purchase_at": "2018-04-01 10:58",
+        "due_date": "2018-04-27",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 44.49,
+        "promise_days": 26,
+        "route_median": 18.0,
+        "slack": 8.0,
+        "score": 0.1121102,
+        "delivered_at": "2018-04-24",
+        "late": 0,
+        "history_n": 1413,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "e2bdd501",
+        "purchase_at": "2018-04-01 22:29",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 25.59,
+        "promise_days": 19,
+        "route_median": 14.0,
+        "slack": 5.0,
+        "score": 0.1113302,
+        "delivered_at": "2018-04-17",
+        "late": 0,
+        "history_n": 915,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "dd0772fc",
+        "purchase_at": "2018-04-01 18:58",
+        "due_date": "2018-04-23",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 34.27,
+        "promise_days": 22,
+        "route_median": 13.0,
+        "slack": 9.0,
+        "score": 0.1101265,
+        "delivered_at": "2018-04-11",
+        "late": 0,
+        "history_n": 5219,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "73ab3121",
+        "purchase_at": "2018-04-01 21:17",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 19,
+        "route_median": 14.0,
+        "slack": 5.0,
+        "score": 0.1050758,
+        "delivered_at": "2018-05-03",
+        "late": 1,
+        "history_n": 915,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "9c7f8270",
+        "purchase_at": "2018-04-01 19:12",
+        "due_date": "2018-04-20",
+        "origin": "RJ",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 17.06,
+        "promise_days": 19,
+        "route_median": 13.5,
+        "slack": 5.5,
+        "score": 0.0949185,
+        "delivered_at": "2018-04-10",
+        "late": 0,
+        "history_n": 64,
+        "median_source": "route",
+        "history_origin": "RJ",
+        "rank": 999
+      },
+      {
+        "order_id": "d43472e0",
+        "purchase_at": "2018-04-01 11:51",
+        "due_date": "2018-04-23",
+        "origin": "MG",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 18.97,
+        "promise_days": 22,
+        "route_median": 17.0,
+        "slack": 5.0,
+        "score": 0.0926518,
+        "delivered_at": "2018-04-16",
+        "late": 0,
+        "history_n": 187,
+        "median_source": "route",
+        "history_origin": "MG",
+        "rank": 999
+      },
+      {
+        "order_id": "bac45957",
+        "purchase_at": "2018-04-01 21:42",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "DF",
+        "item_count": 2,
+        "freight": 45.06,
+        "promise_days": 19,
+        "route_median": 13.0,
+        "slack": 6.0,
+        "score": 0.0925887,
+        "delivered_at": "2018-04-18",
+        "late": 0,
+        "history_n": 830,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "b63e91fa",
+        "purchase_at": "2018-04-01 17:47",
+        "due_date": "2018-04-25",
+        "origin": "MG",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 22.19,
+        "promise_days": 24,
+        "route_median": 17.0,
+        "slack": 7.0,
+        "score": 0.0917685,
+        "delivered_at": "2018-04-18",
+        "late": 0,
+        "history_n": 187,
+        "median_source": "route",
+        "history_origin": "MG",
+        "rank": 999
+      },
+      {
+        "order_id": "cd994d36",
+        "purchase_at": "2018-04-01 18:36",
+        "due_date": "2018-04-12",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 24.88,
+        "promise_days": 11,
+        "route_median": 7.0,
+        "slack": 4.0,
+        "score": 0.0872998,
+        "delivered_at": "2018-04-08",
+        "late": 0,
+        "history_n": 18655,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 24
+      },
+      {
+        "order_id": "fb60bfb1",
+        "purchase_at": "2018-04-01 14:23",
+        "due_date": "2018-04-26",
+        "origin": "RJ",
+        "destination": "CE",
+        "item_count": 1,
+        "freight": 51.48,
+        "promise_days": 25,
+        "route_median": 18.0,
+        "slack": 7.0,
+        "score": 0.0871582,
+        "delivered_at": "2018-05-09",
+        "late": 1,
+        "history_n": 31,
+        "median_source": "route",
+        "history_origin": "RJ",
+        "rank": 999
+      },
+      {
+        "order_id": "a58d74cd",
+        "purchase_at": "2018-04-01 13:54",
+        "due_date": "2018-04-23",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 22,
+        "route_median": 15.0,
+        "slack": 7.0,
+        "score": 0.0869665,
+        "delivered_at": "2018-04-12",
+        "late": 0,
+        "history_n": 1525,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "a8a6ba33",
+        "purchase_at": "2018-04-01 18:33",
+        "due_date": "2018-04-30",
+        "origin": "SP",
+        "destination": "PA",
+        "item_count": 1,
+        "freight": 25.04,
+        "promise_days": 29,
+        "route_median": 21.0,
+        "slack": 8.0,
+        "score": 0.0858257,
+        "delivered_at": "2018-05-04",
+        "late": 1,
+        "history_n": 447,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "70201995",
+        "purchase_at": "2018-04-01 21:17",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "DF",
+        "item_count": 1,
+        "freight": 16.84,
+        "promise_days": 19,
+        "route_median": 13.0,
+        "slack": 6.0,
+        "score": 0.0850745,
+        "delivered_at": "2018-04-10",
+        "late": 0,
+        "history_n": 830,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "a8159270",
+        "purchase_at": "2018-04-01 11:58",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "GO",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 19,
+        "route_median": 15.0,
+        "slack": 4.0,
+        "score": 0.0849543,
+        "delivered_at": "2018-04-20",
+        "late": 0,
+        "history_n": 926,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "8b56c031",
+        "purchase_at": "2018-04-01 12:45",
+        "due_date": "2018-04-19",
+        "origin": "SP",
+        "destination": "DF",
+        "item_count": 1,
+        "freight": 15.74,
+        "promise_days": 18,
+        "route_median": 13.0,
+        "slack": 5.0,
+        "score": 0.0820801,
+        "delivered_at": "2018-04-09",
+        "late": 0,
+        "history_n": 830,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "b324f427",
+        "purchase_at": "2018-04-01 02:36",
+        "due_date": "2018-04-12",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 41.3,
+        "promise_days": 11,
+        "route_median": 7.0,
+        "slack": 4.0,
+        "score": 0.0813567,
+        "delivered_at": "2018-04-03",
+        "late": 0,
+        "history_n": 18654,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 3
+      },
+      {
+        "order_id": "66d55d41",
+        "purchase_at": "2018-04-01 14:43",
+        "due_date": "2018-04-25",
+        "origin": "GO",
+        "destination": "CE",
+        "item_count": 1,
+        "freight": 23.19,
+        "promise_days": 24,
+        "route_median": 14.0,
+        "slack": 10.0,
+        "score": 0.0808747,
+        "delivered_at": "2018-04-17",
+        "late": 0,
+        "history_n": 7,
+        "median_source": "route",
+        "history_origin": "GO",
+        "rank": 999
+      },
+      {
+        "order_id": "44aa65e2",
+        "purchase_at": "2018-04-01 16:51",
+        "due_date": "2018-04-20",
+        "origin": "MG",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 17.06,
+        "promise_days": 19,
+        "route_median": 14.0,
+        "slack": 5.0,
+        "score": 0.0788051,
+        "delivered_at": "2018-04-17",
+        "late": 0,
+        "history_n": 129,
+        "median_source": "route",
+        "history_origin": "MG",
+        "rank": 999
+      },
+      {
+        "order_id": "ad570565",
+        "purchase_at": "2018-04-01 22:08",
+        "due_date": "2018-04-30",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 2,
+        "freight": 47.48,
+        "promise_days": 29,
+        "route_median": 18.0,
+        "slack": 11.0,
+        "score": 0.07619,
+        "delivered_at": "2018-04-21",
+        "late": 0,
+        "history_n": 1415,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "fbc3d892",
+        "purchase_at": "2018-04-01 19:17",
+        "due_date": "2018-04-24",
+        "origin": "SP",
+        "destination": "GO",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 23,
+        "route_median": 15.0,
+        "slack": 8.0,
+        "score": 0.0752588,
+        "delivered_at": "2018-04-12",
+        "late": 0,
+        "history_n": 926,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "f784c3e2",
+        "purchase_at": "2018-04-01 22:03",
+        "due_date": "2018-04-20",
+        "origin": "SP",
+        "destination": "PR",
+        "item_count": 1,
+        "freight": 18.93,
+        "promise_days": 19,
+        "route_median": 12.0,
+        "slack": 7.0,
+        "score": 0.0743396,
+        "delivered_at": "2018-04-10",
+        "late": 0,
+        "history_n": 1976,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "ac64f79a",
+        "purchase_at": "2018-04-01 18:27",
+        "due_date": "2018-04-12",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 20.6,
+        "promise_days": 11,
+        "route_median": 7.0,
+        "slack": 4.0,
+        "score": 0.0729961,
+        "delivered_at": "2018-04-04",
+        "late": 0,
+        "history_n": 18655,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 22
+      },
+      {
+        "order_id": "55986576",
+        "purchase_at": "2018-04-01 13:28",
+        "due_date": "2018-04-19",
+        "origin": "SP",
+        "destination": "DF",
+        "item_count": 1,
+        "freight": 15.23,
+        "promise_days": 18,
+        "route_median": 13.0,
+        "slack": 5.0,
+        "score": 0.0725167,
+        "delivered_at": "2018-04-19",
+        "late": 0,
+        "history_n": 830,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "f6d1b6b0",
+        "purchase_at": "2018-04-01 20:56",
+        "due_date": "2018-04-24",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 23,
+        "route_median": 15.0,
+        "slack": 8.0,
+        "score": 0.0706702,
+        "delivered_at": "2018-04-21",
+        "late": 0,
+        "history_n": 1525,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "cf891dfd",
+        "purchase_at": "2018-04-01 16:29",
+        "due_date": "2018-04-25",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 24,
+        "route_median": 15.0,
+        "slack": 9.0,
+        "score": 0.0704439,
+        "delivered_at": "2018-04-13",
+        "late": 0,
+        "history_n": 1525,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "eb4b336b",
+        "purchase_at": "2018-04-01 19:47",
+        "due_date": "2018-04-23",
+        "origin": "SC",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.28,
+        "promise_days": 22,
+        "route_median": 14.0,
+        "slack": 8.0,
+        "score": 0.0677747,
+        "delivered_at": "2018-04-10",
+        "late": 0,
+        "history_n": 321,
+        "median_source": "route",
+        "history_origin": "SC",
+        "rank": 999
+      }
+    ]
+  },
+  "2018-05-15": {
+    "n": 348,
+    "late": 38,
+    "near": {
+      "5": 2,
+      "10": 3,
+      "20": 5
+    },
+    "rows": [
+      {
+        "order_id": "51a204a8",
+        "purchase_at": "2018-05-15 18:46",
+        "due_date": "2018-06-04",
+        "origin": "SP",
+        "destination": "MA",
+        "item_count": 1,
+        "freight": 50.85,
+        "promise_days": 20,
+        "route_median": 20.0,
+        "slack": 0.0,
+        "score": 0.174529,
+        "delivered_at": "2018-06-04",
+        "late": 0,
+        "history_n": 399,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "60fedd48",
+        "purchase_at": "2018-05-15 20:12",
+        "due_date": "2018-06-13",
+        "origin": "PR",
+        "destination": "AL",
+        "item_count": 1,
+        "freight": 67.31,
+        "promise_days": 29,
+        "route_median": 29.0,
+        "slack": 0.0,
+        "score": 0.1737289,
+        "delivered_at": "2018-06-13",
+        "late": 0,
+        "history_n": 28,
+        "median_source": "route",
+        "history_origin": "PR",
+        "rank": 999
+      },
+      {
+        "order_id": "16b2fea1",
+        "purchase_at": "2018-05-15 18:11",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 22.19,
+        "promise_days": 21,
+        "route_median": 18.0,
+        "slack": 3.0,
+        "score": 0.155036,
+        "delivered_at": "2018-05-25",
+        "late": 0,
+        "history_n": 1671,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "b9c11245",
+        "purchase_at": "2018-05-15 11:58",
+        "due_date": "2018-06-11",
+        "origin": "CE",
+        "destination": "MA",
+        "item_count": 1,
+        "freight": 92.84,
+        "promise_days": 27,
+        "route_median": 20.0,
+        "slack": 7.0,
+        "score": 0.1368793,
+        "delivered_at": "2018-06-06",
+        "late": 0,
+        "history_n": 1,
+        "median_source": "route",
+        "history_origin": "CE",
+        "rank": 999
+      },
+      {
+        "order_id": "faf8afba",
+        "purchase_at": "2018-05-15 08:32",
+        "due_date": "2018-06-01",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 2,
+        "freight": 21.86,
+        "promise_days": 17,
+        "route_median": 14.0,
+        "slack": 3.0,
+        "score": 0.1349865,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 6339,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "ad90c16e",
+        "purchase_at": "2018-05-15 19:43",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 3,
+        "freight": 54.96,
+        "promise_days": 24,
+        "route_median": 18.0,
+        "slack": 6.0,
+        "score": 0.1343938,
+        "delivered_at": "2018-06-12",
+        "late": 1,
+        "history_n": 1674,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "b275756d",
+        "purchase_at": "2018-05-15 00:50",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "PE",
+        "item_count": 1,
+        "freight": 27.0,
+        "promise_days": 24,
+        "route_median": 17.0,
+        "slack": 7.0,
+        "score": 0.1343187,
+        "delivered_at": "2018-05-28",
+        "late": 0,
+        "history_n": 836,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "12d833b5",
+        "purchase_at": "2018-05-15 15:58",
+        "due_date": "2018-06-04",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 154.56,
+        "promise_days": 20,
+        "route_median": 14.0,
+        "slack": 6.0,
+        "score": 0.1337594,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 6344,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "49e4b996",
+        "purchase_at": "2018-05-15 15:59",
+        "due_date": "2018-06-01",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 2,
+        "freight": 30.46,
+        "promise_days": 17,
+        "route_median": 14.0,
+        "slack": 3.0,
+        "score": 0.1326428,
+        "delivered_at": "2018-05-17",
+        "late": 0,
+        "history_n": 6344,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "fc6dbce6",
+        "purchase_at": "2018-05-15 20:26",
+        "due_date": "2018-06-04",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 19.52,
+        "promise_days": 20,
+        "route_median": 14.0,
+        "slack": 6.0,
+        "score": 0.1308259,
+        "delivered_at": "2018-05-24",
+        "late": 0,
+        "history_n": 6364,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "83d918d0",
+        "purchase_at": "2018-05-15 11:26",
+        "due_date": "2018-06-07",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 13.16,
+        "promise_days": 23,
+        "route_median": 18.0,
+        "slack": 5.0,
+        "score": 0.1306164,
+        "delivered_at": "2018-06-09",
+        "late": 1,
+        "history_n": 1667,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "bc3d816d",
+        "purchase_at": "2018-05-15 22:54",
+        "due_date": "2018-05-30",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 15,
+        "route_median": 14.0,
+        "slack": 1.0,
+        "score": 0.1305955,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 6377,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "619bf7da",
+        "purchase_at": "2018-05-15 10:55",
+        "due_date": "2018-06-04",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 19.5,
+        "promise_days": 20,
+        "route_median": 14.0,
+        "slack": 6.0,
+        "score": 0.1304048,
+        "delivered_at": "2018-05-29",
+        "late": 0,
+        "history_n": 6339,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "94a43ed5",
+        "purchase_at": "2018-05-15 11:39",
+        "due_date": "2018-06-04",
+        "origin": "RS",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 27.41,
+        "promise_days": 20,
+        "route_median": 20.0,
+        "slack": 0.0,
+        "score": 0.1290114,
+        "delivered_at": "2018-06-01",
+        "late": 0,
+        "history_n": 33,
+        "median_source": "route",
+        "history_origin": "RS",
+        "rank": 999
+      },
+      {
+        "order_id": "814fe5df",
+        "purchase_at": "2018-05-15 10:26",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 12.35,
+        "promise_days": 24,
+        "route_median": 18.0,
+        "slack": 6.0,
+        "score": 0.1288957,
+        "delivered_at": "2018-07-20",
+        "late": 1,
+        "history_n": 1666,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "516b0fe8",
+        "purchase_at": "2018-05-15 15:54",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "PB",
+        "item_count": 1,
+        "freight": 22.85,
+        "promise_days": 24,
+        "route_median": 20.0,
+        "slack": 4.0,
+        "score": 0.1287661,
+        "delivered_at": "2018-05-25",
+        "late": 0,
+        "history_n": 243,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "3d04db36",
+        "purchase_at": "2018-05-15 00:09",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 0.0,
+        "promise_days": 24,
+        "route_median": 18.0,
+        "slack": 6.0,
+        "score": 0.1276835,
+        "delivered_at": "2018-06-05",
+        "late": 0,
+        "history_n": 1665,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "264a331d",
+        "purchase_at": "2018-05-15 14:57",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 36.77,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.1276543,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 22431,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 13
+      },
+      {
+        "order_id": "5d111a2d",
+        "purchase_at": "2018-05-15 16:14",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.98,
+        "promise_days": 21,
+        "route_median": 14.0,
+        "slack": 7.0,
+        "score": 0.1241402,
+        "delivered_at": "2018-06-11",
+        "late": 1,
+        "history_n": 6344,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "914ccbb5",
+        "purchase_at": "2018-05-15 10:38",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 170.94,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.1234939,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 22423,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 4
+      },
+      {
+        "order_id": "ee07e83c",
+        "purchase_at": "2018-05-15 15:10",
+        "due_date": "2018-06-04",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 2,
+        "freight": 36.46,
+        "promise_days": 20,
+        "route_median": 14.0,
+        "slack": 6.0,
+        "score": 0.1231009,
+        "delivered_at": "2018-06-01",
+        "late": 0,
+        "history_n": 6342,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "63098185",
+        "purchase_at": "2018-05-15 10:46",
+        "due_date": "2018-06-11",
+        "origin": "SP",
+        "destination": "PB",
+        "item_count": 1,
+        "freight": 57.6,
+        "promise_days": 27,
+        "route_median": 20.0,
+        "slack": 7.0,
+        "score": 0.120642,
+        "delivered_at": "2018-06-04",
+        "late": 0,
+        "history_n": 243,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "16ce87d0",
+        "purchase_at": "2018-05-15 09:49",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.57,
+        "promise_days": 21,
+        "route_median": 14.0,
+        "slack": 7.0,
+        "score": 0.1200267,
+        "delivered_at": "2018-05-21",
+        "late": 0,
+        "history_n": 6339,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "7f42ca48",
+        "purchase_at": "2018-05-15 16:03",
+        "due_date": "2018-06-04",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.33,
+        "promise_days": 20,
+        "route_median": 14.0,
+        "slack": 6.0,
+        "score": 0.1195795,
+        "delivered_at": "2018-05-26",
+        "late": 0,
+        "history_n": 6344,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "3ea264e3",
+        "purchase_at": "2018-05-15 00:45",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.27,
+        "promise_days": 21,
+        "route_median": 14.0,
+        "slack": 7.0,
+        "score": 0.1194724,
+        "delivered_at": "2018-06-12",
+        "late": 1,
+        "history_n": 6338,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "0a9ce4ac",
+        "purchase_at": "2018-05-15 17:38",
+        "due_date": "2018-06-07",
+        "origin": "SP",
+        "destination": "MT",
+        "item_count": 1,
+        "freight": 31.2,
+        "promise_days": 23,
+        "route_median": 17.0,
+        "slack": 6.0,
+        "score": 0.1185352,
+        "delivered_at": "2018-05-25",
+        "late": 0,
+        "history_n": 495,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "41944cf6",
+        "purchase_at": "2018-05-15 09:39",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 16.32,
+        "promise_days": 21,
+        "route_median": 14.0,
+        "slack": 7.0,
+        "score": 0.1116983,
+        "delivered_at": "2018-06-06",
+        "late": 1,
+        "history_n": 1109,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "fd03c789",
+        "purchase_at": "2018-05-15 08:04",
+        "due_date": "2018-06-11",
+        "origin": "SP",
+        "destination": "RN",
+        "item_count": 1,
+        "freight": 22.85,
+        "promise_days": 27,
+        "route_median": 19.0,
+        "slack": 8.0,
+        "score": 0.1115111,
+        "delivered_at": "2018-05-17",
+        "late": 0,
+        "history_n": 246,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "f6c27d70",
+        "purchase_at": "2018-05-15 12:02",
+        "due_date": "2018-06-05",
+        "origin": "MG",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 22.16,
+        "promise_days": 21,
+        "route_median": 16.0,
+        "slack": 5.0,
+        "score": 0.111493,
+        "delivered_at": "2018-06-13",
+        "late": 1,
+        "history_n": 270,
+        "median_source": "route",
+        "history_origin": "MG",
+        "rank": 999
+      },
+      {
+        "order_id": "257699bf",
+        "purchase_at": "2018-05-15 14:16",
+        "due_date": "2018-06-06",
+        "origin": "MG",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 22.27,
+        "promise_days": 22,
+        "route_median": 17.0,
+        "slack": 5.0,
+        "score": 0.1111961,
+        "delivered_at": "2018-05-23",
+        "late": 0,
+        "history_n": 199,
+        "median_source": "route",
+        "history_origin": "MG",
+        "rank": 999
+      },
+      {
+        "order_id": "7ea91684",
+        "purchase_at": "2018-05-15 06:24",
+        "due_date": "2018-05-30",
+        "origin": "SP",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 16.37,
+        "promise_days": 15,
+        "route_median": 14.0,
+        "slack": 1.0,
+        "score": 0.1097713,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 1109,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "271f6370",
+        "purchase_at": "2018-05-15 13:04",
+        "due_date": "2018-06-06",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 23.79,
+        "promise_days": 22,
+        "route_median": 14.0,
+        "slack": 8.0,
+        "score": 0.1079573,
+        "delivered_at": "2018-06-12",
+        "late": 1,
+        "history_n": 6340,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "d2f8ef9d",
+        "purchase_at": "2018-05-15 12:29",
+        "due_date": "2018-06-06",
+        "origin": "SP",
+        "destination": "TO",
+        "item_count": 1,
+        "freight": 39.51,
+        "promise_days": 22,
+        "route_median": 16.0,
+        "slack": 6.0,
+        "score": 0.1047128,
+        "delivered_at": "2018-06-14",
+        "late": 1,
+        "history_n": 153,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "ba2f9f61",
+        "purchase_at": "2018-05-15 11:19",
+        "due_date": "2018-06-06",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.71,
+        "promise_days": 22,
+        "route_median": 14.0,
+        "slack": 8.0,
+        "score": 0.1042765,
+        "delivered_at": "2018-06-01",
+        "late": 0,
+        "history_n": 6339,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "9c0bd8cd",
+        "purchase_at": "2018-05-15 02:12",
+        "due_date": "2018-05-25",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 34.68,
+        "promise_days": 10,
+        "route_median": 7.0,
+        "slack": 3.0,
+        "score": 0.1015897,
+        "delivered_at": "2018-05-16",
+        "late": 0,
+        "history_n": 22421,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 42
+      },
+      {
+        "order_id": "2d0a9e6d",
+        "purchase_at": "2018-05-15 19:38",
+        "due_date": "2018-06-04",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 15.23,
+        "promise_days": 20,
+        "route_median": 15.0,
+        "slack": 5.0,
+        "score": 0.1011727,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 1838,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "7ffed19d",
+        "purchase_at": "2018-05-15 22:09",
+        "due_date": "2018-06-01",
+        "origin": "SP",
+        "destination": "DF",
+        "item_count": 2,
+        "freight": 90.12,
+        "promise_days": 17,
+        "route_median": 13.0,
+        "slack": 4.0,
+        "score": 0.1010801,
+        "delivered_at": "2018-06-05",
+        "late": 1,
+        "history_n": 1024,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "b3420e20",
+        "purchase_at": "2018-05-15 17:11",
+        "due_date": "2018-05-30",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 15.23,
+        "promise_days": 15,
+        "route_median": 14.0,
+        "slack": 1.0,
+        "score": 0.1004863,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 6349,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "935759ea",
+        "purchase_at": "2018-05-15 23:41",
+        "due_date": "2018-05-30",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 15.23,
+        "promise_days": 15,
+        "route_median": 14.0,
+        "slack": 1.0,
+        "score": 0.1004863,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 6381,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "34215cc5",
+        "purchase_at": "2018-05-15 13:01",
+        "due_date": "2018-06-06",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 26.77,
+        "promise_days": 22,
+        "route_median": 15.0,
+        "slack": 7.0,
+        "score": 0.100199,
+        "delivered_at": "2018-05-23",
+        "late": 0,
+        "history_n": 1833,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "35cce165",
+        "purchase_at": "2018-05-15 23:28",
+        "due_date": "2018-05-30",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 15.36,
+        "promise_days": 15,
+        "route_median": 14.0,
+        "slack": 1.0,
+        "score": 0.099658,
+        "delivered_at": "2018-05-24",
+        "late": 0,
+        "history_n": 6380,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "1a571083",
+        "purchase_at": "2018-05-15 16:25",
+        "due_date": "2018-06-06",
+        "origin": "MG",
+        "destination": "BA",
+        "item_count": 2,
+        "freight": 46.56,
+        "promise_days": 22,
+        "route_median": 16.0,
+        "slack": 6.0,
+        "score": 0.098455,
+        "delivered_at": "2018-05-24",
+        "late": 0,
+        "history_n": 270,
+        "median_source": "route",
+        "history_origin": "MG",
+        "rank": 999
+      },
+      {
+        "order_id": "de6db4f3",
+        "purchase_at": "2018-05-15 17:40",
+        "due_date": "2018-05-24",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 22.3,
+        "promise_days": 9,
+        "route_median": 7.0,
+        "slack": 2.0,
+        "score": 0.09845,
+        "delivered_at": "2018-05-21",
+        "late": 0,
+        "history_n": 22462,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 37
+      },
+      {
+        "order_id": "4daff85e",
+        "purchase_at": "2018-05-15 19:02",
+        "due_date": "2018-06-13",
+        "origin": "SP",
+        "destination": "RN",
+        "item_count": 1,
+        "freight": 34.97,
+        "promise_days": 29,
+        "route_median": 19.0,
+        "slack": 10.0,
+        "score": 0.0978781,
+        "delivered_at": "2018-06-01",
+        "late": 0,
+        "history_n": 246,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "88210636",
+        "purchase_at": "2018-05-15 12:45",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 2,
+        "freight": 126.97,
+        "promise_days": 24,
+        "route_median": 14.0,
+        "slack": 10.0,
+        "score": 0.09729,
+        "delivered_at": "2018-05-24",
+        "late": 0,
+        "history_n": 6340,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "a343fba5",
+        "purchase_at": "2018-05-15 08:48",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 19.66,
+        "promise_days": 24,
+        "route_median": 14.0,
+        "slack": 10.0,
+        "score": 0.0965366,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 1109,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "418dd833",
+        "purchase_at": "2018-05-15 22:43",
+        "due_date": "2018-06-11",
+        "origin": "SC",
+        "destination": "CE",
+        "item_count": 1,
+        "freight": 35.9,
+        "promise_days": 27,
+        "route_median": 19.5,
+        "slack": 7.5,
+        "score": 0.0964222,
+        "delivered_at": "2018-06-11",
+        "late": 0,
+        "history_n": 16,
+        "median_source": "route",
+        "history_origin": "SC",
+        "rank": 999
+      },
+      {
+        "order_id": "25b7ed92",
+        "purchase_at": "2018-05-15 15:15",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 8.88,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0962815,
+        "delivered_at": "2018-05-17",
+        "late": 0,
+        "history_n": 22433,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 14
+      },
+      {
+        "order_id": "3bad8fb6",
+        "purchase_at": "2018-05-15 16:28",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 8.88,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0962815,
+        "delivered_at": "2018-05-17",
+        "late": 0,
+        "history_n": 22443,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 18
+      },
+      {
+        "order_id": "535c0258",
+        "purchase_at": "2018-05-15 16:53",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 8.88,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0962815,
+        "delivered_at": "2018-05-17",
+        "late": 0,
+        "history_n": 22447,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 19
+      },
+      {
+        "order_id": "048fec87",
+        "purchase_at": "2018-05-15 22:58",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 3,
+        "freight": 58.07,
+        "promise_days": 21,
+        "route_median": 15.0,
+        "slack": 6.0,
+        "score": 0.0962298,
+        "delivered_at": "2018-05-21",
+        "late": 0,
+        "history_n": 1840,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "1fb28905",
+        "purchase_at": "2018-05-15 13:36",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 7.39,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0962006,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 22427,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 10
+      },
+      {
+        "order_id": "6cbe4707",
+        "purchase_at": "2018-05-15 16:22",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 7.39,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0962006,
+        "delivered_at": "2018-05-28",
+        "late": 1,
+        "history_n": 22442,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 17
+      },
+      {
+        "order_id": "5a55092d",
+        "purchase_at": "2018-05-15 19:15",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 7.39,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0962006,
+        "delivered_at": "2018-05-17",
+        "late": 0,
+        "history_n": 22483,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 22
+      },
+      {
+        "order_id": "7bba749e",
+        "purchase_at": "2018-05-15 23:56",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 7.39,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0962006,
+        "delivered_at": "2018-05-24",
+        "late": 1,
+        "history_n": 22513,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 24
+      },
+      {
+        "order_id": "82c997b6",
+        "purchase_at": "2018-05-15 08:21",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 11.15,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0959926,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 22422,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 2
+      },
+      {
+        "order_id": "cbd69e60",
+        "purchase_at": "2018-05-15 10:51",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 8.29,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0954748,
+        "delivered_at": "2018-05-16",
+        "late": 0,
+        "history_n": 22423,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 6
+      },
+      {
+        "order_id": "d486a71c",
+        "purchase_at": "2018-05-15 13:09",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 8.29,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0954748,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 22425,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 9
+      },
+      {
+        "order_id": "9c8251fb",
+        "purchase_at": "2018-05-15 10:43",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 9.05,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0954624,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 22423,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 5
+      },
+      {
+        "order_id": "1a2a468a",
+        "purchase_at": "2018-05-15 09:45",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 11.35,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0952331,
+        "delivered_at": "2018-05-29",
+        "late": 1,
+        "history_n": 22422,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 3
+      },
+      {
+        "order_id": "cbfef07a",
+        "purchase_at": "2018-05-15 13:42",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 11.29,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0952331,
+        "delivered_at": "2018-05-22",
+        "late": 0,
+        "history_n": 22427,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 11
+      },
+      {
+        "order_id": "bd311764",
+        "purchase_at": "2018-05-15 09:20",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "MT",
+        "item_count": 1,
+        "freight": 17.06,
+        "promise_days": 21,
+        "route_median": 17.0,
+        "slack": 4.0,
+        "score": 0.0949778,
+        "delivered_at": "2018-05-24",
+        "late": 0,
+        "history_n": 494,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "aaf8c4fd",
+        "purchase_at": "2018-05-15 10:54",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 12.28,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0946965,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 22423,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 7
+      },
+      {
+        "order_id": "f790f7c7",
+        "purchase_at": "2018-05-15 15:11",
+        "due_date": "2018-06-05",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 3,
+        "freight": 43.47,
+        "promise_days": 21,
+        "route_median": 15.0,
+        "slack": 6.0,
+        "score": 0.0946588,
+        "delivered_at": "2018-06-06",
+        "late": 1,
+        "history_n": 1834,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "10d1d660",
+        "purchase_at": "2018-05-15 11:21",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 13.02,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0938446,
+        "delivered_at": "2018-05-17",
+        "late": 0,
+        "history_n": 22423,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 8
+      },
+      {
+        "order_id": "aaa69c5a",
+        "purchase_at": "2018-05-15 22:33",
+        "due_date": "2018-06-06",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 19.8,
+        "promise_days": 22,
+        "route_median": 15.0,
+        "slack": 7.0,
+        "score": 0.0937233,
+        "delivered_at": "2018-06-04",
+        "late": 0,
+        "history_n": 1840,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "dfda82f7",
+        "purchase_at": "2018-05-15 11:33",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "ES",
+        "item_count": 1,
+        "freight": 18.44,
+        "promise_days": 24,
+        "route_median": 14.0,
+        "slack": 10.0,
+        "score": 0.0928902,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 1109,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "fbf72183",
+        "purchase_at": "2018-05-15 16:32",
+        "due_date": "2018-06-08",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 1,
+        "freight": 27.23,
+        "promise_days": 24,
+        "route_median": 15.0,
+        "slack": 9.0,
+        "score": 0.0922082,
+        "delivered_at": "2018-06-05",
+        "late": 0,
+        "history_n": 1835,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "a7d16178",
+        "purchase_at": "2018-05-15 03:32",
+        "due_date": "2018-05-23",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 14.78,
+        "promise_days": 8,
+        "route_median": 7.0,
+        "slack": 1.0,
+        "score": 0.0918807,
+        "delivered_at": "2018-05-18",
+        "late": 0,
+        "history_n": 22422,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 1
+      }
+    ]
+  },
+  "2018-06-15": {
+    "n": 182,
+    "late": 2,
+    "near": {
+      "5": 0,
+      "10": 0,
+      "20": 0
+    },
+    "rows": [
+      {
+        "order_id": "22473977",
+        "purchase_at": "2018-06-15 16:58",
+        "due_date": "2018-07-13",
+        "origin": "SP",
+        "destination": "MA",
+        "item_count": 1,
+        "freight": 53.18,
+        "promise_days": 28,
+        "route_median": 20.0,
+        "slack": 8.0,
+        "score": 0.1517066,
+        "delivered_at": "2018-07-05",
+        "late": 0,
+        "history_n": 423,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "e73e3170",
+        "purchase_at": "2018-06-15 14:35",
+        "due_date": "2018-06-28",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 21.15,
+        "promise_days": 13,
+        "route_median": 7.0,
+        "slack": 6.0,
+        "score": 0.0818043,
+        "delivered_at": "2018-06-20",
+        "late": 0,
+        "history_n": 24789,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 4
+      },
+      {
+        "order_id": "a4de5e12",
+        "purchase_at": "2018-06-15 15:44",
+        "due_date": "2018-07-11",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.23,
+        "promise_days": 26,
+        "route_median": 14.0,
+        "slack": 12.0,
+        "score": 0.0776533,
+        "delivered_at": "2018-06-25",
+        "late": 0,
+        "history_n": 6914,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "97980029",
+        "purchase_at": "2018-06-15 19:24",
+        "due_date": "2018-07-11",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.36,
+        "promise_days": 26,
+        "route_median": 14.0,
+        "slack": 12.0,
+        "score": 0.0776533,
+        "delivered_at": "2018-07-10",
+        "late": 0,
+        "history_n": 6925,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "d25eb231",
+        "purchase_at": "2018-06-15 11:22",
+        "due_date": "2018-07-11",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 15.86,
+        "promise_days": 26,
+        "route_median": 14.0,
+        "slack": 12.0,
+        "score": 0.0766988,
+        "delivered_at": "2018-06-22",
+        "late": 0,
+        "history_n": 6910,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "8b669c19",
+        "purchase_at": "2018-06-15 15:52",
+        "due_date": "2018-06-28",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 23.0,
+        "promise_days": 13,
+        "route_median": 7.0,
+        "slack": 6.0,
+        "score": 0.0761333,
+        "delivered_at": "2018-06-22",
+        "late": 0,
+        "history_n": 24792,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 6
+      },
+      {
+        "order_id": "60a30f7e",
+        "purchase_at": "2018-06-15 22:42",
+        "due_date": "2018-07-11",
+        "origin": "RJ",
+        "destination": "PE",
+        "item_count": 1,
+        "freight": 25.23,
+        "promise_days": 26,
+        "route_median": 15.0,
+        "slack": 11.0,
+        "score": 0.0761272,
+        "delivered_at": "2018-08-10",
+        "late": 1,
+        "history_n": 74,
+        "median_source": "route",
+        "history_origin": "RJ",
+        "rank": 999
+      },
+      {
+        "order_id": "188f31b5",
+        "purchase_at": "2018-06-15 16:04",
+        "due_date": "2018-07-19",
+        "origin": "MG",
+        "destination": "PB",
+        "item_count": 2,
+        "freight": 155.54,
+        "promise_days": 34,
+        "route_median": 18.0,
+        "slack": 16.0,
+        "score": 0.0755254,
+        "delivered_at": "2018-07-08",
+        "late": 0,
+        "history_n": 39,
+        "median_source": "route",
+        "history_origin": "MG",
+        "rank": 999
+      },
+      {
+        "order_id": "bd9629bd",
+        "purchase_at": "2018-06-15 10:07",
+        "due_date": "2018-07-11",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 2,
+        "freight": 30.74,
+        "promise_days": 26,
+        "route_median": 14.0,
+        "slack": 12.0,
+        "score": 0.0744695,
+        "delivered_at": "2018-06-20",
+        "late": 0,
+        "history_n": 6910,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "2c3c10e3",
+        "purchase_at": "2018-06-15 11:28",
+        "due_date": "2018-07-03",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 32.74,
+        "promise_days": 18,
+        "route_median": 7.0,
+        "slack": 11.0,
+        "score": 0.0713431,
+        "delivered_at": "2018-06-20",
+        "late": 0,
+        "history_n": 24777,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 16
+      },
+      {
+        "order_id": "0159c635",
+        "purchase_at": "2018-06-15 13:41",
+        "due_date": "2018-07-03",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 53.11,
+        "promise_days": 18,
+        "route_median": 7.0,
+        "slack": 11.0,
+        "score": 0.0712049,
+        "delivered_at": "2018-06-19",
+        "late": 0,
+        "history_n": 24783,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 19
+      },
+      {
+        "order_id": "8de9841a",
+        "purchase_at": "2018-06-15 11:46",
+        "due_date": "2018-07-17",
+        "origin": "RJ",
+        "destination": "MA",
+        "item_count": 1,
+        "freight": 56.33,
+        "promise_days": 32,
+        "route_median": 19.0,
+        "slack": 13.0,
+        "score": 0.0699357,
+        "delivered_at": "2018-06-30",
+        "late": 0,
+        "history_n": 20,
+        "median_source": "route",
+        "history_origin": "RJ",
+        "rank": 999
+      },
+      {
+        "order_id": "176ada94",
+        "purchase_at": "2018-06-15 00:02",
+        "due_date": "2018-07-13",
+        "origin": "SP",
+        "destination": "SC",
+        "item_count": 2,
+        "freight": 36.48,
+        "promise_days": 28,
+        "route_median": 15.0,
+        "slack": 13.0,
+        "score": 0.0674863,
+        "delivered_at": "2018-06-20",
+        "late": 0,
+        "history_n": 1970,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "ddbcecdd",
+        "purchase_at": "2018-06-15 19:16",
+        "due_date": "2018-07-11",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 15.35,
+        "promise_days": 26,
+        "route_median": 14.0,
+        "slack": 12.0,
+        "score": 0.0652696,
+        "delivered_at": "2018-06-24",
+        "late": 0,
+        "history_n": 6925,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "5fbf0b33",
+        "purchase_at": "2018-06-15 22:21",
+        "due_date": "2018-07-05",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 24.66,
+        "promise_days": 20,
+        "route_median": 7.0,
+        "slack": 13.0,
+        "score": 0.0643122,
+        "delivered_at": "2018-06-25",
+        "late": 0,
+        "history_n": 24863,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "e28cdbb3",
+        "purchase_at": "2018-06-15 10:43",
+        "due_date": "2018-07-12",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 15.87,
+        "promise_days": 27,
+        "route_median": 14.0,
+        "slack": 13.0,
+        "score": 0.0633299,
+        "delivered_at": "2018-06-21",
+        "late": 0,
+        "history_n": 6910,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "915e2d73",
+        "purchase_at": "2018-06-15 15:23",
+        "due_date": "2018-07-05",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 21.68,
+        "promise_days": 20,
+        "route_median": 7.0,
+        "slack": 13.0,
+        "score": 0.0604466,
+        "delivered_at": "2018-06-26",
+        "late": 0,
+        "history_n": 24791,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "3f061223",
+        "purchase_at": "2018-06-15 22:37",
+        "due_date": "2018-07-13",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 26.99,
+        "promise_days": 28,
+        "route_median": 14.0,
+        "slack": 14.0,
+        "score": 0.0599027,
+        "delivered_at": "2018-06-25",
+        "late": 0,
+        "history_n": 6931,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "28cf0d3a",
+        "purchase_at": "2018-06-15 07:01",
+        "due_date": "2018-07-05",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 19.97,
+        "promise_days": 20,
+        "route_median": 7.0,
+        "slack": 13.0,
+        "score": 0.0597168,
+        "delivered_at": "2018-06-21",
+        "late": 0,
+        "history_n": 24775,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 31
+      },
+      {
+        "order_id": "2b634749",
+        "purchase_at": "2018-06-15 22:48",
+        "due_date": "2018-07-18",
+        "origin": "SP",
+        "destination": "RN",
+        "item_count": 1,
+        "freight": 23.28,
+        "promise_days": 33,
+        "route_median": 19.0,
+        "slack": 14.0,
+        "score": 0.0596112,
+        "delivered_at": "2018-06-27",
+        "late": 0,
+        "history_n": 276,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "e903b78a",
+        "purchase_at": "2018-06-15 08:02",
+        "due_date": "2018-07-18",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 27.86,
+        "promise_days": 33,
+        "route_median": 19.0,
+        "slack": 14.0,
+        "score": 0.0590834,
+        "delivered_at": "2018-06-28",
+        "late": 0,
+        "history_n": 1870,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "0193517c",
+        "purchase_at": "2018-06-15 20:02",
+        "due_date": "2018-07-20",
+        "origin": "SP",
+        "destination": "PE",
+        "item_count": 1,
+        "freight": 57.94,
+        "promise_days": 35,
+        "route_median": 17.0,
+        "slack": 18.0,
+        "score": 0.0573369,
+        "delivered_at": "2018-06-29",
+        "late": 0,
+        "history_n": 918,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "fe52ddd8",
+        "purchase_at": "2018-06-15 12:18",
+        "due_date": "2018-07-20",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 23.57,
+        "promise_days": 35,
+        "route_median": 19.0,
+        "slack": 16.0,
+        "score": 0.0555586,
+        "delivered_at": "2018-07-03",
+        "late": 0,
+        "history_n": 1870,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "dc8302e6",
+        "purchase_at": "2018-06-15 18:34",
+        "due_date": "2018-07-20",
+        "origin": "PR",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 87.33,
+        "promise_days": 35,
+        "route_median": 18.5,
+        "slack": 16.5,
+        "score": 0.0544373,
+        "delivered_at": "2018-07-10",
+        "late": 0,
+        "history_n": 122,
+        "median_source": "route",
+        "history_origin": "PR",
+        "rank": 999
+      },
+      {
+        "order_id": "ba4c51e2",
+        "purchase_at": "2018-06-15 06:47",
+        "due_date": "2018-07-05",
+        "origin": "RJ",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 45.46,
+        "promise_days": 20,
+        "route_median": 5.0,
+        "slack": 15.0,
+        "score": 0.0542287,
+        "delivered_at": "2018-06-21",
+        "late": 0,
+        "history_n": 731,
+        "median_source": "route",
+        "history_origin": "RJ",
+        "rank": 30
+      },
+      {
+        "order_id": "509be166",
+        "purchase_at": "2018-06-15 10:19",
+        "due_date": "2018-07-19",
+        "origin": "SP",
+        "destination": "BA",
+        "item_count": 1,
+        "freight": 20.33,
+        "promise_days": 34,
+        "route_median": 19.0,
+        "slack": 15.0,
+        "score": 0.052734,
+        "delivered_at": "2018-06-23",
+        "late": 0,
+        "history_n": 1870,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "c0452c14",
+        "purchase_at": "2018-06-15 21:50",
+        "due_date": "2018-07-13",
+        "origin": "SP",
+        "destination": "RJ",
+        "item_count": 1,
+        "freight": 18.3,
+        "promise_days": 28,
+        "route_median": 14.0,
+        "slack": 14.0,
+        "score": 0.0526249,
+        "delivered_at": "2018-06-26",
+        "late": 0,
+        "history_n": 6931,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "9272ebd4",
+        "purchase_at": "2018-06-15 23:13",
+        "due_date": "2018-07-05",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 25.84,
+        "promise_days": 20,
+        "route_median": 7.0,
+        "slack": 13.0,
+        "score": 0.05029,
+        "delivered_at": "2018-06-21",
+        "late": 0,
+        "history_n": 24872,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "b133041f",
+        "purchase_at": "2018-06-15 19:41",
+        "due_date": "2018-07-18",
+        "origin": "SP",
+        "destination": "MT",
+        "item_count": 1,
+        "freight": 22.67,
+        "promise_days": 33,
+        "route_median": 17.0,
+        "slack": 16.0,
+        "score": 0.0502369,
+        "delivered_at": "2018-06-28",
+        "late": 0,
+        "history_n": 537,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "b38869bc",
+        "purchase_at": "2018-06-15 07:41",
+        "due_date": "2018-07-05",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 26.86,
+        "promise_days": 20,
+        "route_median": 7.0,
+        "slack": 13.0,
+        "score": 0.049081,
+        "delivered_at": "2018-06-19",
+        "late": 0,
+        "history_n": 24775,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 32
+      },
+      {
+        "order_id": "16202816",
+        "purchase_at": "2018-06-15 23:32",
+        "due_date": "2018-06-28",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 18.22,
+        "promise_days": 13,
+        "route_median": 7.0,
+        "slack": 6.0,
+        "score": 0.0485406,
+        "delivered_at": "2018-06-19",
+        "late": 0,
+        "history_n": 24872,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 12
+      },
+      {
+        "order_id": "2cdcc5a4",
+        "purchase_at": "2018-06-15 14:48",
+        "due_date": "2018-07-05",
+        "origin": "SP",
+        "destination": "MG",
+        "item_count": 1,
+        "freight": 23.74,
+        "promise_days": 20,
+        "route_median": 11.0,
+        "slack": 9.0,
+        "score": 0.0479335,
+        "delivered_at": "2018-06-22",
+        "late": 0,
+        "history_n": 6269,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 999
+      },
+      {
+        "order_id": "8a0fb342",
+        "purchase_at": "2018-06-15 20:36",
+        "due_date": "2018-06-28",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 11.75,
+        "promise_days": 13,
+        "route_median": 7.0,
+        "slack": 6.0,
+        "score": 0.0477894,
+        "delivered_at": "2018-06-19",
+        "late": 0,
+        "history_n": 24843,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 10
+      },
+      {
+        "order_id": "bf0c0d33",
+        "purchase_at": "2018-06-15 20:17",
+        "due_date": "2018-06-28",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 12.54,
+        "promise_days": 13,
+        "route_median": 7.0,
+        "slack": 6.0,
+        "score": 0.0470443,
+        "delivered_at": "2018-06-22",
+        "late": 0,
+        "history_n": 24838,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 9
+      },
+      {
+        "order_id": "883b4678",
+        "purchase_at": "2018-06-15 08:23",
+        "due_date": "2018-06-29",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 2,
+        "freight": 14.86,
+        "promise_days": 14,
+        "route_median": 7.0,
+        "slack": 7.0,
+        "score": 0.0468011,
+        "delivered_at": "2018-06-21",
+        "late": 0,
+        "history_n": 24775,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 13
+      },
+      {
+        "order_id": "534e2b78",
+        "purchase_at": "2018-06-15 22:50",
+        "due_date": "2018-06-28",
+        "origin": "SP",
+        "destination": "SP",
+        "item_count": 1,
+        "freight": 11.32,
+        "promise_days": 13,
+        "route_median": 7.0,
+        "slack": 6.0,
+        "score": 0.0467759,
+        "delivered_at": "2018-06-19",
+        "late": 0,
+        "history_n": 24870,
+        "median_source": "route",
+        "history_origin": "SP",
+        "rank": 11
+      }
+    ]
+  }
+};
+const quarter = [
+  {
+    "method": "nearest",
+    "rate": 5,
+    "n": 19643,
+    "late": 820,
+    "k": 938,
+    "hits": 35.0,
+    "selected": 0
+  },
+  {
+    "method": "nearest",
+    "rate": 10,
+    "n": 19643,
+    "late": 820,
+    "k": 1925,
+    "hits": 63.0,
+    "selected": 0
+  },
+  {
+    "method": "nearest",
+    "rate": 20,
+    "n": 19643,
+    "late": 820,
+    "k": 3889,
+    "hits": 96.0,
+    "selected": 0
+  },
+  {
+    "method": "random",
+    "rate": 5,
+    "n": 19643,
+    "late": 820,
+    "k": 938,
+    "hits": 39.28497801616481,
+    "selected": 0
+  },
+  {
+    "method": "random",
+    "rate": 10,
+    "n": 19643,
+    "late": 820,
+    "k": 1925,
+    "hits": 80.52396901707108,
+    "selected": 0
+  },
+  {
+    "method": "random",
+    "rate": 20,
+    "n": 19643,
+    "late": 820,
+    "k": 3889,
+    "hits": 162.49987625043326,
+    "selected": 0
+  },
+  {
+    "method": "rf_slack",
+    "rate": 5,
+    "n": 19643,
+    "late": 820,
+    "k": 938,
+    "hits": 151.0,
+    "selected": 1
+  },
+  {
+    "method": "rf_slack",
+    "rate": 10,
+    "n": 19643,
+    "late": 820,
+    "k": 1925,
+    "hits": 250.0,
+    "selected": 1
+  },
+  {
+    "method": "rf_slack",
+    "rate": 20,
+    "n": 19643,
+    "late": 820,
+    "k": 3889,
+    "hits": 373.0,
+    "selected": 1
+  }
+];
+const paths = {
+  box:'M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  inbox:'M3 14 6 4h12l3 10v6H3zM3 14h5l2 3h4l2-3h5',
+  chart:'M4 3v17h17M9 15v-4m5 4V5m5 10V9',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.8 2.4q-1.8 1-1.8 2.6M12 17h.01',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1M7 17h1m3 0h1',
+  prev:'m14 6-6 6 6 6', next:'m10 6 6 6-6 6', arrow:'M3 12h18m-6-6 6 6-6 6',
+  focus:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5L22 2m-5 5V3m0 4h4',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2',
+  check:'m4 12 5 5L20 6', done:'M22 12a10 10 0 1 1-6-9M8 11l4 4L22 4',
+  flag:'M5 22V4c6-6 8 5 15 0v11c-7 5-9-6-15 0',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  truck:'M2 17V6h12v11H8m6-8h4l4 5v3h-2m-6 0h2M6 15a2 2 0 1 1 0 4 2 2 0 1 1 0-4Zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z',
+  close:'M6 6l12 12m0-12L6 18', reload:'M20 10a8 8 0 1 0 0 5m0-11v6h-6',
+  list:'M4 6h.1m4.9 0h11M4 12h.1m4.9 0h11M4 18h.1m4.9 0h11',
+};
+const icon = (id,w=18) => `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="${paths[id]}"/></svg>`;
+const esc = a=>String(a).replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const num = (a,p=0)=>Number(a).toLocaleString('vi-VN',{minimumFractionDigits:p, maximumFractionDigits:p});
+const dec = a=>num(a, Number.isInteger(+a)?0:1);
+const dt = a=>a.slice(0,10).split('-').reverse().join('/');
+const shortId = a=>a.slice(0,8).toUpperCase();
+const pct = (a,b)=>b?num(100*a/b,2)+'%':'—';
+const status = {open:'Đợi kiểm tra',checked:'Đã kiểm tra',escalated:'Chuyển trưởng ca',resolved:'Đã xử lý'};
+const tab = {shift:['Ca kiểm tra','grid'],lead:['Bàn giao','inbox'],history:['Đối chiếu lịch sử','chart']};
+const state = r=>r.events?.at(-1)?.action||'open';
+const badge = r=>`<span class="badge ${state(r)}">${status[state(r)]}</span>`;
+const labels = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',
+ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+
+function draw(component){
+  const {parentElement, data:d, setTriggerValue} = component;
+  const root = parentElement.querySelector('#ship');
+  const $ = selector=>root.querySelector(selector);
+  const lead = d.page==='lead', past=d.page==='history';
+  const today = d.days.indexOf(d.day);
+  const rows = d.rows;
+  const key = [d.page,d.day,d.rate].join('/');
+  const ui = root.ui?.key===key ? root.ui : {key, search:'', filter:'all', offset:0, id:null};
+  root.ui=ui;
+  const size=8;
+  const send = request=>{
+
+    setTriggerValue('event',request);
+  };
+  root.inert=false;
+  const move = change=>send({type:'navigate',day:d.day,rate:d.rate,page:d.page,...change});
+  const button=(id,img,title,disabled=false)=>`<button data-do="${id}" aria-label="${title}" title="${title}" ${disabled?'disabled':''}>${icon(img)}</button>`;
+  const kpi=(img,label,value,hint,theme)=>`<div class="kpi"><div class="bubble ${theme}">${icon(img,22)}</div><div><div class="label">${label}</div><b>${value}</b> <small>${hint}</small></div></div>`;
+  function metrics(){
+    if(lead) return '';
+    if(past){
+      const h=rows.reduce((s,r)=>s+r.late,0);
+      return kpi('box','Đơn trễ trong ngày',d.late,'/ '+d.n+' đơn','orange')+
+        kpi('focus','Phát hiện',h,'/ '+d.k+' lượt','green')+
+        kpi('chart','Recall trong ngày',pct(h,d.late),'','violet')+
+        kpi('done','Precision trong ngày',pct(h,d.k),'','blue');
+    }
+    const n=rows.filter(r=>state(r)==='open').length;
+    const count=rows.filter(r=>state(r)==='escalated').length;
+    return kpi('box','Đơn trong ngày',d.n,'đơn','blue')+
+      kpi('focus','Ưu tiên kiểm tra',d.k,'đơn','violet')+
+      kpi('done','Đã ghi nhận',d.k-n,'/ '+d.k+' đơn','green')+
+      kpi('flag','Chờ trưởng ca',count,'đơn','orange');
+  }
+  function comparison(){
+    const h=rows.reduce((s,r)=>s+r.late,0);
+    const pick=m=>d.period.find(r=>r.method===m||m==='model'&&Number(r.selected)===1);
+    const items=[['model','ShipSense',h],['nearest','Gần hạn nhất',d.near],['random','Ngẫu nhiên (kỳ vọng)',d.late*d.k/d.n]];
+    const total=pick('model');
+    const max=Math.max(...d.period.map(r=>r.hits),1);
+    return `<section class="panel compare">
+      <h2>Hiệu quả xếp hạng <span class="muted">· ${d.rate}% mỗi ngày</span></h2>
+      <p>Quý II/2018 có ${num(total.late)} đơn trễ trong ${num(total.n)} đơn đủ điều kiện. Mỗi phương án dùng ${num(total.k)} lượt kiểm tra.</p>
+      <div class="scroll"><table><thead><tr><th>Phương án</th><th>Ca tìm thấy ngày ${dt(d.day).slice(0,5)}</th><th>Ca tìm thấy cả quý</th><th>Recall quý</th><th>Precision quý</th></tr></thead><tbody>
+      ${items.map(([m,name,x])=>{const r=pick(m);return `<tr><td><strong>${name}</strong></td><td>${dec(x)}</td><td><div class="bar"><i style="width:${100*r.hits/max}%"></i></div> ${dec(r.hits)}</td><td>${pct(r.hits,r.late)}</td><td>${pct(r.hits,r.k)}</td></tr>`}).join('')}
+      </tbody></table></div>
+      <p>Recall đo tỷ lệ ca trễ tìm thấy. Precision đo tỷ lệ trễ trong danh sách. Dấu “—” ứng với mẫu số bằng 0. Số kỳ vọng được làm tròn khi hiển thị.</p>
+      </section><section class="panel compare"><h2>Đối chiếu ${d.k} đơn ưu tiên ngày ${dt(d.day)}</h2>
+      <div class="scroll"><table><thead><tr><th>Hạng</th><th>Mã đơn</th><th>Hạn giao</th><th>Ngày nhận</th><th>Trong nhóm gần hạn</th><th>Thực tế</th></tr></thead><tbody>
+      ${rows.map((r,i)=>`<tr><td>${i+1}</td><td title="${r.order_id}">${shortId(r.order_id)}</td><td>${dt(r.due_date)}</td><td>${dt(r.delivered_at)}</td><td>${r.nearest?'Có':'Không'}</td><td><span class="badge ${r.late?'escalated':'checked'}">${r.late?'Giao trễ':'Đúng hạn'}</span></td></tr>`).join('')}
+      </tbody></table></div></section>`;
+  }
+  const summary=lead?'Đơn đã chuyển từ cả ba ngày mẫu, kể cả khi thay đổi hạn mức.':past?
+    'Kết quả giao thực tế chỉ dùng để đánh giá khả năng phát hiện đơn trễ.':'Chọn một trong ba ngày mẫu và tỷ lệ kiểm tra cuối ngày.';
+  const title=lead?'Bàn giao trưởng ca':past?'Đối chiếu lịch sử':'Ca kiểm tra';
+  const titleList=lead?'Đơn bàn giao':'Danh sách ưu tiên';
+  root.innerHTML=`<div class="mast"><div class="wrap top">
+    <a class="brand" href="../index.html" title="Quay lại hồ sơ ShipSense">${icon('box',31)}ShipSense</a>
+    <nav>${Object.entries(tab).map(([k,[label,img]])=>`<button data-page="${k}" aria-current="${k===d.page?'page':'false'}" class="${k===d.page?'active':''}">${icon(img)}${label}${k==='lead'&&d.waiting?`<span>${d.waiting}</span>`:''}</button>`).join('')}</nav>
+    <div class="extra"><span>Mô phỏng</span>${button('reset','reload','Đặt lại mô phỏng')}${button('help','help','Hướng dẫn')}</div>
+    </div></div><main class="wrap">
+    <div class="intro"><div><h1>${title}</h1><p>${summary}</p></div>
+    ${lead?`<button class="outline" data-do="refresh">${icon('reload')} Làm mới</button>`:`<div class="tools"><div class="date">${button('prev','prev','Ngày mẫu trước',!today)}
+    <label>${icon('calendar')}<select aria-label="Ngày đặt · 3 ngày mẫu" id="sample-day">${d.days.map(day=>`<option value="${day}" ${day===d.day?'selected':''}>${dt(day)}</option>`).join('')}</select></label>
+    ${button('next','next','Ngày mẫu sau',today===d.days.length-1)}</div>
+    <div class="rates" role="group" aria-label="Tỷ lệ kiểm tra">${[5,10,20].map(p=>`<button data-rate="${p}" aria-pressed="${p===d.rate}">${p}%</button>`).join('')}</div></div>`}</div>
+    ${d.error||d.success?`<div role="alert" class="message ${d.error?'error':''}">${esc(d.error||d.success)}${button('dismiss','close','Đóng thông báo')}</div>`:''}
+    ${lead?'':`<div class="metrics">${metrics()}</div>`}
+    ${past?comparison():`<div class="layout"><section class="panel queue">
+      <div class="barhead"><h2>${titleList} <span>${rows.length}</span></h2>
+      <div class="filters"><label>${icon('search',16)}<input type="search" aria-label="Tìm mã đơn" placeholder="Tìm mã đơn" value="${esc(ui.search)}"></label>
+      <select aria-label="Trạng thái"><option value="all">Mọi trạng thái</option>${Object.keys(status).filter(k=>!lead||['escalated','resolved'].includes(k)).map(k=>`<option value="${k}" ${ui.filter===k?'selected':''}>${status[k]}</option>`).join('')}</select>
+      ${button('csv','download','Xuất CSV',!rows.length)}</div></div>
+      <div id="list"></div></section><aside class="panel"></aside></div>`}
+    <footer class="foot"><a href="../index.html">← Hồ sơ ShipSense</a>
+    <span><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener noreferrer">Olist</a> · 3 ngày mẫu · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></span>
+    <button data-do="help">Nguồn dữ liệu và hướng dẫn</button></footer>
+    </main><dialog><div class="barhead"><h2>Hướng dẫn nhanh</h2>${button('close','close','Đóng')}</div>
+    <p>Chọn 01/04, 15/05 hoặc 15/06 năm 2018 rồi chọn 5%, 10% hoặc 20%. Hệ thống lấy phần nguyên của số đơn nhân với tỷ lệ. Tỷ lệ thay đổi danh sách mô phỏng, không xóa lịch sử.</p>
+    <p>Điểm của rừng ngẫu nhiên có đặc trưng số ngày dự phòng nằm trong khoảng 0 đến 100, dùng để xếp hạng. Khi bằng điểm gốc, ưu tiên hạn gần hơn, sau đó thời điểm đặt sớm hơn và cuối cùng mã đơn tăng dần.</p>
+    <p>Chọn một đơn để ghi nhận hoặc chuyển trưởng ca kèm lý do. Vào Bàn giao để xử lý các đơn đã chuyển. Đây là vai trò mô phỏng, chưa có đăng nhập. Ghi chú và trạng thái do người xem nhập chỉ để diễn tập. Chúng chỉ lưu trên trình duyệt này nếu được phép. Không nhập thông tin cá nhân. Bấm biểu tượng đặt lại cạnh dấu hỏi để xóa phiên thử.</p>
+    <p>Đối chiếu lịch sử so sánh ba cách chọn với cùng hạn mức. Các con số đo khả năng phát hiện, chưa cho biết việc can thiệp có làm giảm giao trễ hay không.</p><p>Nguồn Olist, Brazil 2016–2018. Bản mẫu chỉ giữ 145 dòng ưu tiên đã rút gọn mã và các thống kê tính từ dữ liệu thật. Số liệu quý II/2018 dựa trên toàn bộ 19.643 đơn đủ điều kiện. Các ngày, mức kiểm tra và điểm đã được tính sẵn.</p>
+    <button class="primary" data-do="close">Tiếp tục</button></dialog>
+    <dialog id="confirm-reset" aria-labelledby="reset-heading"><div class="barhead"><h2 id="reset-heading">Đặt lại mô phỏng?</h2>${button('cancel-reset','close','Đóng')}</div>
+    <p>Toàn bộ ghi chú và kết quả xử lý mô phỏng trên trình duyệt này sẽ bị xóa. Các đơn mẫu và kết quả giao thực tế được giữ nguyên.</p>
+    <div class="actions"><button class="outline" data-do="cancel-reset" autofocus>Hủy</button><button class="primary" data-do="confirm-reset">Đặt lại</button></div></dialog>`;
+
+
+  const index=new Map(rows.map((r,i)=>[r.order_id,i]));
+  const filtered=()=>rows.filter(r=>(ui.filter==='all'||state(r)===ui.filter)&&r.order_id.includes(ui.search.toLowerCase().trim()));
+  function details(r){
+    if(!r) return '<div class="empty">Chọn đơn trong danh sách để xem chi tiết.</div>';
+    const edit=lead?state(r)==='escalated':state(r)==='open';
+    const source=r.median_source==='route'?r.history_origin+' → '+r.destination:'toàn mạng';
+    const f = (k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
+    return `<div class="barhead"><h2>Chi tiết đơn</h2>${badge(r)}</div>
+      <div class="detail">
+      <div class="order"><strong title="${r.order_id}">#${shortId(r.order_id)}</strong><span>${r.purchase_at.slice(11,16)} · ${dt(r.purchase_at)}</span></div>
+      <div class="route">
+        <div><b>${r.origin}</b><small>${r.origin.split('+').map(c=>labels[c]||c).join(', ')}</small></div>
+        <div class="track">${icon('truck',24)}</div>
+        <div><b>${r.destination}</b><small>${labels[r.destination]}</small></div>
+      </div>
+      <div class="facts">
+        ${f('Điểm rủi ro',num(r.score*100,2)+' / 100')}
+        ${f('Hạn giao',dt(r.due_date))}
+        ${f('Mặt hàng · Phí vận chuyển',r.item_count+' · R$ '+num(r.freight,2))}
+        ${f('Dự phòng',`<span class="${r.slack<=0?'warn':'good'}">${dec(r.slack)} ngày</span>`)}
+      </div>
+      <details><summary>Cách tính dự phòng</summary><p>${r.promise_days} ngày đến hạn trừ ${dec(r.route_median)} ngày giao trung vị từ ${num(r.history_n)} đơn trước trên ${source}. Nếu có nhiều bang gửi, chọn tuyến có trung vị dài nhất. Tuyến mới dùng lịch sử chung.</p>
+      <p>Mã rút gọn dùng cho bản thử nghiệm.</p></details>
+      ${r.events.map(e=>`<div class="event"><b>${status[e.action]}</b><small>${e.role==='lead'?'Trưởng ca':'Nhân viên'} · ${new Date(e.created_at).toLocaleString('vi-VN')}</small><div>${esc(e.note||'Không có ghi chú')}</div></div>`).join('')}
+      ${edit?`<label for="note">${lead?'Kết luận xử lý *':'Ghi chú kiểm tra'}</label>
+        <textarea id="note" aria-describedby="err-note" rows="2" placeholder="${lead?'Nhập kết luận của trưởng ca':'Bắt buộc nêu lý do nếu chuyển trưởng ca'}"></textarea>
+        <div id="err-note" class="validation" role="alert"></div>
+        <div class="actions">${lead?`<button class="primary" data-save="resolved">${icon('done')} Xác nhận đã xử lý</button>`:`<button class="primary" data-save="checked">${icon('check',16)} Đã kiểm tra</button>
+        <button class="outline" data-save="escalated">${icon('flag',16)} Chuyển trưởng ca</button>`}</div>`:''}
+      <button class="go-back" data-do="up">↑ Trở lại danh sách</button></div>`;
+  }
+  function render(){
+    const list=filtered();
+    if(ui.offset>=list.length)ui.offset=0;
+    const current=list.slice(ui.offset,ui.offset+size);
+    const chosen=current.find(r=>r.order_id===ui.id)||current[0];
+    ui.id=chosen?.order_id;
+    const table=`<div class="scroll"><table><thead><tr><th>${lead?'Ngày đặt':'Hạng'}</th><th>Mã đơn</th><th>Tuyến</th><th>Hạn giao</th><th title="Thang 0 đến 100. Xếp hạng trước khi làm tròn.">Điểm ${lead?'':'↓'}</th><th>Trạng thái</th></tr></thead>
+    <tbody>${current.map(r=>`<tr data-order="${r.order_id}" class="${r===chosen?'chosen':''}">
+      <td>${lead?dt(r.purchase_at).slice(0,5):index.get(r.order_id)+1}</td>
+      <td><button title="${r.order_id}">${shortId(r.order_id)}</button></td>
+      <td>${r.origin} <i>→</i> ${r.destination}</td><td>${dt(r.due_date).slice(0,5)}</td>
+      <td class="score">${num(r.score*100,2)}</td><td>${badge(r)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="pagination"><span>${ui.offset+1}–${ui.offset+current.length} trong ${list.length} đơn</span><div>${button('back','prev','Trang trước',!ui.offset)} ${Math.floor(ui.offset/size)+1} / ${Math.ceil(list.length/size)} ${button('forward','next','Trang sau',ui.offset+size>=list.length)}</div></div>`;
+    $('#list').innerHTML=current.length?table:`<div class="empty">${lead&&!rows.length?'Chưa có đơn bàn giao. Trong Ca kiểm tra, chọn một đơn, điền lý do rồi bấm Chuyển trưởng ca.':'Không có đơn phù hợp.'}</div>`;
+    $('aside').innerHTML=details(chosen);
+    if($('#note')) $('#note').value=ui.drafts?.[ui.id]||'';
+  }
+  if(!past)render();
+  else root.querySelectorAll('table').forEach(table=>{
+    const labels=[...table.querySelectorAll('th')].map(th=>th.textContent);
+    table.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>td.dataset.title=labels[i]));
+  });
+  function download(){
+    const cols=['order_id','purchase_at','due_date','origin','destination','score','slack'];
+    const lines=[cols.concat('status').join(','),...filtered().map(r=>cols.map(col=>r[col]).concat(status[state(r)]).join(','))];
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    a.download=lead?'ban-giao.csv':`shipsense-${d.day}-${d.rate}.csv`;
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  root.oninput=e=>{
+    if(e.target.id==='note'){$('.validation').textContent='';ui.drafts||={};ui.drafts[ui.id]=e.target.value}
+    if(e.target.type==='search'){ui.search=e.target.value;ui.offset=0;render()}
+  };
+  root.onchange=e=>{
+    if(e.target.id==='sample-day'){
+      if(d.days.includes(e.target.value))move({day:e.target.value});
+      else e.target.value=d.day; return;
+    }
+    if(e.target.tagName==='SELECT'){ui.filter=e.target.value;ui.offset=0;render()}
+  };
+  root.onclick=e=>{
+    const el=e.target.closest('button,[data-order],input[type="date"]');
+    if(!el||el.disabled)return;
+    const {page,rate,save}=el.dataset;
+    if(el.type==='date'){try{el.showPicker()}catch{};return}
+    if(page)return move({page});
+    if(rate)return move({rate:+rate});
+    if(save){
+      const note=$('#note').value.trim();
+      if(save!=='checked'&&!note||[...note].length>500){
+        $('.validation').textContent=!note?(lead?'Hãy nhập kết luận xử lý.':'Hãy nhập lý do chuyển trưởng ca.'):'Nội dung tối đa 500 ký tự.';
+        $('#note').focus();return;
+      }
+      return send({type:'save',id:ui.id,action:save,note});
+    }
+    const row=el.closest('[data-order]');
+    if(row){
+      ui.id=row.dataset.order;render();
+      if(innerWidth<1000){
+        $('aside').setAttribute('tabindex','-1'); $('aside').focus({preventScroll:true});
+        $('aside').scrollIntoView({block:'start',behavior:'auto'});
+      }else if(e.detail===0) $(`tr[data-order="${ui.id}"] button`)?.focus();
+      return;
+    }
+    switch(el.dataset.do){
+      case 'reset': $('#confirm-reset').showModal(); break;
+      case 'confirm-reset': send({type:'reset'}); break;
+      case 'cancel-reset': $('#confirm-reset').close(); break;
+      case 'help': $('dialog').showModal();break;
+      case 'close': $('dialog').close();break;
+      case 'dismiss': $('.message').remove();break;
+      case 'csv': download();break;
+      case 'prev': move({day:d.days[today-1]});break;
+      case 'next': move({day:d.days[today+1]});break;
+      case 'refresh': move({});break;
+      case 'up':
+        $('.queue').scrollIntoView({block:'start'});
+        $(`tr[data-order="${ui.id}"] button`)?.focus({preventScroll:true});break;
+      case 'forward': ui.offset+=size;render();break;
+      case 'back': ui.offset-=size;render();break;
+    }
+  };
+}
+// Trạng thái giả lập tách khỏi dữ liệu Olist. Không gọi API hoặc gửi ghi chú ra ngoài.
+const storageKey = 'shipsense.portfolio.review.v1';
+const home = {day:'2018-05-15',rate:10,page:'shift'};
+const days = Object.keys(samples);
+const orders = new Map(Object.values(samples).flatMap(s=>s.rows).map(order=>[order.order_id,order]));
+const host = document.getElementById('ship');
+const allows = (previous,next)=>previous==='open' ? ['checked','escalated'].includes(next) :
+  previous==='escalated' && next==='resolved';
+function validView(v){
+  return v && days.includes(v.day) && [5,10,20].includes(v.rate) && Object.hasOwn(tab,v.page);
+}
+function recover(){
+  try{
+    const json=localStorage.getItem(storageKey);
+    if(!json) return {view:{...home},log:{}};
+    const {view,log}=JSON.parse(json);
+    if(!validView(view)||!log||typeof log!=='object') throw new Error();
+    for (const [key,events] of Object.entries(log)){
+      if(!orders.has(key)||!Array.isArray(events)||events.length<1||events.length>2) throw new Error();
+      let previous='open';
+      for(const event of events){
+        if(!allows(previous,event.action)||typeof event.note!=='string'||[...event.note].length>500||
+          !Number.isFinite(Date.parse(event.created_at))) throw new Error();
+        previous=event.action;
+      }
+    }
+    return {view,log};
+  }catch{
+    return {view:{...home},log:{},volatile:true};
+  }
+}
+let session=recover();
+function present(message={}){
+  const {view,log}=session;
+  const {day,rate,page}=view, source=samples[day], k=Math.floor(source.n*rate/100);
+  const waiting=Object.values(log).filter(list=>list.at(-1).action==='escalated').length;
+  const common={day,days,rate,page,n:source.n,k,waiting,...message};
+  const recent=list=>Date.parse(list.at(-1).created_at);
+  if(page==='history'){
+    common.period=quarter.filter(result=>result.rate===rate);
+    common.late=source.late;
+    common.near=source.near[rate];
+    common.rows=source.rows.slice(0,k).map(({order_id,due_date,delivered_at,late,rank})=>
+        ({order_id,due_date,delivered_at,late,nearest:rank<=k}));
+  }else{
+    const rows=page==='shift' ? source.rows.slice(0,k) : Object.keys(log)
+      .filter(id=>log[id][0].action==='escalated')
+      .sort((a,b)=>log[a].length-log[b].length||recent(log[b])-recent(log[a]))
+      .map(id=>orders.get(id));
+    common.rows=rows.map(({rank,late,delivered_at,...order})=>
+        ({...order,events:log[order.order_id]||[]}));
+  }
+  if(session.volatile && !common.error) common.error='Trình duyệt không hỗ trợ lưu ở đây hoặc dữ liệu đã thay đổi. Thao tác chỉ giữ trong phiên này.';
+  draw({parentElement:document,data:common,setTriggerValue:(_,request)=>dispatch(request)});
+  document.title=tab[page][0]+' · ShipSense';
+}
+function store(reset=false){
+  if(session.volatile && !reset) return;
+  try{
+    if(reset) {
+      localStorage.removeItem(storageKey);
+      delete session.volatile;
+    }else localStorage.setItem(storageKey,JSON.stringify({view:session.view,log:session.log}));
+  }catch{session.volatile=true}
+}
+function dispatch(request){
+  let feedback={};
+  if(request.type==='reset'){
+    session={view:{...home},log:{}};
+    store(true); host.ui=null;
+    feedback.success='Đã đặt lại mô phỏng.';
+  }else if(request.type==='navigate'&&validView(request)){
+    const {day,rate,page}=request;
+    session.view={day,rate,page}; host.ui=null;
+    store();
+  }else if(request.type==='save'){
+    const {day,rate,page}=session.view, {action,id,note}=request;
+    const lead=page==='lead';
+    if(!session.volatile){
+      const latest=recover();
+      if(latest.volatile) session.volatile=true;
+      else session.log=latest.log;
+    }
+    const events=session.log[id]||[];
+    const previous=events.at(-1)?.action||'open';
+    const current=samples[day].rows.slice(0,Math.floor(samples[day].n*rate/100));
+    const fromQueue=page==='shift' && current.some(r=>r.order_id===id) && action!=='resolved';
+    if(!(fromQueue || (lead&&action==='resolved')) || !allows(previous,action)){
+      return present({error:'Trạng thái đơn đã thay đổi. Hãy kiểm tra nhật ký trước khi thao tác.'});
+    }
+    if(typeof note!=='string'||[...note.trim()].length>500||(action!=='checked'&&!note.trim())){
+      return present({error:'Vui lòng kiểm tra lại nội dung ghi chú.'});
+    }
+    session.log[id]=[...events,{role:lead?'lead':'staff',action,note:note.trim(),created_at:new Date().toISOString()}];
+    store();
+    if(host.ui?.drafts) delete host.ui.drafts[id];
+    feedback.success='Đã lưu đơn '+shortId(id)+' · '+status[action]+'.';
+  }
+  present(feedback);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('storage',event=>{
+  if(event.key===storageKey && !session.volatile){
+    session.log=recover().log;
+    present({success:'Đã cập nhật nhật ký từ cửa sổ khác.'});
+  }
+});
+present();
+
+  </script>
+</body>
+</html>
