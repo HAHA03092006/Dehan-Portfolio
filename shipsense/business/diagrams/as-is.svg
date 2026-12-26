@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1266" height="438" viewBox="0 0 1266 438"><rect width="100%" height="100%" fill="white"/><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#254963"/></marker></defs>
+<rect x="8" y="8" width="1250" height="422" rx="0" fill="#173A54" stroke="#173A54" stroke-width="2"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" fill="white" font-size="18" x="25" y="225.12" transform="rotate(-90 25 219.0)">Đội vận hành • Giả định</text>
+<rect x="42" y="8" width="1216" height="187" rx="0" fill="#F3F8FC" stroke="#7A9CAD" stroke-width="1.3"/>
+<rect x="42" y="8" width="38" height="187" rx="0" fill="#DBEAF1" stroke="#7A9CAD" stroke-width="1.3"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" fill="#1B435E" font-size="19" x="62" y="107.96000000000001" transform="rotate(-90 62 101.5)">Trưởng ca</text>
+<rect x="42" y="195" width="1216" height="235" rx="0" fill="#F4FBF9" stroke="#7A9CAD" stroke-width="1.3"/>
+<rect x="42" y="195" width="38" height="235" rx="0" fill="#DBEAF1" stroke="#7A9CAD" stroke-width="1.3"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" fill="#1B435E" font-size="19" x="62" y="318.96" transform="rotate(-90 62 312.5)">Nhân viên</text>
+<circle cx="133" cy="94" r="17" stroke="#0E826A" stroke-width="2.4" fill="white"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" fill="#193D55" font-size="18" x="136" y="148.12" transform="rotate(0 136 142)">Cuối ca</text>
+<rect x="189.5" y="53.0" width="161" height="82" rx="11" fill="white" stroke="#285574" stroke-width="2"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="270" y="89.0" transform="rotate(0 270 94)">Tính số lượt</text>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="270" y="112.6" transform="rotate(0 270 94)">kiểm tra k</text>
+<rect x="399.0" y="53.0" width="178" height="82" rx="11" fill="white" stroke="#285574" stroke-width="2"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="488" y="89.0" transform="rotate(0 488 94)">Lấy k đơn có</text>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="488" y="112.6" transform="rotate(0 488 94)">hạn gần nhất</text>
+<path d="M663 94l26 -26l26 26l-26 26Z" fill="#FFEBC3" stroke="#AF671C" stroke-width="2"/>
+<polyline points="698,85 680,103" stroke="#945016" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polyline points="680,85 698,103" stroke="#945016" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" fill="#193D55" font-size="18" x="688" y="48.12" transform="rotate(0 688 42)">k &gt; 0?</text>
+<circle cx="852" cy="94" r="17" stroke="#113C54" stroke-width="5" fill="white"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" fill="#193D55" font-size="18" x="852" y="144.12" transform="rotate(0 852 138)">Không có lượt</text>
+<rect x="609.5" y="265.0" width="159" height="82" rx="11" fill="white" stroke="#285574" stroke-width="2"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="689" y="301.0" transform="rotate(0 689 306)">Rà soát</text>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="689" y="324.6" transform="rotate(0 689 306)">một đơn</text>
+<path d="M826 306l26 -26l26 26l-26 26Z" fill="#FFEBC3" stroke="#AF671C" stroke-width="2"/>
+<polyline points="861,297 843,315" stroke="#945016" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<polyline points="843,297 861,315" stroke="#945016" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" fill="#193D55" font-size="18" x="781" y="366.12" transform="rotate(0 781 360)">Cần hỗ trợ?</text>
+<rect x="938.0" y="264.0" width="170" height="84" rx="11" fill="white" stroke="#285574" stroke-width="2"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="1023" y="301.0" transform="rotate(0 1023 306)">Báo trực tiếp</text>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="1023" y="324.6" transform="rotate(0 1023 306)">cho trưởng ca</text>
+<rect x="938.0" y="53.0" width="170" height="82" rx="11" fill="white" stroke="#285574" stroke-width="2"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="1023" y="89.0" transform="rotate(0 1023 94)">Hướng dẫn</text>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="500" fill="#142F46" font-size="20" x="1023" y="112.6" transform="rotate(0 1023 94)">cách xử lý</text>
+<circle cx="1196" cy="94" r="17" stroke="#113C54" stroke-width="5" fill="white"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" fill="#193D55" font-size="18" x="1196" y="144.12" transform="rotate(0 1196 138)">Đã hỗ trợ</text>
+<circle cx="1196" cy="306" r="17" stroke="#113C54" stroke-width="5" fill="white"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" fill="#193D55" font-size="18" x="1196" y="270.12" transform="rotate(0 1196 264)">Xong đơn</text>
+<polyline points="151,94 189.5,94" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="350.5,94 399,94" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="577,94 663,94" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="715,94 834,94" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" fill="#855015" font-size="18" x="772" y="79.12" transform="rotate(0 772 73)">Không</text>
+<polyline points="689,120 689,265" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" fill="#855015" font-size="18" x="715" y="165.12" transform="rotate(0 715 159)">Có</text>
+<polyline points="768.5,306 826,306" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="878,306 938,306" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" fill="#855015" font-size="18" x="907" y="290.12" transform="rotate(0 907 284)">Có</text>
+<polyline points="1023,264 1023,135" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="1108,94 1178,94" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="852,332 852,401 1196,401 1196,324" stroke="#254963" stroke-width="2.3" fill="none" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" fill="#855015" font-size="18" x="1023" y="386.12" transform="rotate(0 1023 380)">Không</text>
+</svg>

@@ -1,0 +1,8 @@
+﻿Mục tiêu,Công việc,Yêu cầu,Câu chuyện,Ca sử dụng,Quy tắc,Phi chức năng,Tiêu chí,Ca kiểm thử,Kết quả,Bằng chứng
+OBJ-01,SS-101,FR-01,US-01,UC-01,"BR-01, BR-02, BR-03",NFR-01,AC-01,"UAT-01, UAT-02, UAT-03",Đạt kiểm thử mô phỏng,uat-evidence.csv
+OBJ-03,SS-102,FR-02,US-02,UC-02,"BR-01, BR-04",NFR-03,AC-02,UAT-04,Đạt kiểm thử mô phỏng,uat-evidence.csv
+OBJ-02,SS-104,FR-04,US-04,UC-04,"BR-05, BR-06, BR-07","NFR-02, NFR-03",AC-04,"UAT-06, UAT-07, UAT-09",Đạt kiểm thử mô phỏng,uat-evidence.csv
+OBJ-02,SS-105,FR-05,US-05,UC-05,"BR-05, BR-06, BR-07","NFR-02, NFR-03",AC-05,"UAT-07, UAT-08, UAT-09",Đạt kiểm thử mô phỏng,uat-evidence.csv
+OBJ-02,SS-103,FR-03,US-03,UC-03,"BR-05, BR-06, BR-07",NFR-02,AC-03,"UAT-05, UAT-09",Đạt kiểm thử mô phỏng,uat-evidence.csv
+"OBJ-01, OBJ-03",SS-106,FR-06,US-06,UC-06,"BR-02, BR-08",NFR-03,AC-06,UAT-10,Đạt kiểm thử mô phỏng,uat-evidence.csv
+OBJ-01,SS-107,CR-01 (đề xuất),US-07 (đề xuất),"UC-01, UC-06 (ảnh hưởng)","BR-02, BR-03, BR-09 (mới)","NFR-01, NFR-03",AC-07 (đề xuất),"CR-T01 đến CR-T04, CR-U01 và CR-U02",CR-T01..04 đạt. CR-U01 và CR-U02 chưa chạy.,"Delivery.pdf, evidence/cr-01.txt"

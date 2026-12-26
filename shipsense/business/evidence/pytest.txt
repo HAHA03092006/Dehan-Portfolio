@@ -1,0 +1,36 @@
+Trích dòng kết quả từ bản Streamlit và phân tích dữ liệu ban đầu.
+Nguồn nội bộ: ShipSense/docs/kiem-thu/pytest.txt, Python 3.12.14, Linux.
+Đã lược thông tin đường dẫn máy chạy.
+
+tests/test_do_nhay.py::test_weekly_sensitivity_and_coverage PASSED       [  3%]
+tests/test_do_nhay.py::test_reject_incomplete_quarter PASSED             [  6%]
+tests/test_features.py::test_median_sequence PASSED                      [ 10%]
+tests/test_features.py::test_strict_history_and_multistate PASSED        [ 13%]
+tests/test_features.py::test_future_mutation_has_no_effect_on_past PASSED [ 16%]
+tests/test_features.py::test_bad_timestamp_fails_closed PASSED           [ 20%]
+tests/test_pipeline.py::test_sql_boundary_and_grain PASSED               [ 23%]
+tests/test_pipeline.py::test_sql_against_notebook_and_q2 PASSED          [ 26%]
+tests/test_pipeline.py::test_no_future_columns_or_test_selection PASSED  [ 30%]
+tests/test_pipeline.py::test_daily_budget_and_cutoff PASSED              [ 33%]
+tests/test_pipeline.py::test_predictions_and_model PASSED                [ 36%]
+tests/test_pipeline.py::test_history_against_independent_sql PASSED      [ 40%]
+tests/test_ranking.py::test_daily_capacity[5-5] PASSED                   [ 43%]
+tests/test_ranking.py::test_daily_capacity[10-11] PASSED                 [ 46%]
+tests/test_ranking.py::test_daily_capacity[20-22] PASSED                 [ 50%]
+tests/test_ranking.py::test_tie_at_cutoff PASSED                         [ 53%]
+tests/test_ranking.py::test_guard PASSED                                 [ 56%]
+tests/test_ranking.py::test_daily_floor_and_expected_random PASSED       [ 60%]
+tests/test_ranking.py::test_zero_denominators PASSED                     [ 63%]
+tests/test_uat.py::test_uat_01 PASSED                                    [ 66%]
+tests/test_uat.py::test_uat_02 PASSED                                    [ 70%]
+tests/test_uat.py::test_uat_03 PASSED                                    [ 73%]
+tests/test_uat.py::test_uat_04 PASSED                                    [ 76%]
+tests/test_uat.py::test_uat_05 PASSED                                    [ 80%]
+tests/test_uat.py::test_uat_06 PASSED                                    [ 83%]
+tests/test_uat.py::test_uat_07 PASSED                                    [ 86%]
+tests/test_uat.py::test_uat_08 PASSED                                    [ 90%]
+tests/test_uat.py::test_uat_09 PASSED                                    [ 93%]
+tests/test_uat.py::test_uat_10 PASSED                                    [ 96%]
+tests/test_uat.py::test_calendar_vs_datetime PASSED                      [100%]
+
+============================== 30 passed in 7.47s ==============================

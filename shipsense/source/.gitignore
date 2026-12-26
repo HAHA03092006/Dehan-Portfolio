@@ -1,0 +1,26 @@
+# Mọi đầu vào, kết quả huấn luyện và sổ vận hành chỉ dùng cục bộ.
+/data/
+/artifacts/
+/var/
+*.csv
+!/evidence/*.csv
+*.zip
+*.joblib
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Môi trường, tệp riêng và bộ nhớ đệm
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.log
+.DS_Store

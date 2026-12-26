@@ -1,0 +1,81 @@
+﻿Summary,Issue Type,Priority,Description,Labels
+[SS-101] Lập danh sách đúng hạn mức,Story,Highest,"Mã tham chiếu SS-101 · Xếp hạng · P0 / Must
+Trạng thái mô phỏng: Đã kiểm thử bản Streamlit
+Phụ thuộc: —
+Mục tiêu: OBJ-01
+
+US-01. Là trưởng ca, tôi muốn chọn tỷ lệ để đội không quá tải.
+Cho trước n mã hợp lệ trong ngày. Khi tôi chọn một mức p hoặc đổi ngày đặt. AC-01. Danh sách có k mã duy nhất. Nếu bằng điểm tại vị trí k và k+1, chọn đúng theo BR-03.
+Minh chứng dự kiến hoặc đã có: UAT-01, UAT-02, UAT-03",shipsense-portfolio
+[SS-102] Xem tuyến và ngày dự phòng,Story,High,"Mã tham chiếu SS-102 · Xếp hạng · P1 / Must
+Trạng thái mô phỏng: Đã kiểm thử bản Streamlit
+Phụ thuộc: SS-101
+Mục tiêu: OBJ-03
+
+US-02. Là nhân viên, tôi muốn xem số ngày dự phòng để biết đơn nào sát hạn.
+Cho trước một đơn trong danh sách. Khi tôi tìm mã và chọn đúng đơn đó. AC-02. Hiện tuyến, hạn, dự phòng và điểm của đơn. Ẩn ngày nhận thực và kết quả giao.
+Minh chứng dự kiến hoặc đã có: UAT-04",shipsense-portfolio
+[SS-104] Chuyển đơn kèm lý do,Story,Highest,"Mã tham chiếu SS-104 · Bàn giao · P0 / Must
+Trạng thái mô phỏng: Đã kiểm thử bản Streamlit
+Phụ thuộc: SS-102
+Mục tiêu: OBJ-02
+
+US-04. Là nhân viên, tôi muốn gửi lý do để trưởng ca nắm được vướng mắc.
+Cho trước đơn đang đợi. Khi tôi gửi nội dung chuyển đơn. AC-04. Từ chối lý do sai BR-06. Lý do hợp lệ được lưu một lần, hiển thị đúng trong Bàn giao.
+Minh chứng dự kiến hoặc đã có: UAT-06, UAT-07, UAT-09",shipsense-portfolio
+[SS-105] Giải quyết đơn qua nhiều ca,Story,Highest,"Mã tham chiếu SS-105 · Bàn giao · P0 / Must
+Trạng thái mô phỏng: Đã kiểm thử bản Streamlit
+Phụ thuộc: SS-104
+Mục tiêu: OBJ-02
+
+US-05. Là trưởng ca, tôi muốn xem đơn từ các ca trước để rà việc tồn.
+Cho trước đơn đã chuyển. Khi đổi ngày và mở Bàn giao để kết luận. AC-05. Vẫn thấy đơn và lý do. Chỉ hiện Đã xử lý sau khi lưu kết luận hợp lệ.
+Minh chứng dự kiến hoặc đã có: UAT-07, UAT-08, UAT-09",shipsense-portfolio
+[SS-103] Ghi nhận đơn đã kiểm tra,Story,High,"Mã tham chiếu SS-103 · Bàn giao · P1 / Must
+Trạng thái mô phỏng: Đã kiểm thử bản Streamlit
+Phụ thuộc: SS-102
+Mục tiêu: OBJ-02
+
+US-03. Là nhân viên, tôi muốn xác nhận đã xem đơn để tránh kiểm tra lặp.
+Cho trước đơn đang đợi. Khi tôi để trống ghi chú và bấm Đã kiểm tra. AC-03. Hiện Đã kiểm tra sau tải lại, giữ thứ hạng cũ và chặn lần lưu thứ hai.
+Minh chứng dự kiến hoặc đã có: UAT-05, UAT-09",shipsense-portfolio
+[SS-106] Đối chiếu với hai mốc so sánh,Story,High,"Mã tham chiếu SS-106 · Đánh giá · P1 / Must
+Trạng thái mô phỏng: Đã kiểm thử bản Streamlit
+Phụ thuộc: SS-101
+Mục tiêu: OBJ-01, OBJ-03
+
+US-06. Là trưởng ca, tôi muốn so sánh để chọn cách xếp hạng.
+Cho trước lịch sử của quý II. Khi tôi chọn tỷ lệ và xem kết quả đối chiếu. AC-06. Cùng số lượt. Hiện số ca, Recall, Precision và ghi rõ kỳ vọng.
+Minh chứng dự kiến hoặc đã có: UAT-10",shipsense-portfolio
+[SS-107] CR-01 · Thử phân bổ theo bang nhận,Task,High,"Mã tham chiếu SS-107 · Đánh giá · P1 / Should
+Trạng thái mô phỏng: Chờ quyết định
+Phụ thuộc: SS-101, SS-106
+Mục tiêu: OBJ-01
+
+US-07. Là quản lý vận hành, tôi muốn thử dành một phần lượt theo quy mô bang để so khả năng phát hiện giữa các khu vực.
+AC-07. Cho trước cùng ngày đặt, điểm và k, khi đặt tỷ trọng dành trước 25%, thì có đúng q = ⌊k × 25 / 100⌋ suất theo quy tắc BR-09 và k mã duy nhất. 0% phải khớp từng mã cùng thứ tự với bản gốc. Cần quyết định riêng trước khi áp dụng vào ca.
+Minh chứng dự kiến hoặc đã có: CR-T01 đến CR-T04, CR-U01 và CR-U02",shipsense-portfolio
+[SS-108] Đo thời gian xử lý từng lượt,Story,High,"Mã tham chiếu SS-108 · Bàn giao · P1 / Should
+Trạng thái mô phỏng: Chưa triển khai
+Phụ thuộc: SS-103, SS-105
+Mục tiêu: OBJ-02
+
+Là trưởng ca, tôi muốn biết mỗi lượt mất bao lâu để hiệu chỉnh công suất theo ca.
+Đề xuất ghi sự kiện bắt đầu, tạm dừng và hoàn tất. Với lượt dài 6 phút, tạm dừng 2 phút, báo cáo 4 phút làm việc. Lượt chưa kết thúc phải để riêng.
+Minh chứng dự kiến hoặc đã có: Chưa kiểm thử",shipsense-portfolio
+[SS-109] Bổ sung nhóm lý do bàn giao,Story,Medium,"Mã tham chiếu SS-109 · Bàn giao · P2 / Could
+Trạng thái mô phỏng: Chưa triển khai
+Phụ thuộc: SS-104
+Mục tiêu: OBJ-02
+
+Là nhân viên, tôi muốn chọn nhóm lý do để trưởng ca lọc việc cần xử lý.
+Đề xuất giữ lý do bằng chữ và thêm nhóm. Nhóm Khác vẫn buộc có diễn giải. Bản ghi cũ hiện Chưa phân nhóm, không được mất lý do.
+Minh chứng dự kiến hoặc đã có: Chưa kiểm thử",shipsense-portfolio
+[SS-110] Tự động liên hệ khách hàng,Task,Low,"Mã tham chiếu SS-110 · Tích hợp · P3 / Won’t
+Trạng thái mô phỏng: Ngoài phạm vi
+Phụ thuộc: —
+Mục tiêu: Ngoài phạm vi
+
+Là quản lý, tôi muốn đánh giá khả năng liên hệ trước với khách có nguy cơ nhận trễ.
+Phạm vi hiện hành loại trừ liên hệ bên ngoài. Chỉ xem xét sau đánh giá quyền liên hệ, nội dung, quy trình duyệt và rủi ro cảnh báo sai.
+Minh chứng dự kiến hoặc đã có: Chưa kiểm thử",shipsense-portfolio

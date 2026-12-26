@@ -1,0 +1,7 @@
+Trích kết quả Playwright của bản Streamlit ban đầu, Chromium 156.
+Nguồn nội bộ: ShipSense/docs/kiem-thu/chromium.txt. Đã lược địa chỉ máy chạy.
+
+PASS 01, 04 + CSV + phân trang
+PASS 05–08 + lưu sau tải lại
+PASS 09–10 + hai phiên đồng thời
+PASS màn hình hẹp 390 px, không lỗi JavaScript

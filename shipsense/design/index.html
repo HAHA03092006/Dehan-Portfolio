@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="12 wireframe tương tác, luồng bàn giao và quyết định thiết kế trong đồ án ShipSense.">
+<title>ShipSense · Thiết kế tương tác</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102841'/%3E%3Cpath d='M16 4L5 10V22L16 28L27 22V10L16 4ZM5 10L16 16L27 10M10 7L21 13V18' fill='none' stroke='%2355e2c3' stroke-width='2.2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;src:url(../assets/inter-400.woff) format("woff");font-weight:400}
+@font-face{font-family:Inter;src:url(../assets/inter-700.woff) format("woff");font-weight:700}
+*{box-sizing:border-box}
+:root{--ink:#102841;--green:#00766d;--line:#d9e4ed;--sub:#4c6578;--pale:#eff7f8}
+body{margin:0;color:var(--ink);font:15px/1.6 Inter,Arial,sans-serif;background:white}
+a{color:var(--green);text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline}
+button,select{font:inherit;color:var(--ink);background:#fff;border:1px solid #cbd8e3;border-radius:8px;padding:9px 13px;cursor:pointer}
+:focus-visible{outline:3px solid #258ad5;outline-offset:3px}
+button:hover,select:hover{border-color:var(--green);color:var(--green)}
+button:disabled{color:#728190;background:#f3f6fa;opacity:.6;cursor:default;border-color:var(--line)}
+.wrap{width:min(1320px,92%);margin:auto}
+header{background:var(--ink)}
+header .wrap,nav,.logo,.tools,.controls,.row,.toolbar,footer{display:flex;align-items:center;gap:14px}
+header .wrap,.row,.toolbar,footer{justify-content:space-between}
+header .wrap{min-height:72px}
+.logo{color:white;font-size:22px;letter-spacing:-.6px;gap:10px}
+.logo:hover{text-decoration:none}
+nav{gap:30px}
+nav a{font-size:14px;color:white;font-weight:400}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:10px 17px;background:var(--green);color:white;border-radius:8px;font-size:14px;font-weight:700}
+.cta:hover{background:#005d57;color:white;text-decoration:none}
+header .cta{background:#79e7cf;color:#102841}
+header .cta:hover{background:#9af7e1}
+main{padding:34px 0}
+.kicker{color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.2vw,46px);letter-spacing:-1.5px;line-height:1.22;margin:8px 0 10px}
+h2{font-size:27px;letter-spacing:-.7px;line-height:1.28;margin:8px 0}
+h3{font-size:18px;line-height:1.36;margin:6px 0}
+p{color:var(--sub)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,26%);gap:28px;align-items:start;margin:25px 0 44px}
+.paper{border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:0 7px 22px #173f6410}
+.toolbar{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.toolbar select{min-width:220px;font-weight:700}
+.toolbar label{display:flex;align-items:center;gap:7px;cursor:pointer}
+input{accent-color:var(--green);width:16px;height:16px}
+.sheet{position:relative;background:#f5f7fc}
+.narrow{display:none}.sheet img{display:block;width:100%;aspect-ratio:1440/940}
+.sheet button{position:absolute;display:block;border-radius:4px;border:0;background:transparent;padding:0}
+.sheet.visible button{background:#00766d0b;box-shadow:inset 0 0 0 1.5px #00766da6}
+.sheet button:hover,.sheet button:focus-visible{background:#11ba9e26;box-shadow:inset 0 0 0 2px var(--green)}
+aside{padding:13px 0 0}
+.row{flex-wrap:wrap}
+.row p,.index{font-size:13px;font-weight:700;color:var(--green)}
+.index{letter-spacing:1px}
+.controls{gap:5px}
+.controls button{min-height:36px;padding:5px 12px}
+.detail h2{margin-top:18px}
+.detail p{margin-top:12px}
+.detail .hint{margin-top:21px;padding:17px 18px;border-radius:10px;background:var(--pale);color:#16474b;font-size:14px}
+.hint strong{display:block;color:var(--green);margin-bottom:6px}
+.proof{font-size:13px;margin:18px 0;line-height:1.6}
+.proof p{font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+aside>.cta{width:100%;margin-top:8px}
+hr{border:none;border-top:1px solid var(--line);margin:22px 0}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:24px 0 36px}
+.choices>div{border-top:1px solid var(--line);padding:18px 0 0}
+.choices p{font-size:14px}
+.flow{margin:24px 0 0;display:block}
+.flow img{display:block;width:100%;height:auto}
+.delivery{padding:26px 30px;background:var(--ink);color:white;display:flex;align-items:center;justify-content:space-between;gap:25px;border-radius:14px}
+.delivery h2{font-size:23px}
+.delivery p{color:#d6e6ef;font-size:14px;max-width:650px}
+.delivery a{color:#73e5cd;white-space:nowrap;font-size:14px}
+.delivery .tools{flex-wrap:wrap;justify-content:end}
+footer{margin:4px auto 32px!important;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+@media(max-width:990px){
+ .viewer{grid-template-columns:1fr;gap:8px}
+ .toolbar{padding:10px 12px}
+ .detail h2{margin-top:10px}
+ .detail p{margin-top:7px}
+ .detail .hint{margin-top:12px}
+ aside>.cta{width:auto;margin:0}
+ .choices{gap:20px}
+ .delivery{align-items:start;flex-direction:column}
+ .delivery .tools{justify-content:start}
+}
+@media(max-width:700px){
+ main{padding-top:25px}
+ .logo{font-size:19px;gap:6px}
+ .logo svg{width:25px}
+ nav a:first-child{display:none}
+ header .cta{font-size:12px;gap:5px;padding:9px 11px}
+ .toolbar{gap:9px;font-size:12px}
+ .toolbar select{width:100%}
+ .toolbar label{gap:2px}
+ .choices{grid-template-columns:1fr}
+ h2{font-size:23px}
+ .delivery{padding:20px}
+ .delivery .tools{gap:16px}
+ .flow{overflow:auto}
+ .flow img{width:870px}
+ .viewer{margin-bottom:36px}
+ .sheet{overflow:auto}
+ .narrow{display:block;padding:10px 12px;background:#eff7f8;font-size:12px;color:#27536a}
+ .flow+.narrow{padding:8px 0;background:none}
+ .sheet>div{position:relative;min-width:820px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../index.html" aria-label="Trang hồ sơ ShipSense"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><path d="M16 3 3 10v12l13 7 13-7V10ZM3 10l13 7 13-7M16 17v12M10 6l13 7v6" stroke="#67e3c6" fill="none" stroke-width="2.5" stroke-linejoin="round"/></svg>ShipSense</a>
+<nav><a href="../index.html">Về hồ sơ</a><a class="cta" href="../prototype/index.html">Dùng thử ứng dụng <span>↗</span></a></nav>
+</div></header>
+<main class="wrap">
+<p class="kicker">Thiết kế tương tác &nbsp; / &nbsp; 12 wireframe</p>
+<h1>Từ danh sách ưu tiên đến bàn giao</h1>
+<p>Thử xử lý đơn 51A204A8 trong ca ngày 15/05/2018. Chọn vùng viền xanh để đi theo luồng hoặc chọn từng màn hình.</p>
+<div class="viewer">
+<section class="paper" aria-label="Màn hình mẫu có thể bấm">
+<div class="toolbar">
+<select id="menu" aria-label="Chọn màn hình"></select>
+<label><input type="checkbox" checked id="show">Gợi ý vùng bấm</label>
+<a id="svg" target="_blank" rel="noopener" href="wireframes/01.svg">Mở SVG ↗</a>
+</div>
+<p class="narrow">Vuốt ngang để xem toàn bộ khung trên máy tính.</p>
+<div class="sheet visible" id="sheet"><div id="canvas"></div></div>
+</section>
+<aside>
+<div class="row"><span class="index" id="pos"></span><div class="controls"><button id="back" aria-label="Màn hình trước">←</button><button id="next" aria-label="Màn hình sau">→</button></div></div>
+<div class="detail" aria-live="polite" id="detail"></div>
+<div class="proof"><p>Truy vết yêu cầu</p><a id="ticket" href="../business/traceability.csv"></a></div>
+<a class="cta" href="#figma">Tạo bản chỉnh sửa trong Figma ↓</a>
+</aside>
+</div>
+<section>
+<p class="kicker">Luồng xử lý</p>
+<h2>Khi nào nhân viên cần chuyển đơn?</h2>
+<p>Nhân viên tự đánh giá tình huống. Điểm rủi ro chỉ giúp chọn thứ tự kiểm tra.</p>
+<a class="flow" href="user-flow.svg" target="_blank" rel="noopener"><img src="user-flow.svg" alt="Luồng xử lý và hai nhánh kiểm tra xong hoặc chuyển trưởng ca, có ngoại lệ khi thiếu lý do"></a>
+<p class="narrow">Vuốt ngang để xem tiếp hoặc chạm vào sơ đồ để mở riêng.</p>
+<div class="choices">
+<div><p class="kicker">01 &nbsp; / &nbsp; Khối lượng</p><h3>Hiển thị ngay số lượt</h3><p>Trưởng ca nhìn thấy giới hạn theo ngày khi đổi tỷ lệ. Mỗi đơn chiếm đúng một lượt, kể cả sau khi đã kiểm tra.</p></div>
+<div><p class="kicker">02 &nbsp; / &nbsp; Trách nhiệm</p><h3>Giữ lại lý do chuyển</h3><p>Lý do của nhân viên và kết luận của trưởng ca được hiển thị riêng. Người nhận ca biết ai cần giải quyết phần việc còn lại.</p></div>
+<div><p class="kicker">03 &nbsp; / &nbsp; Dữ liệu</p><h3>Đối chiếu ở màn hình riêng</h3><p>Kết quả giao thực tế chỉ xuất hiện khi đánh giá lịch sử. Người kiểm tra xem thông tin sẵn có lúc đặt và ghi chú mô phỏng.</p></div>
+</div>
+</section>
+<section id="figma" class="delivery"><div><h2>Chỉnh sửa thiết kế trong Figma</h2>
+<p>Plugin tạo 12 khung hình với các lớp văn bản, hình khối và liên kết có thể chỉnh sửa. Mở tệp Design trong Figma Desktop, vào Plugins → Development → Import plugin from manifest rồi chọn manifest.json đã giải nén.</p></div>
+<div class="tools"><a href="ShipSense-Figma.zip" download>Tải plugin ↓</a><a href="README.md">Hướng dẫn ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><span>Luồng mô phỏng • Ghi chú minh họa • Dữ liệu rút gọn từ <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist</a> theo <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span><a href="../business/BRD.pdf">Đọc yêu cầu nghiệp vụ ↗</a></footer>
+<noscript>Cần JavaScript để thử luồng tương tác. Có thể mở trực tiếp từng SVG trong thư mục wireframes.</noscript>
+<script>
+const states=[
+ ['Ca kiểm tra','34 lượt cho 348 đơn','Trưởng ca chọn 10%. Làm tròn xuống theo ngày cho 34 lượt. Nhân viên mở đơn đầu tiên, tuyến SP → MA có 0 ngày dự phòng.','Bấm Chuyển trưởng ca khi chưa ghi chú để thử tình huống thiếu lý do.','SS-101 · SS-102 · AC-01 · AC-02'],
+ ['Công suất 5%','Giới hạn ở 17 lượt','Danh sách ngắn hơn khi nhân lực hạn chế. Không làm tròn lên 18 vì sẽ vượt 5% số đơn.','Đổi sang 20% để xem mức công suất cao nhất.','SS-101 · AC-01'],
+ ['Công suất 20%','Có thể xem 69 đơn','Danh sách có 69 đơn sau khi bỏ phần thập phân. Wireframe chỉ thể hiện tám đơn đầu.','Chọn lại 10% trước khi diễn tập xử lý.','SS-101 · AC-01'],
+ ['Đã kiểm tra','Hoàn tất không cần hỗ trợ','Nhân viên xác nhận đã kiểm tra. Đơn vẫn ở hạng 1 và không còn nút lưu lần hai.','Xem Đối chiếu lịch sử để kiểm tra kết quả của đơn đứng đầu.','SS-103 · AC-03'],
+ ['Thiếu lý do','Chưa thể chuyển đơn','Hệ thống giữ trạng thái Đợi kiểm tra vì người nhận chưa biết cần hỗ trợ điều gì. Lỗi xuất hiện cạnh ô nhập.','Bấm vào ô ghi chú để điền lý do mẫu.','SS-104 · AC-04'],
+ ['Đã nhập lý do','Nhân viên nêu vướng mắc','Lý do mẫu đề cập đến 0 ngày dự phòng. Nội dung này do người diễn tập đặt ra.','Chọn Chuyển trưởng ca để gửi lý do và đổi trạng thái.','SS-104 · AC-04'],
+ ['Chuyển thành công','Đơn chờ trưởng ca','Số đơn chờ tăng lên 1. Lý do đã ghi nhận vẫn nằm bên cạnh thông tin ban đầu.','Chọn Mở sổ bàn giao để chuyển sang vai trò trưởng ca.','SS-104 · SS-105 · AC-04'],
+ ['Bàn giao','Trưởng ca nhận đơn','Trưởng ca thấy lý do và thông tin giao hàng. Bản HTML giữ đơn đã chuyển kể cả khi giảm tỷ lệ hoặc đổi ngày.','Bấm Điền kết luận mẫu để xem nội dung minh họa.','SS-105 · AC-05'],
+ ['Nhập kết luận','Ghi nhận cách xử lý','Hai ô riêng giúp giữ nguyên nội dung ban đầu của nhân viên. Trưởng ca kiểm tra kết luận trước khi xác nhận.','Chọn Xác nhận đã xử lý.','SS-105 · AC-05'],
+ ['Đã xử lý','Khép lại yêu cầu hỗ trợ','Trạng thái Đã xử lý thay cho Chuyển trưởng ca. Người xem có thể đọc lại hai nội dung.','Chọn Xem đối chiếu lịch sử để kiểm tra xem đơn có thực sự trễ.','SS-105 · AC-05'],
+ ['Đối chiếu lịch sử','Hạng 1 vẫn giao đúng hẹn','Đơn 51A204A8 được giao đúng ngày 04/06. Trong 34 lượt, ShipSense tìm thấy 9 trong 38 ca trễ ngày 15/05.','Chọn Thử lại kịch bản hoặc mở Bàn giao trong trạng thái chưa có đơn.','SS-106 · AC-06'],
+ ['Bàn giao trống','Không có đơn chờ','Thông báo giải thích vì sao sổ bàn giao trống và hướng dẫn quay về danh sách.','Chọn Về ca kiểm tra để bắt đầu một lượt mô phỏng mới.','SS-105 · AC-05']
+];
+const actions=[[1, 12, 431, 0, 132, 72, "Nút / Bàn giao"], [1, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [1, 2, 1208, 112, 60, 36, "Nút / 5%"], [1, 3, 1332, 112, 60, 36, "Nút / 20%"], [1, 6, 950, 730, 424, 48, "Nhập lý do mẫu"], [1, 4, 950, 809, 180, 44, "Nút / Đã kiểm tra"], [1, 5, 1143, 809, 231, 44, "Nút / Chuyển trưởng ca"], [2, 1, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [2, 12, 431, 0, 132, 72, "Nút / Bàn giao"], [2, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [2, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [2, 1, 1270, 112, 60, 36, "Nút / 10%"], [2, 3, 1332, 112, 60, 36, "Nút / 20%"], [2, 6, 950, 730, 424, 48, "Nhập lý do mẫu"], [2, 4, 950, 809, 180, 44, "Nút / Đã kiểm tra"], [2, 5, 1143, 809, 231, 44, "Nút / Chuyển trưởng ca"], [3, 1, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [3, 12, 431, 0, 132, 72, "Nút / Bàn giao"], [3, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [3, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [3, 2, 1208, 112, 60, 36, "Nút / 5%"], [3, 1, 1270, 112, 60, 36, "Nút / 10%"], [3, 6, 950, 730, 424, 48, "Nhập lý do mẫu"], [3, 4, 950, 809, 180, 44, "Nút / Đã kiểm tra"], [3, 5, 1143, 809, 231, 44, "Nút / Chuyển trưởng ca"], [4, 12, 431, 0, 132, 72, "Nút / Bàn giao"], [4, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [4, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [4, 2, 1208, 112, 60, 36, "Nút / 5%"], [4, 1, 1270, 112, 60, 36, "Nút / 10%"], [4, 3, 1332, 112, 60, 36, "Nút / 20%"], [4, 11, 950, 804, 424, 46, "Nút / Đối chiếu lịch sử"], [5, 1, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [5, 12, 431, 0, 132, 72, "Nút / Bàn giao"], [5, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [5, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [5, 2, 1208, 112, 60, 36, "Nút / 5%"], [5, 1, 1270, 112, 60, 36, "Nút / 10%"], [5, 3, 1332, 112, 60, 36, "Nút / 20%"], [5, 6, 950, 730, 424, 48, "Nhập lý do mẫu"], [5, 4, 950, 809, 180, 44, "Nút / Đã kiểm tra"], [6, 1, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [6, 12, 431, 0, 132, 72, "Nút / Bàn giao"], [6, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [6, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [6, 2, 1208, 112, 60, 36, "Nút / 5%"], [6, 1, 1270, 112, 60, 36, "Nút / 10%"], [6, 3, 1332, 112, 60, 36, "Nút / 20%"], [6, 4, 950, 809, 180, 44, "Nút / Đã kiểm tra"], [6, 7, 1143, 809, 231, 44, "Nút / Chuyển trưởng ca"], [7, 8, 431, 0, 132, 72, "Nút / Bàn giao  •  1"], [7, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [7, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [7, 2, 1208, 112, 60, 36, "Nút / 5%"], [7, 1, 1270, 112, 60, 36, "Nút / 10%"], [7, 3, 1332, 112, 60, 36, "Nút / 20%"], [7, 8, 717, 820, 169, 40, "Nút / Xem bàn giao"], [7, 8, 950, 804, 424, 46, "Nút / Mở sổ bàn giao"], [8, 7, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [8, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [8, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [8, 9, 794, 546, 576, 71, "Kết luận"], [8, 9, 794, 670, 576, 48, "Nút / Điền kết luận mẫu"], [9, 7, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [9, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [9, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [9, 10, 794, 670, 576, 48, "Nút / Xác nhận đã xử lý"], [10, 1, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [10, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [10, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [10, 11, 794, 670, 576, 48, "Nút / Xem đối chiếu lịch sử"], [11, 1, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [11, 12, 431, 0, 132, 72, "Nút / Bàn giao"], [11, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [11, 1, 1156, 734, 215, 48, "Nút / Thử lại kịch bản"], [12, 1, 278, 0, 128, 72, "Nút / Ca kiểm tra"], [12, 11, 588, 0, 176, 72, "Nút / Đối chiếu lịch sử"], [12, 1, 1248, 14, 144, 44, "Nút / Bắt đầu lại"], [12, 1, 605, 454, 230, 48, "Nút / Về ca kiểm tra"]];
+const $=id=>document.getElementById(id);
+const num=n=>String(n).padStart(2,'0');
+const menu=$('menu'),sheet=$('sheet');
+const position=()=>{const i=Number(location.hash.slice(1));return i>=1&&i<=12&&Number.isInteger(i)?i:1};
+menu.innerHTML=states.map(([title],i)=>`<option value="${i+1}">${num(i+1)} · ${title}</option>`).join('');
+function draw(step){
+  const [label,h,p,task,ticket]=states[step-1];
+  const src='wireframes/'+num(step)+'.svg';
+  $('svg').href=src;
+  $('canvas').innerHTML='<img src="'+src+'" alt="'+label+'">'+actions.filter(l=>l[0]===step).map(([_,to,x,y,w,height,name])=>{
+    const title=name.replace('Nút / ','');
+    return `<button aria-label="${title}" title="${title}" data-step="${to}" style="left:${x/14.4}%;top:${y/9.4}%;width:${w/14.4}%;height:${height/9.4}%"></button>`;
+  }).join('');
+  $('pos').textContent='MÀN HÌNH '+num(step)+' / 12';
+  $('detail').innerHTML=`<h2>${h}</h2><p>${p}</p><p class="hint"><strong>Thử thao tác</strong>${task}</p>`;
+  $('ticket').textContent=ticket+' ↗';
+  $('back').disabled=step===1;
+  $('next').disabled=step===12;
+  menu.value=step;
+  if(sheet.scrollWidth>sheet.clientWidth) sheet.scrollLeft=step>=5&&step<=10?sheet.scrollWidth:0;
+}
+function go(step){history.replaceState(null,'','#'+num(step));draw(step)}
+menu.onchange=()=>go(+menu.value);
+$('back').onclick=()=>go(+menu.value-1);
+$('next').onclick=()=>go(+menu.value+1);
+$('show').onchange=e=>sheet.classList.toggle('visible',e.target.checked);
+sheet.onclick=e=>{if(e.target.dataset.step)go(+e.target.dataset.step)};
+draw(position());
+</script>
+</body>
+</html>

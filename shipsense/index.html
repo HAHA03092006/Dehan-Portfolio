@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShipSense · Nguyễn Chí Cường · IT Business Analyst</title>
+<meta name="description" content="Ưu tiên kiểm tra đơn hàng có nguy cơ giao trễ. Thử ca làm việc, xem yêu cầu nghiệp vụ, UAT và so sánh kết quả trên dữ liệu Olist.">
+<meta property="og:title" content="ShipSense · Nguyễn Chí Cường · IT Business Analyst">
+<meta property="og:image" content="https://haha03092006.github.io/Dehan-Portfolio/shipsense/assets/cover.webp">
+<meta property="og:description" content="Ca trực chỉ kiểm tra được 10% số đơn. Chọn đơn nào trước?">
+<meta name="theme-color" content="#0b223a">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/case.css">
+<script defer src="assets/case.js"></script>
+</head>
+<body>
+<header>
+ <nav class="wrap">
+   <a class="brand" id="author" href="https://haha03092006.github.io/Dehan-Portfolio/#projects"><img src="assets/mark.svg" alt="" width="29" height="29">Nguyễn Chí Cường</a>
+   <a class="hide" href="#data" data-en="Findings">Kết quả</a>
+   <a class="hide" href="#case" data-en="Workflow">Quy trình</a>
+   <a class="hide" href="#files" data-en="Deliverables">Tài liệu</a>
+   <a id="lang" href="?lang=en" lang="en" aria-label="Switch to English">EN</a>
+ </nav>
+ <div class="wrap intro">
+   <div class="hint" data-en="IT BUSINESS ANALYSIS   /   STUDENT PROJECT">IT BUSINESS ANALYSIS   /   ĐỒ ÁN SINH VIÊN</div>
+   <h1>ShipSense</h1>
+   <p data-en="The team can review just 10% of orders each day. Which should they check first?">Mỗi ngày chỉ kiểm tra được 10% số đơn. Đội vận hành nên chọn đơn nào trước?</p>
+   <div class="actions">
+    <a class="btn" href="prototype/index.html"><span data-en="Try a shift (VI)">Thử một ca trực</span> <span aria-hidden="true">↗</span></a>
+    <a class="doc" href="business/Case-study.pdf"><span data-en="Case study · 2 pages (VI)">Đọc tóm tắt · 2 trang</span> <span aria-hidden="true">↗</span></a>
+   </div>
+ </div>
+</header>
+<main>
+ <section class="wrap split" id="data">
+  <div>
+   <div class="hint" data-en="01   /   THE DECISION">01   /   QUYẾT ĐỊNH VẬN HÀNH</div>
+   <h2 data-en="Which rule finds more late orders?">Cách chọn nào tìm được nhiều đơn trễ hơn?</h2>
+   <p data-en="I compared risk ranking with the earliest due date rule on 19,643 eligible orders placed in Q2 2018. Each method gets the same number of reviews per day, rounded down.">Tôi so sánh cách xếp theo rủi ro với cách ưu tiên hạn giao gần nhất trên 19.643 đơn đủ điều kiện đặt trong quý II/2018. Mỗi cách có cùng số lượt mỗi ngày, làm tròn xuống.</p>
+   <p id="delta" class="accent"></p>
+   <a class="textlink" href="insights/index.html" data-en="Explore the dashboard (VI) ↗">Mở bảng phân tích ↗</a>
+  </div>
+  <div class="panel">
+   <div class="controls"><b id="rateLabel" data-en="Daily limit">Hạn mức mỗi ngày</b><div id="rates" role="group" aria-labelledby="rateLabel">
+    <button type="button" aria-pressed="false">5%</button><button type="button" aria-pressed="true">10%</button><button type="button" aria-pressed="false">20%</button>
+   </div></div>
+   <div aria-live="polite" aria-atomic="true">
+    <div class="total"><strong id="found">250</strong><span data-en="of 820 late orders found">trong 820 đơn trễ được tìm thấy</span></div>
+    <div id="graph"></div>
+    <div class="numbers"><div><span data-en="Reviews">Lượt kiểm tra</span><b id="slots">1.925</b></div><div><span>Recall</span><b id="recall">30,49%</b></div><div><span>Precision</span><b id="precision">12,99%</b></div></div>
+   </div>
+   <small data-en="Random selection is a theoretical expectation. The simulation measures detection. No interventions took place.">Chọn ngẫu nhiên là giá trị kỳ vọng. Mô phỏng đo số ca phát hiện. Chưa có can thiệp thực tế.</small>
+  </div>
+ </section>
+ <div class="wash">
+  <section class="wrap split flip" id="case">
+   <div>
+    <div class="hint" data-en="02   /   REQUIREMENTS AND UAT">02   /   YÊU CẦU VÀ NGHIỆM THU</div>
+    <h2 data-en="The list shrinks. What happens to an open case?">Danh sách rút ngắn, đơn đã bàn giao đi đâu?</h2>
+    <p data-en="The shift lead needs to retain the order, reason and decision even after the review list changes. I mapped this rule to FR-05, AC-05 and simulated tests UAT-07 and UAT-08.">Trưởng ca cần giữ được đơn, lý do và kết luận kể cả khi danh sách ưu tiên thay đổi. Tôi chuyển quy tắc này thành yêu cầu FR-05, tiêu chí AC-05 và hai ca kiểm thử mô phỏng UAT-07, UAT-08.</p>
+    <ol>
+     <li data-en="Set 15 May 2018 to 10%. Search for 914CCBB5, ranked 20th.">Chọn 15/05/2018 ở mức 10%. Tìm đơn 914CCBB5, hạng 20.</li>
+     <li data-en="Enter a reason and select “Chuyển trưởng ca” to escalate.">Ghi lý do rồi chọn “Chuyển trưởng ca”.</li>
+     <li data-en="Switch to 5%. Only 17 slots remain. Open “Bàn giao” to see the original reason and record the outcome.">Giảm còn 5%, tức 17 lượt. Mở “Bàn giao” để xem lý do cũ và ghi kết luận.</li>
+    </ol>
+    <div class="actions"><a href="prototype/index.html" class="solid btn" data-en="Try the demo (VI) ↗">Thử tình huống ↗</a><a href="design/index.html" class="textlink" data-en="See wireframes ↗">Xem wireframe ↗</a></div>
+   </div>
+   <figure>
+    <a href="prototype/index.html"><img width="1440" height="930" loading="lazy" src="assets/shift.webp" alt="Bản mô phỏng danh sách ưu tiên và chi tiết đơn hàng"></a>
+    <figcaption data-en="Browser prototype · Three sample dates · Trial entries stay in your browser.">Nguyên mẫu web · Ba ngày mẫu · Thao tác thử lưu tại trình duyệt.</figcaption>
+   </figure>
+  </section>
+ </div>
+ <section class="wrap split" id="change">
+  <div>
+   <div class="hint" data-en="03   /   CHANGE REQUEST 01">03   /   ĐỀ XUẤT THAY ĐỔI CR-01</div>
+   <h2 data-en="Should each state get a share of reviews?">Có nên dành lượt kiểm tra theo bang?</h2>
+   <p data-en="Minas Gerais had 89 late orders but received a single review. I tested reserving 25% of daily slots by state volume, then filling the rest by risk.">Minas Gerais có 89 ca trễ nhưng chỉ nhận một lượt kiểm tra. Tôi thử dành trước 25% số lượt mỗi ngày theo lượng đơn từng bang, rồi chọn các đơn còn lại theo rủi ro.</p>
+   <p class="accent" data-en="I would keep the current rule for a pilot, agree on regional coverage targets and validate the proposal on a new period.">Tôi đề xuất giữ quy tắc hiện tại khi chạy thử, thống nhất mức bao phủ với trưởng ca và kiểm chứng đề xuất trên giai đoạn mới.</p>
+   <a href="insights/index.html#cba" class="textlink" data-en="Try cost assumptions (VI) ↗">Thử giả định chi phí ↗</a>
+  </div>
+  <div class="comparison">
+   <div class="hint" data-en="1,925 REVIEWS   /   10% DAILY LIMIT">1.925 LƯỢT   /   HẠN MỨC 10%</div>
+   <table>
+    <caption data-en="Late orders found">Số đơn trễ tìm thấy</caption>
+    <thead><tr><th scope="col" data-en="Region">Khu vực</th><th scope="col" data-en="Current">Hiện tại</th><th scope="col" data-en="Proposed">Đề xuất</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Minas Gerais</th><td>0</td><td>5</td></tr>
+      <tr><th scope="row">São Paulo</th><td>7</td><td>9</td></tr>
+      <tr><th scope="row">Bahia</th><td>69</td><td>67</td></tr>
+      <tr><th scope="row" data-en="All 27 states">Cả 27 bang</th><td>250</td><td>232</td></tr>
+    </tbody>
+   </table>
+   <small data-en="The change found 5 more late orders in Minas Gerais and 18 fewer across the network. This is an exploratory analysis.">Thêm 5 ca ở Minas Gerais, giảm 18 ca trên toàn mạng. Đây là phân tích thăm dò.</small>
+  </div>
+ </section>
+ <div class="wash">
+  <section class="wrap" id="files">
+   <div class="hint" data-en="04   /   DELIVERABLES IN VIETNAMESE">04   /   TÀI LIỆU DỰ ÁN</div>
+   <h2 data-en="From process to evidence">Từ quy trình đến kết quả kiểm thử</h2>
+   <div class="files">
+    <div>
+     <h3 data-en="Business analysis">Phân tích nghiệp vụ</h3>
+     <a href="business/BRD.pdf" data-en="Requirements and RACI · PDF">Yêu cầu và RACI · PDF</a>
+     <a href="business/diagrams/as-is.bpmn" download data-en="Current process · BPMN">Quy trình hiện tại · BPMN</a>
+     <a href="business/diagrams/to-be.bpmn" download data-en="Proposed process · BPMN">Quy trình đề xuất · BPMN</a>
+     <a href="business/diagrams/use-case.svg" data-en="Use case diagram">Sơ đồ Use Case</a>
+    </div>
+    <div>
+     <h3 data-en="Delivery and testing">Triển khai và kiểm thử</h3>
+     <a href="business/Jira-board.html" data-en="Simulated Jira board">Bảng Jira mô phỏng</a>
+     <a href="business/Delivery.pdf" data-en="Backlog, CR and UAT · PDF">Backlog, CR và UAT · PDF</a>
+     <a href="business/traceability.csv" download data-en="Traceability matrix · CSV">Ma trận truy vết · CSV</a>
+     <a href="business/uat-evidence.csv" download data-en="UAT evidence · CSV">Bằng chứng UAT · CSV</a>
+    </div>
+    <div>
+     <h3 data-en="Design and analytics">Thiết kế và dữ liệu</h3>
+     <a href="design/index.html#figma" data-en="12 screens and Figma plugin">12 màn hình và plugin Figma</a>
+     <a href="insights/ShipSense-PowerBI.zip" download data-en="Power BI project · ZIP">Dự án Power BI · ZIP</a>
+     <a href="source/evidence/metrics.csv" download data-en="Model comparison · CSV">So sánh mô hình · CSV</a>
+     <a href="https://github.com/HAHA03092006/Dehan-Portfolio/tree/main/shipsense" data-en="Python and SQL · GitHub">Python và SQL · GitHub</a>
+    </div>
+   </div>
+  </section>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+   <b>Nguyễn Chí Cường &nbsp; / &nbsp; IT Business Analyst</b>
+   <p data-en="Student case study. The workflow and acceptance tests are simulated. The project has not been deployed at Olist. Illustrations were AI-generated.">Đồ án sinh viên với quy trình và nghiệm thu mô phỏng. Dự án chưa triển khai tại Olist. Ảnh minh họa tạo bằng AI.</p>
+   <div><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist · Brazilian E-Commerce Public Dataset</a> &nbsp; / &nbsp; <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" data-en="Adapted data · CC BY-NC-SA 4.0">Dữ liệu đã xử lý · CC BY-NC-SA 4.0</a></div>
+ </div>
+</footer>
+</body>
+</html>

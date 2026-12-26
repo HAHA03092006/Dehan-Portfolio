@@ -1,16 +1,17 @@
-# Nguyễn Chí Cường · Business Analyst
+# Nguyễn Chí Cường · IT Business Analyst
 
 [Portfolio](https://haha03092006.github.io/Dehan-Portfolio/) · [Giới thiệu](https://haha03092006.github.io/Dehan-Portfolio/#about) · [Dự án](https://haha03092006.github.io/Dehan-Portfolio/#projects) · [English](https://haha03092006.github.io/Dehan-Portfolio/?lang=en)
 
-Chín cảnh nối tiếp nhau trên nền cảng container. Cuộn, vuốt hoặc dùng phím mũi tên để chuyển cảnh. Chạm vào tấm ảnh ở phần Giới thiệu để xem lần lượt chân dung, ảnh tại Euréka và ảnh tại TP. Hồ Chí Minh. Mỗi thẻ năng lực mở dự án minh họa. Mục Tất cả dự án cho phép lọc theo logistics và hệ thống.
+Mười cảnh nối tiếp nhau trên nền cảng container. Cuộn, vuốt hoặc dùng phím mũi tên để chuyển cảnh. Chạm vào tấm ảnh ở phần Giới thiệu để xem lần lượt chân dung, ảnh tại Euréka và ảnh tại TP. Hồ Chí Minh. Mỗi thẻ năng lực mở dự án minh họa. Mục Tất cả dự án cho phép lọc theo logistics và hệ thống.
 
-## Ba dự án nổi bật
+## Bốn dự án nổi bật
 
+- [ShipSense](https://haha03092006.github.io/Dehan-Portfolio/shipsense/) mô phỏng việc chọn đơn có nguy cơ giao trễ. Xem [hồ sơ IT BA, demo, Power BI và mã nguồn](shipsense/).
 - [Mekong Shrimp Foods](https://haha03092006.github.io/Dehan-Portfolio/#mekong-shrimp-foods) trình bày cách đối soát khối lượng và truy xuất lô hàng.
 - [Coffee POS](https://haha03092006.github.io/Dehan-Portfolio/#coffee-pos) mô tả cách tái hiện chênh lệch tồn kho khi hai quầy bán đồng thời.
 - [ETA động](https://haha03092006.github.io/Dehan-Portfolio/#eta-dong) so sánh sai số dự báo trên các chặng giao hàng mô phỏng.
 
-Các trang chi tiết có bản tiếng Việt và tiếng Anh. Mỗi dự án trên kèm một bản PDF tiếng Việt hai trang trong `case-studies/`. Nút Lưu PDF mở hộp thoại in hồ sơ theo ngôn ngữ hiện tại.
+Các trang chi tiết có bản tiếng Việt và tiếng Anh. Mỗi dự án trên kèm một bản PDF tiếng Việt hai trang trong `case-studies/` hoặc `shipsense/business/`. Nút Lưu PDF mở hộp thoại in hồ sơ theo ngôn ngữ hiện tại.
 
 ## Mã nguồn
 

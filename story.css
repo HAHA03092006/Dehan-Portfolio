@@ -463,3 +463,37 @@ details p {margin:0 16px 16px;font-size:15px}
   .results dd{font-size:14pt}
   .results dt{font-size:10pt}
 }
+
+#projects .gallery img{aspect-ratio:960/510;object-fit:cover}
+#projects .gallery img:last-child{object-position:top}
+#grid img[src$="parcel.webp"]{object-fit:cover;border-radius:8px}
+#library .card{min-height:min(11.2vh,142px)}
+@media(max-width:780px) and (orientation:portrait){
+  #library .card{min-height:7.65vh;padding:3px 0}
+  #library #grid{gap:min(1vh,8px)}
+  #library .library{top:48%}
+}
+@media(max-height:630px) and (orientation:landscape){
+  #library .card{min-height:11vh;padding:1px 0}
+}
+@media (min-width:681px) and (max-width:1080px){
+  #mekong .spread-head h2, #eta .spread-head h2{font-size:min(3.55vw,6vh)}
+}
+@media(max-width:780px) and (min-height:591px) and (orientation:landscape){
+ #library #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #library .card{min-height:11vh;padding:2px 0}
+ #library .card img{width:42px;height:30px}
+ #library .label small{display:none}
+ #library .label strong{font-size:13px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #skills .skill-orbit{top:51%;gap:5vh 3%}
+ #skills .skill-orbit button{padding:5px 9px 5px 13px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ #skills .skill-orbit button:nth-child(2){top:1.5vh}
+}
+@media(max-width:680px) and (orientation:landscape) and (min-height:591px){
+ .work-nav a{width:26px;height:26px}
+ #mekong .spread-head h2, #eta .spread-head h2{font-size:3.5vw}
+}

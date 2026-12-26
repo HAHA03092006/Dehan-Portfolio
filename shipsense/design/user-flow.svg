@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="435" viewBox="0 0 1260 435">
+ <title>Luồng xử lý một đơn được ưu tiên</title>
+ <desc>Nhân viên có thể kết thúc lượt kiểm tra hoặc chuyển cho trưởng ca. Chuyển đơn cần lý do, xử lý cần kết luận. Mục đối chiếu tách khỏi việc xử lý.</desc>
+ <defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#637990"/></marker></defs>
+ <rect width="1260" height="435" rx="16" fill="#f4f7fa"/>
+ <g fill="none" stroke="#637990" stroke-width="2" marker-end="url(#end)">
+  <path d="M245 204H285"/><path d="M485 204H520"/><path d="M624 145V75H770"/>
+  <path d="M728 204H770"/><path d="M975 204H1015"/><path d="M1117 245V300"/>
+  <path d="M914 245V300"/><path d="M770 342H720V236H770"/>
+ </g>
+ <g fill="#fff" stroke="#bfd1df" stroke-width="1.5">
+  <rect x="40" y="161" width="205" height="84" rx="10"/>
+  <rect x="285" y="161" width="200" height="84" rx="10"/>
+  <path d="M624 145L728 204L624 263L520 204Z" fill="#e3f6f2" stroke="#00766d"/>
+  <rect x="770" y="33" width="205" height="84" rx="10" fill="#e3f6f2" stroke="#8dcfc3"/>
+  <rect x="770" y="161" width="205" height="84" rx="10"/>
+  <rect x="1015" y="161" width="205" height="84" rx="10"/>
+  <rect x="770" y="300" width="205" height="84" rx="10" fill="#fff1e1" stroke="#e7bc8f"/>
+  <rect x="1015" y="300" width="205" height="84" rx="10" fill="#e3f6f2" stroke="#8dcfc3"/>
+ </g>
+ <g font-family="Arial, sans-serif" text-anchor="middle" fill="#102841">
+  <g font-size="16" font-weight="bold" fill="#00766d">
+   <text x="142.5" y="191">01–03 · Trưởng ca</text><text x="385" y="191">01 · Nhân viên</text>
+   <text x="872.5" y="63">04 · Nhân viên</text><text x="872.5" y="191">06–07 · Nhân viên</text>
+   <text x="1117.5" y="191">08–09 · Trưởng ca</text><text x="1117.5" y="330">10 · Trưởng ca</text>
+   <text x="872.5" y="330" fill="#995207">05 · Chưa lưu</text>
+  </g>
+  <g font-size="18">
+   <text x="142.5" y="220">Chọn tỷ lệ kiểm tra</text><text x="385" y="220">Xem chi tiết đơn</text>
+   <text x="624" y="199" font-weight="bold">Cần</text><text x="624" y="221" font-weight="bold">hỗ trợ?</text>
+   <text x="872.5" y="92">Đã kiểm tra</text><text x="872.5" y="220">Chuyển kèm lý do</text>
+   <text x="1117.5" y="220">Ghi kết luận</text><text x="1117.5" y="359">Đã xử lý</text>
+   <text x="872.5" y="359">Bổ sung lý do</text>
+   <text x="697" y="64" fill="#52677d">Không</text><text x="747" y="190" fill="#52677d">Có</text>
+   <text x="676" y="289" fill="#00766d">Sửa</text><text x="862" y="278" fill="#995207">Bỏ trống</text>
+  </g>
+  <g font-size="17" text-anchor="start">
+   <text x="40" y="319" fill="#00766d" font-weight="bold">Hai tình huống khác</text>
+   <text x="40" y="351">11   Xem riêng kết quả giao hàng trong Đối chiếu lịch sử.</text>
+   <text x="40" y="383">12   Nếu chưa có đơn chuyển, Bàn giao hướng dẫn quay về ca.</text>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ShipSense · Bảng công việc mô phỏng Jira</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.5 'Segoe UI', Arial,sans-serif;margin:0;color:#102841;background:#f6f9fb}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid #3473c3;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:#102841;color:white}
+.wrap{width:min(1220px,94%);margin:auto}
+.top,.row,.tools,.details,.ticket .tail,.ticket .id,.lane h2{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top{padding:15px 0}
+.brand{font-size:22px;font-weight:700;display:flex;align-items:center;gap:9px;letter-spacing:-.5px}
+.top>span{font-size:14px;color:#a1e8da}
+.row{margin:32px auto 22px}
+h1,h2,h3,p{margin:0}
+h1{line-height:1.2;font-size:32px;letter-spacing:-.7px}
+.row p{color:#466175;margin-top:8px}
+.tools{justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+#search,select,.control{background:#fff;border:1px solid #b8cbd3;border-radius:7px;padding:10px 12px;min-height:44px;font-size:14px}
+#search{max-width:100%;width:280px}
+.tools label{font-size:14px;color:#335569;display:flex;align-items:center;gap:6px}
+.tools input[type=checkbox]{accent-color:#00766d;width:17px;height:17px}
+.primary{background:#00766d;color:white;border:0;font-weight:600;white-space:nowrap}
+.primary:hover{background:#00574f}
+.secondary:hover{border-color:#00766d;color:#00766d}
+.board{display:grid;grid-template-columns:1fr 1fr 1.22fr;gap:16px;align-items:start}
+.lane{border-radius:10px;padding:13px;background:#eaf0f4}
+.lane h2{font-size:16px;margin:4px 4px 14px}
+.lane h2 span{border-radius:30px;background:#d2e1ea;font-size:13px;color:#193b55;min-width:24px;text-align:center;padding:2px 6px}
+.lane:nth-child(2) h2 span{background:#fbe8cb;color:#935209}
+.lane:nth-child(3) h2 span{background:#c5ede6;color:#00604e}
+.ticket{display:block;width:100%;text-align:left;background:white;box-shadow:0 1px 2px #18304915;border:1px solid #d9e4ea;border-radius:7px;padding:12px 14px;margin:10px 0}
+.ticket:last-child{margin-bottom:0}
+.ticket:hover{border-color:#00766d;box-shadow:0 2px 7px #00695515}
+.ticket .id{font:600 12.7px/1.5 monospace;color:#006c61}
+.ticket strong{font-size:16px;display:block;margin:6px 0 9px;line-height:1.4}
+.tail,.note,#result{color:#506a7b;font-size:13.3px}
+.tag{background:#eaf4f6;padding:2px 8px;border-radius:4px;color:#1e556c}
+.pr{font:bold 12.5px 'Segoe UI', Arial, sans-serif;color:#486476}
+.pr.P0{color:#a73525}.pr.P1{color:#935209}
+.note{padding:12px 5px 3px}
+.note b{color:#214964}.note p{margin-top:5px}#result{margin-left:auto}
+#empty{padding:35px 20px;background:#fff;border:1px dashed #b8cbd3;text-align:center;border-radius:8px}
+footer{padding:24px 0;margin:22px 0;font-size:13.5px;border-top:1px solid #d5e0e7;color:#405c72}
+dialog{color:#102841;padding:0;width:min(630px,94vw);border:0;border-radius:12px;box-shadow:0 30px 70px #09203332;max-height:89vh}
+dialog::backdrop{background:#10284187}
+dialog .details{padding:12px 22px;border-bottom:1px solid #dce7ed;color:#00766d;background:#f7fafb;position:sticky;top:0}
+#close{padding:6px 12px;min-height:36px}
+#card{padding:19px 23px;overflow-wrap:anywhere}
+#card h2{font-size:23px;line-height:1.25}
+#card h3{font-size:15px;margin:18px 0 4px;color:#006d64}
+#card p{margin-bottom:8px}
+#card .info{color:#405c72;font-size:14px;margin:8px 0 14px}
+details{padding:9px 0;border-top:1px solid #dee8ee}
+summary{font-weight:600;cursor:pointer}
+details p{font-size:14px;margin-top:7px}
+@media(max-width:880px){.board{grid-template-columns:1fr}.row{align-items:start;flex-direction:column;margin:22px auto 16px}.top>span{font-size:12px}h1{font-size:26px}.brand{font-size:20px}.tools{gap:8px}.wrap{width:92%}#result{margin-left:0}#search{width:100%}.lane h2{font-size:17px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64e3c5" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>ShipSense</div><span>Mô phỏng Jira · Chỉ đọc</span></div></header>
+<main class="wrap">
+<section class="row"><div><h1>Bảng công việc</h1><p>Chọn một thẻ để xem nhu cầu, tiêu chí nghiệm thu và bằng chứng liên quan.</p></div>
+<button id="download" class="control primary">Tải CSV cho Jira · 10 mục</button></section>
+<div class="tools">
+<input type="search" id="search" aria-label="Tìm công việc" placeholder="Tìm mã, tiêu đề, AC hoặc UAT">
+<select id="priority" aria-label="Ưu tiên"><option value="">Mọi ưu tiên</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select>
+<select id="status" aria-label="Trạng thái"><option value="">Mọi trạng thái</option><option>Cần làm rõ</option><option>Chờ quyết định</option><option>Đã kiểm thử</option><option>Ngoài phạm vi</option></select>
+<label><input id="showAll" type="checkbox">Hiện mục ngoài phạm vi</label>
+<button class="control secondary" id="reset">Xóa lọc</button><span id="result" aria-live="polite"></span>
+</div>
+<p id="empty" hidden>Không có công việc phù hợp. Thử xóa bộ lọc hoặc đổi từ khóa.</p>
+<div class="board" id="lanes"></div>
+<footer>SS-101 đến SS-106 đã được kiểm thử ở bản Streamlit. CR-01 mới được thử trên dữ liệu lịch sử. Bảng này không đồng bộ với Jira. Tệp CSV luôn chứa toàn bộ 10 công việc, gồm cả mục ngoài phạm vi.</footer>
+</main>
+<dialog aria-labelledby="ticketName" id="dialog"><div class="details"><strong id="id"></strong><button class="control secondary" id="close">Đóng</button></div><div id="card"></div></dialog>
+<script>
+const data = [["1", "SS-101", "Xếp hạng", "Lập danh sách đúng hạn mức", "P0", "Must", "Trưởng ca", "—", "OBJ-01", "Đã kiểm thử bản Streamlit", "US-01. Là trưởng ca, tôi muốn chọn tỷ lệ để đội không quá tải.", "Cho trước n mã hợp lệ trong ngày. Khi tôi chọn một mức p hoặc đổi ngày đặt. AC-01. Danh sách có k mã duy nhất. Nếu bằng điểm tại vị trí k và k+1, chọn đúng theo BR-03.", "UAT-01, UAT-02, UAT-03", [["UAT-01 · Đạt", "15/05 có 348 đơn. Mặc định 10%. Ba mức cho 17, 34, 69 lượt. Ngày 01/04 ở 10% có 20 lượt."], ["UAT-02 · Đạt", "113 mã lấy đúng 11 mã khác nhau. 9 mã cho 0 lượt. Trùng mã bị từ chối."], ["UAT-03 · Đạt", "Vị trí 11 và 12 bằng điểm được phân bằng hạn, giờ đặt rồi mã. Thay 0,5 bằng 0,500000001 làm thay đổi lựa chọn dù hiển thị cùng điểm."]]], ["2", "SS-102", "Xếp hạng", "Xem tuyến và ngày dự phòng", "P1", "Must", "Nhân viên", "SS-101", "OBJ-03", "Đã kiểm thử bản Streamlit", "US-02. Là nhân viên, tôi muốn xem số ngày dự phòng để biết đơn nào sát hạn.", "Cho trước một đơn trong danh sách. Khi tôi tìm mã và chọn đúng đơn đó. AC-02. Hiện tuyến, hạn, dự phòng và điểm của đơn. Ẩn ngày nhận thực và kết quả giao.", "UAT-04", [["UAT-04 · Đạt", "51A204A8 đi SP đến MA, hạn 04/06, dự phòng 0 ngày. Không có nhãn và thời điểm nhận trong dữ liệu gửi vào màn hình ca."]]], ["3", "SS-104", "Bàn giao", "Chuyển đơn kèm lý do", "P0", "Must", "Nhân viên", "SS-102", "OBJ-02", "Đã kiểm thử bản Streamlit", "US-04. Là nhân viên, tôi muốn gửi lý do để trưởng ca nắm được vướng mắc.", "Cho trước đơn đang đợi. Khi tôi gửi nội dung chuyển đơn. AC-04. Từ chối lý do sai BR-06. Lý do hợp lệ được lưu một lần, hiển thị đúng trong Bàn giao.", "UAT-06, UAT-07, UAT-09", [["UAT-06 · Đạt", "Từ chối khoảng trắng và 501 ký tự. Chấp nhận đúng 500. Đơn 914CCBB5 lưu lý do “Cần xác minh tuyến” đã loại khoảng trắng thừa."], ["UAT-07 · Đạt", "Hạng 20 rời danh sách khi chỉ còn 17 lượt, vẫn có trong Bàn giao sau tải lại và đổi ngày. Tìm đúng mã khi quay lại."], ["UAT-09 · Đạt", "Hai cửa sổ cùng mở 60FEDD48. Phiên lưu sau nhận báo trạng thái đã thay đổi. Giữ nguyên lần đầu. Không cho xử lý trước bàn giao."]]], ["4", "SS-105", "Bàn giao", "Giải quyết đơn qua nhiều ca", "P0", "Must", "Trưởng ca", "SS-104", "OBJ-02", "Đã kiểm thử bản Streamlit", "US-05. Là trưởng ca, tôi muốn xem đơn từ các ca trước để rà việc tồn.", "Cho trước đơn đã chuyển. Khi đổi ngày và mở Bàn giao để kết luận. AC-05. Vẫn thấy đơn và lý do. Chỉ hiện Đã xử lý sau khi lưu kết luận hợp lệ.", "UAT-07, UAT-08, UAT-09", [["UAT-07 · Đạt", "Hạng 20 rời danh sách khi chỉ còn 17 lượt, vẫn có trong Bàn giao sau tải lại và đổi ngày. Tìm đúng mã khi quay lại."], ["UAT-08 · Đạt", "Kết luận trống bị chặn. Sau khi trưởng ca lưu “Đã rà soát tuyến”, đơn ở trạng thái Đã xử lý, còn cả lý do gốc và kết luận."], ["UAT-09 · Đạt", "Hai cửa sổ cùng mở 60FEDD48. Phiên lưu sau nhận báo trạng thái đã thay đổi. Giữ nguyên lần đầu. Không cho xử lý trước bàn giao."]]], ["5", "SS-103", "Bàn giao", "Ghi nhận đơn đã kiểm tra", "P1", "Must", "Nhân viên", "SS-102", "OBJ-02", "Đã kiểm thử bản Streamlit", "US-03. Là nhân viên, tôi muốn xác nhận đã xem đơn để tránh kiểm tra lặp.", "Cho trước đơn đang đợi. Khi tôi để trống ghi chú và bấm Đã kiểm tra. AC-03. Hiện Đã kiểm tra sau tải lại, giữ thứ hạng cũ và chặn lần lưu thứ hai.", "UAT-05, UAT-09", [["UAT-05 · Đạt", "Đánh dấu Đã kiểm tra không cần ghi chú. Tải lại còn trạng thái đúng mã. Danh sách 34 đơn không mở rộng."], ["UAT-09 · Đạt", "Hai cửa sổ cùng mở 60FEDD48. Phiên lưu sau nhận báo trạng thái đã thay đổi. Giữ nguyên lần đầu. Không cho xử lý trước bàn giao."]]], ["6", "SS-106", "Đánh giá", "Đối chiếu với hai mốc so sánh", "P1", "Must", "Trưởng ca", "SS-101", "OBJ-01, OBJ-03", "Đã kiểm thử bản Streamlit", "US-06. Là trưởng ca, tôi muốn so sánh để chọn cách xếp hạng.", "Cho trước lịch sử của quý II. Khi tôi chọn tỷ lệ và xem kết quả đối chiếu. AC-06. Cùng số lượt. Hiện số ca, Recall, Precision và ghi rõ kỳ vọng.", "UAT-10", [["UAT-10 · Đạt", "Trong 34 lượt ngày 15/05, mô hình tìm 9/38 ca, gần hạn 3, ngẫu nhiên kỳ vọng 3,7. Cả quý dùng cùng 1.925 lượt. 51A204A8 nhận 04/06, đúng hẹn."]]], ["7", "SS-107", "Đánh giá", "CR-01 · Thử phân bổ theo bang nhận", "P1", "Should", "Quản lý", "SS-101, SS-106", "OBJ-01", "Chờ quyết định", "US-07. Là quản lý vận hành, tôi muốn thử dành một phần lượt theo quy mô bang để so khả năng phát hiện giữa các khu vực.", "AC-07. Cho trước cùng ngày đặt, điểm và k, khi đặt tỷ trọng dành trước 25%, thì có đúng q = ⌊k × 25 / 100⌋ suất theo quy tắc BR-09 và k mã duy nhất. 0% phải khớp từng mã cùng thứ tự với bản gốc. Cần quyết định riêng trước khi áp dụng vào ca.", "CR-T01 đến CR-T04, CR-U01 và CR-U02", [["CR-T01 đến CR-T04 · Đạt", "Thuật toán xử lý đúng phần dư, q bằng 0, mã trùng giữa hai nhóm và đối chiếu 91 ngày ở tỷ trọng 0%."], ["CR-U01 và CR-U02 · Chưa chạy", "Chưa tích hợp chính sách vào quy trình ca. Tại mức 10% với 1.925 lượt, kịch bản thử tìm 232 ca, giảm 18 ca so với bản gốc."]]], ["8", "SS-108", "Bàn giao", "Đo thời gian xử lý từng lượt", "P1", "Should", "Trưởng ca", "SS-103, SS-105", "OBJ-02", "Chưa triển khai", "Là trưởng ca, tôi muốn biết mỗi lượt mất bao lâu để hiệu chỉnh công suất theo ca.", "Đề xuất ghi sự kiện bắt đầu, tạm dừng và hoàn tất. Với lượt dài 6 phút, tạm dừng 2 phút, báo cáo 4 phút làm việc. Lượt chưa kết thúc phải để riêng.", "Chưa kiểm thử", []], ["9", "SS-109", "Bàn giao", "Bổ sung nhóm lý do bàn giao", "P2", "Could", "Nhân viên", "SS-104", "OBJ-02", "Chưa triển khai", "Là nhân viên, tôi muốn chọn nhóm lý do để trưởng ca lọc việc cần xử lý.", "Đề xuất giữ lý do bằng chữ và thêm nhóm. Nhóm Khác vẫn buộc có diễn giải. Bản ghi cũ hiện Chưa phân nhóm, không được mất lý do.", "Chưa kiểm thử", []], ["10", "SS-110", "Tích hợp", "Tự động liên hệ khách hàng", "P3", "Won’t", "Quản lý", "—", "Ngoài phạm vi", "Ngoài phạm vi", "Là quản lý, tôi muốn đánh giá khả năng liên hệ trước với khách có nguy cơ nhận trễ.", "Phạm vi hiện hành loại trừ liên hệ bên ngoài. Chỉ xem xét sau đánh giá quyền liên hệ, nội dung, quy trình duyệt và rủi ro cảnh báo sai.", "Chưa kiểm thử", []]];
+const textFile = "﻿Summary,Issue Type,Priority,Description,Labels\r\n[SS-101] Lập danh sách đúng hạn mức,Story,Highest,\"Mã tham chiếu SS-101 · Xếp hạng · P0 / Must\nTrạng thái mô phỏng: Đã kiểm thử bản Streamlit\nPhụ thuộc: —\nMục tiêu: OBJ-01\n\nUS-01. Là trưởng ca, tôi muốn chọn tỷ lệ để đội không quá tải.\nCho trước n mã hợp lệ trong ngày. Khi tôi chọn một mức p hoặc đổi ngày đặt. AC-01. Danh sách có k mã duy nhất. Nếu bằng điểm tại vị trí k và k+1, chọn đúng theo BR-03.\nMinh chứng dự kiến hoặc đã có: UAT-01, UAT-02, UAT-03\",shipsense-portfolio\r\n[SS-102] Xem tuyến và ngày dự phòng,Story,High,\"Mã tham chiếu SS-102 · Xếp hạng · P1 / Must\nTrạng thái mô phỏng: Đã kiểm thử bản Streamlit\nPhụ thuộc: SS-101\nMục tiêu: OBJ-03\n\nUS-02. Là nhân viên, tôi muốn xem số ngày dự phòng để biết đơn nào sát hạn.\nCho trước một đơn trong danh sách. Khi tôi tìm mã và chọn đúng đơn đó. AC-02. Hiện tuyến, hạn, dự phòng và điểm của đơn. Ẩn ngày nhận thực và kết quả giao.\nMinh chứng dự kiến hoặc đã có: UAT-04\",shipsense-portfolio\r\n[SS-104] Chuyển đơn kèm lý do,Story,Highest,\"Mã tham chiếu SS-104 · Bàn giao · P0 / Must\nTrạng thái mô phỏng: Đã kiểm thử bản Streamlit\nPhụ thuộc: SS-102\nMục tiêu: OBJ-02\n\nUS-04. Là nhân viên, tôi muốn gửi lý do để trưởng ca nắm được vướng mắc.\nCho trước đơn đang đợi. Khi tôi gửi nội dung chuyển đơn. AC-04. Từ chối lý do sai BR-06. Lý do hợp lệ được lưu một lần, hiển thị đúng trong Bàn giao.\nMinh chứng dự kiến hoặc đã có: UAT-06, UAT-07, UAT-09\",shipsense-portfolio\r\n[SS-105] Giải quyết đơn qua nhiều ca,Story,Highest,\"Mã tham chiếu SS-105 · Bàn giao · P0 / Must\nTrạng thái mô phỏng: Đã kiểm thử bản Streamlit\nPhụ thuộc: SS-104\nMục tiêu: OBJ-02\n\nUS-05. Là trưởng ca, tôi muốn xem đơn từ các ca trước để rà việc tồn.\nCho trước đơn đã chuyển. Khi đổi ngày và mở Bàn giao để kết luận. AC-05. Vẫn thấy đơn và lý do. Chỉ hiện Đã xử lý sau khi lưu kết luận hợp lệ.\nMinh chứng dự kiến hoặc đã có: UAT-07, UAT-08, UAT-09\",shipsense-portfolio\r\n[SS-103] Ghi nhận đơn đã kiểm tra,Story,High,\"Mã tham chiếu SS-103 · Bàn giao · P1 / Must\nTrạng thái mô phỏng: Đã kiểm thử bản Streamlit\nPhụ thuộc: SS-102\nMục tiêu: OBJ-02\n\nUS-03. Là nhân viên, tôi muốn xác nhận đã xem đơn để tránh kiểm tra lặp.\nCho trước đơn đang đợi. Khi tôi để trống ghi chú và bấm Đã kiểm tra. AC-03. Hiện Đã kiểm tra sau tải lại, giữ thứ hạng cũ và chặn lần lưu thứ hai.\nMinh chứng dự kiến hoặc đã có: UAT-05, UAT-09\",shipsense-portfolio\r\n[SS-106] Đối chiếu với hai mốc so sánh,Story,High,\"Mã tham chiếu SS-106 · Đánh giá · P1 / Must\nTrạng thái mô phỏng: Đã kiểm thử bản Streamlit\nPhụ thuộc: SS-101\nMục tiêu: OBJ-01, OBJ-03\n\nUS-06. Là trưởng ca, tôi muốn so sánh để chọn cách xếp hạng.\nCho trước lịch sử của quý II. Khi tôi chọn tỷ lệ và xem kết quả đối chiếu. AC-06. Cùng số lượt. Hiện số ca, Recall, Precision và ghi rõ kỳ vọng.\nMinh chứng dự kiến hoặc đã có: UAT-10\",shipsense-portfolio\r\n[SS-107] CR-01 · Thử phân bổ theo bang nhận,Task,High,\"Mã tham chiếu SS-107 · Đánh giá · P1 / Should\nTrạng thái mô phỏng: Chờ quyết định\nPhụ thuộc: SS-101, SS-106\nMục tiêu: OBJ-01\n\nUS-07. Là quản lý vận hành, tôi muốn thử dành một phần lượt theo quy mô bang để so khả năng phát hiện giữa các khu vực.\nAC-07. Cho trước cùng ngày đặt, điểm và k, khi đặt tỷ trọng dành trước 25%, thì có đúng q = ⌊k × 25 / 100⌋ suất theo quy tắc BR-09 và k mã duy nhất. 0% phải khớp từng mã cùng thứ tự với bản gốc. Cần quyết định riêng trước khi áp dụng vào ca.\nMinh chứng dự kiến hoặc đã có: CR-T01 đến CR-T04, CR-U01 và CR-U02\",shipsense-portfolio\r\n[SS-108] Đo thời gian xử lý từng lượt,Story,High,\"Mã tham chiếu SS-108 · Bàn giao · P1 / Should\nTrạng thái mô phỏng: Chưa triển khai\nPhụ thuộc: SS-103, SS-105\nMục tiêu: OBJ-02\n\nLà trưởng ca, tôi muốn biết mỗi lượt mất bao lâu để hiệu chỉnh công suất theo ca.\nĐề xuất ghi sự kiện bắt đầu, tạm dừng và hoàn tất. Với lượt dài 6 phút, tạm dừng 2 phút, báo cáo 4 phút làm việc. Lượt chưa kết thúc phải để riêng.\nMinh chứng dự kiến hoặc đã có: Chưa kiểm thử\",shipsense-portfolio\r\n[SS-109] Bổ sung nhóm lý do bàn giao,Story,Medium,\"Mã tham chiếu SS-109 · Bàn giao · P2 / Could\nTrạng thái mô phỏng: Chưa triển khai\nPhụ thuộc: SS-104\nMục tiêu: OBJ-02\n\nLà nhân viên, tôi muốn chọn nhóm lý do để trưởng ca lọc việc cần xử lý.\nĐề xuất giữ lý do bằng chữ và thêm nhóm. Nhóm Khác vẫn buộc có diễn giải. Bản ghi cũ hiện Chưa phân nhóm, không được mất lý do.\nMinh chứng dự kiến hoặc đã có: Chưa kiểm thử\",shipsense-portfolio\r\n[SS-110] Tự động liên hệ khách hàng,Task,Low,\"Mã tham chiếu SS-110 · Tích hợp · P3 / Won’t\nTrạng thái mô phỏng: Ngoài phạm vi\nPhụ thuộc: —\nMục tiêu: Ngoài phạm vi\n\nLà quản lý, tôi muốn đánh giá khả năng liên hệ trước với khách có nguy cơ nhận trễ.\nPhạm vi hiện hành loại trừ liên hệ bên ngoài. Chỉ xem xét sau đánh giá quyền liên hệ, nội dung, quy trình duyệt và rủi ro cảnh báo sai.\nMinh chứng dự kiến hoặc đã có: Chưa kiểm thử\",shipsense-portfolio\r\n";
+const $=id=>document.getElementById(id);
+const notes=[
+ '<b>Cần xác minh</b><p>Khi nào bắt đầu tính thời gian kiểm tra? Nhân viên thường chuyển đơn vì lý do nào?</p>',
+ '<b>CR-01 · Giữ 1.925 lượt</b><p>Dành 25% số lượt theo bang giúp tìm thêm 5 ca ở Minas Gerais. Tổng số ca phát hiện giảm từ 250 xuống 232.</p>',
+ '<b>Phạm vi kiểm thử</b><p>10 kịch bản UAT mô phỏng. Mở từng thẻ để xem kết quả liên quan. Chưa có ký duyệt của doanh nghiệp.</p>',
+ '<b>Ngoài phạm vi</b><p>Cần xác minh quyền liên hệ và rủi ro cảnh báo sai.</p>'];
+const statuses=['Cần làm rõ','Chờ quyết định','Đã kiểm thử','Ngoài phạm vi'];
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+const group=t=>t[1]==='SS-110'?3:t[1]==='SS-107'?1:t[1]>'SS-107'?0:2;
+function render(){
+ const status=$('status').value;
+ const priority=$('priority').value;
+ const show=$('showAll').checked||status===statuses[3]||priority==='P3'||norm($('search').value.trim())==='ss-110';
+ const q=norm($('search').value.trim());
+ const filtered=data.filter(t=>(show||group(t)!==3)&&(!priority||t[4]===priority)&&(!status||statuses[group(t)]===status)&&(/^ss-\d{3}$/.test(q)?norm(t[1])===q:norm(t.slice(0,13).join(' ')).includes(q)));
+ $('empty').hidden=!!filtered.length;
+ $('result').textContent=filtered.length+' / '+data.length+' mục';
+ $('lanes').innerHTML=filtered.length?statuses.map((s,i)=>{
+   if((i===3&&!show)||(status&&status!==s))return '';
+   const tickets=filtered.filter(t=>group(t)===i);
+   if(!tickets.length&&(q||priority))return '';
+   return '<section class="lane"><h2>'+s+'<span>'+tickets.length+'</span></h2>'+tickets.map(t=>'<button type="button" class="ticket" data-id="'+t[1]+'"><span class="id">'+t[1]+'<span class="pr '+t[4]+'">'+t[4]+' · '+t[5]+'</span></span><strong>'+esc(t[3])+'</strong><span class="tail"><span class="tag">'+esc(t[2])+'</span><span>'+esc(t[6])+'</span></span></button>').join('')+'<div class="note">'+notes[i]+'</div></section>';
+ }).join(''):'';
+}
+function openCard(code){
+ const t=data.find(row=>row[1]===code);
+ $('id').textContent=t[1]+' · '+statuses[group(t)];
+ $('card').innerHTML='<h2 id="ticketName">'+esc(t[3])+'</h2><p class="info">'+esc([t[4],t[5],t[6],t[8]].join(' · '))+'</p><p><strong>Phụ thuộc</strong> &nbsp; '+esc(t[7])+'</p><h3>Nhu cầu</h3><p>'+esc(t[10])+'</p><h3>Tiêu chí và giới hạn</h3><p>'+esc(t[11])+'</p><h3>Kiểm chứng</h3><p>'+esc(t[12])+'</p>'+t[13].map(item=>'<details><summary>'+esc(item[0])+'</summary><p>'+esc(item[1])+'</p></details>').join('');
+ $('dialog').showModal();
+ $('dialog').scrollTop=0;
+}
+$('lanes').onclick=e=>{const card=e.target.closest('.ticket');if(card)openCard(card.dataset.id)};
+$('close').onclick=()=>$('dialog').close();
+for(const key of ['priority','status','showAll','search'])$(key).oninput=render;
+$('reset').onclick=()=>{for(const field of ['priority','status','search'])$(field).value='';$('showAll').checked=false;render()};
+$('download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([textFile],{type:'text/csv;charset=utf-8'}));
+ link.download='jira-import.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+render();
+</script></body></html>

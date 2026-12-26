@@ -13,7 +13,7 @@
   const next = document.getElementById('next')
   const clamp = v => Math.max(0,Math.min(1,v))
   const smooth = n => (n*n*(3-2*n))
-  const horizon = [0,0,.65,.67,.69,.69,.69,.72,.03]
+  const horizon = [0,0,.65,.67,.69,.69,.69,.69,.72,.03]
   let current=-1,scheduled=false,mouseX=0,mouseY=0,sx=0,sy=0
   let start=performance.now(), begin=true, active=null, last='', size=0, lastScroll=-1, disabled=false
 
@@ -26,7 +26,7 @@
     if(index===current)return
     current=index
     scenes.forEach((section,i)=>section.classList.toggle('active',i===index))
-    const target=index===0?'#home':index<4?'#contents':index<8?'#projects':'#contact'
+    const target=index===0?'#home':index<4?'#contents':index<scenes.length-1?'#projects':'#contact'
     for(const a of directions){
       if(a.hash===target)a.setAttribute('aria-current','location')
       else a.removeAttribute('aria-current')

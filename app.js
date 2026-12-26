@@ -65,6 +65,10 @@ function evidence(slug, index) {
   return ''
 }
 
+const coverUrl = p => p.slug === 'shipsense' ? 'shipsense/assets/parcel.webp' : `assets/${p.cover}.svg`
+const pdfUrl = p => p.slug === 'shipsense' ? `shipsense/business/${p.pdf}` : `case-studies/${p.pdf}`
+const shipUrl = () => 'shipsense/index.html' + (en ? '?lang=en' : '')
+
 function detail(i, print = false) {
   const { title, question, overview, heading, examples, conclusion, repository, diagrams, metrics, pdf } = projects[i]
   const results = metrics
@@ -73,7 +77,7 @@ function detail(i, print = false) {
       ).join('')}</dl>`
     : ''
   const documentLink = pdf && !print
-    ? `<div class="case-actions"><a class="button primary pdf-link" href="case-studies/${pdf}" target="_blank" rel="noopener" hreflang="vi">${t('Xem PDF · 2 trang|Open PDF · 2 pages in Vietnamese')} ↗</a>
+    ? `<div class="case-actions">${projects[i].slug==='shipsense' ? `<a class="button primary" href="${shipUrl()}">${t('Khám phá ShipSense|Explore ShipSense')} ${icon('arrow')}</a>` : ''}<a class="button primary pdf-link" href="${pdfUrl(projects[i])}" target="_blank" rel="noopener" hreflang="vi">${t('Xem PDF · 2 trang|Open PDF · 2 pages in Vietnamese')} ↗</a>
       <button type="button" class="copy-link" data-copy="url">${icon('link')}${t('Sao chép liên kết|Copy link')}</button></div>`
     : ''
   const rows = examples.map(([label, value], index) => print
@@ -88,36 +92,39 @@ function detail(i, print = false) {
     const src = 'assets/' + name + '.webp'
     return `<h3>${label}</h3><a target="_blank" rel="noopener" href="${src}"><img loading="lazy" alt="${label}" src="${src}"></a>`
   }).join('')
-  const art = !print && pdf ? `<img width="166" height="88" class="detail-art" src="assets/${projects[i].cover}.svg" alt="">` : ''
+  const art = !print && pdf ? `<img width="166" height="88" class="detail-art" src="${coverUrl(projects[i])}" alt="">` : ''
   return `<div class="detail-heading"><div><h2 id="${print ? 'p' + i : 'detail-title'}">${t(title)}</h2>
     <p class="question">${t(question)}</p></div>${art}</div>${results}
     ${pdf ? `<h3 class="role">${t('Phần tôi phụ trách|My contribution')}</h3>` : ''}
     <p>${t(overview)}</p>${documentLink}<h3>${t(heading)}</h3>${rows}
     ${pdf ? `<h3>${t('Kết luận và đề xuất|Findings and recommendations')}</h3>` : ''}
-    <p>${t(conclusion)}</p>${link}${images}`
+    <p>${t(conclusion)}</p>
+    ${print && projects[i].slug === 'shipsense' ? '<p><a href="https://haha03092006.github.io/Dehan-Portfolio/shipsense/">haha03092006.github.io/Dehan-Portfolio/shipsense/</a></p>' : ''}
+    ${link}${images}`
 }
 
-const pages = ['projects','coffee','eta']
-const cards = ['mekong','coffee','eta']
+const pages = ['projects','mekong','coffee','eta']
+const cards = ['shipsense','mekong','coffee','eta']
 const skillSet = [
-  ['Phân tích yêu cầu|Requirements', 'Tác nhân, quyền hạn và phạm vi dữ liệu của Cổng một cửa quốc gia.|Actors, permissions and data boundaries for the Vietnam National Single Window.',5],
-  ['Mô hình hóa BPMN|BPMN modelling','Quy trình chuyển sự cố chuỗi lạnh từ điều phối sang QA.|Cold-chain incident escalation from dispatch to QA.',0],
-  ['Thiết kế giao tác|SQL transactions','Gộp lập đơn, trừ kho và thanh toán vào một giao tác MySQL.|Order, stock and payment updates in one MySQL transaction.',1],
-  ['Kiểm thử nghiệm thu|Acceptance testing','14 ca UAT đã thiết kế cho quy trình kho vận.|14 acceptance tests designed for warehouse and transport operations.',0],
-  ['Phân tích dữ liệu|Data analysis','Đối chiếu dự báo ETA trên 1.434 chặng mô phỏng bằng Python.|Python evaluation of travel time on 1,434 simulated legs.',2]
+  ['Phân tích yêu cầu|Requirements', 'Tác nhân, quyền hạn và phạm vi dữ liệu của Cổng một cửa quốc gia.|Actors, permissions and data boundaries for the Vietnam National Single Window.',6],
+  ['Mô hình hóa BPMN|BPMN modelling','Quy trình chuyển sự cố chuỗi lạnh từ điều phối sang QA.|Cold-chain incident escalation from dispatch to QA.',1],
+  ['Thiết kế giao tác|SQL transactions','Gộp lập đơn, trừ kho và thanh toán vào một giao tác MySQL.|Order, stock and payment updates in one MySQL transaction.',2],
+  ['Kiểm thử nghiệm thu|Acceptance testing','10 ca UAT mô phỏng cho quy trình chọn đơn và bàn giao.|10 simulated acceptance tests for order review and handoff.',0],
+  ['Phân tích dữ liệu|Data analysis','Đối chiếu dự báo ETA trên 1.434 chặng mô phỏng bằng Python.|Python evaluation of travel time on 1,434 simulated legs.',3]
 ]
 function item(p,i) {
   if(filter!=='all' && p.category!==filter) return ''
-  const pdf=p.pdf ? `<a class="download-case icon-button" href="case-studies/${p.pdf}" download hreflang="vi" aria-label="${t('Tải PDF tiếng Việt|Download Vietnamese PDF')} · ${t(p.title)}">${icon('download')}</a>` : ''
+  const pdf=p.pdf ? `<a class="download-case icon-button" href="${pdfUrl(p)}" download hreflang="vi" aria-label="${t('Tải PDF tiếng Việt|Download Vietnamese PDF')} · ${t(p.title)}">${icon('download')}</a>` : ''
   return `<div class="project-item">
     <button type="button" class="card" data-id="${i}" aria-haspopup="dialog">
-      <span class="num">0${i+1}</span><img width="62" height="50" alt="" src="assets/${p.cover}.svg">
+      <span class="num">0${i+1}</span><img width="62" height="50" alt="" src="${coverUrl(p)}">
       <span class="label"><strong>${t(p.title)}</strong><small>${t(p.tags)}</small></span>${icon('out')}
     </button>${pdf}</div>`
 }
 function spread(p,i) {
-  const headline = ['Mekong Shrimp Foods','Coffee POS',t('ETA động cho chặng cuối|Dynamic last-mile ETA')][i]
+  const headline = ['ShipSense','Mekong Shrimp Foods','Coffee POS',t('ETA động cho chặng cuối|Dynamic last-mile ETA')][i]
   const result = [
+    'Với 1.925 lượt kiểm tra mô phỏng, ShipSense tìm thấy 250 đơn giao trễ. Ưu tiên đơn gần hạn chỉ tìm thấy 63.|In 1,925 simulated reviews, ShipSense found 250 late orders. Earliest due date found 63.',
     'Tôi đối soát 25 tấn nguyên liệu và truy được cả hai bên nhận hàng trong mô phỏng thu hồi.|I reconciled 25 tonnes of inputs and traced both recipients in a simulated recall.',
     'Tôi tái hiện lỗi báo dư 70 hoặc 105 ml sữa khi hai quầy cùng ghi vào kho giả lập.|I reproduced a 70 or 105 ml stock overstatement when two tills updated a simulated inventory.',
     'Mô hình giảm 51,8% sai số dự báo so với ETA tĩnh trên 1.434 chặng mô phỏng.|My model reduced prediction error by 51.8% against static ETA on 1,434 simulated legs.'
@@ -126,15 +133,15 @@ function spread(p,i) {
     <div class="scene-body spread">
       <div class="spread-head">
         <div class="work-nav">${pages.map((s,j)=>`<a href="#${s}" aria-label="${t(projects[j].title)}" ${i===j?'aria-current="true"':''}>0${j+1}</a>`).join('')}</div>
-        <h2>${headline}</h2><a class="index-link" href="#library">${t('Cả 6 dự án|All 6 projects')} ${icon('out')}</a>
+        <h2>${headline}</h2><a class="index-link" href="#library">${t('Cả 7 dự án|All 7 projects')} ${icon('out')}</a>
       </div>
       <button type="button" data-id="${i}" class="gallery open-case" aria-haspopup="dialog" aria-label="${t('Mở case study|Open case study')} · ${headline}">
-        <img src="assets/${p.cover}.svg" width="960" height="510" alt="">
-        <img src="assets/proof-${cards[i]}.svg" width="960" height="510" alt="">
+        <img src="${coverUrl(p)}" width="960" height="510" alt="">
+        <img src="${i === 0 ? 'shipsense/assets/shift.webp' : `assets/proof-${cards[i]}.svg`}" width="960" height="510" alt="">
       </button>
       <div class="project-note"><p>${t(result[i])}</p>
         <div class="project-actions"><button type="button" class="read-case" data-id="${i}">${t('Xem case study|View case study')} ${icon('arrow')}</button>
-        <a href="case-studies/${p.pdf}" class="download" download hreflang="vi">${icon('download')}${en?'PDF (VI)':'PDF'}</a></div>
+        <a href="${pdfUrl(p)}" class="download" download hreflang="vi">${icon('download')}${en?'PDF (VI)':'PDF'}</a></div>
       </div>
     </div>
     <div class="signature metal" data-metal="work" aria-hidden="true"></div>`
@@ -176,7 +183,7 @@ function render() {
   $('#matches').textContent=all('.card').length+t(' dự án| projects')
   $('#skill-list').innerHTML=skillSet.map(([title,desc,id])=>`<button type="button" aria-haspopup="dialog" data-id="${id}"><span class="metal" data-metal="star" aria-hidden="true"></span><b>${t(title)} ${icon('out')}</b><span>${t(desc)}</span></button>`).join('')
   pages.forEach((slug,i)=>$('#'+slug).innerHTML=spread(projects[i],i))
-  $('.print').innerHTML=`<h1>Nguyễn Chí Cường</h1><p>Business Analyst · Smart Logistics · UTH · ${email}</p>`+projects.map((_,i)=>'<article>'+detail(i,true)+'</article>').join('')
+  $('.print').innerHTML=`<h1>Nguyễn Chí Cường</h1><p>IT Business Analyst · Smart Logistics · UTH · ${email}</p>`+projects.map((_,i)=>'<article>'+detail(i,true)+'</article>').join('')
   $('#contact-links').innerHTML=`<a href="mailto:${email}">${icon('mail')} ${email}</a><button data-copy="mail" class="icon-button" aria-label="${t('Sao chép email|Copy email')}">${icon('copy')}</button>`
   document.dispatchEvent(new Event('portfoliochange'))
 }

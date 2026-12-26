@@ -1,0 +1,20 @@
+ShipSense • Thiết kế mô phỏng vận hành
+
+Trong Figma Desktop, mở tệp Design có thể chỉnh sửa.
+Vào Plugins → Development → Import plugin from manifest…
+Chọn manifest.json trong thư mục đã giải nén, giữ code.js cạnh tệp này.
+Chạy ShipSense · Mô phỏng vận hành từ menu Development.
+Chọn khung 01 rồi bấm Present. Mỗi lần chạy tạo thêm 12 khung.
+
+Nếu Figma yêu cầu ID, tạo một plugin Design mới bằng Development → New plugin.
+Giữ id do Figma cấp và thay code.js bằng tệp đi kèm. Kiểm tra main trỏ tới code.js.
+
+Bấm Chuyển trưởng ca khi chưa ghi chú, chạm ô nhập để điền mẫu rồi chuyển.
+Mở Bàn giao, điền kết luận mẫu, xác nhận và xem Đối chiếu lịch sử.
+Màn hình liên kết theo kịch bản. Trạng thái xử lý và ghi chú là giả định.
+
+Nguồn dữ liệu rút gọn từ Brazilian E-Commerce Public Dataset by Olist.
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+Mã đơn được rút gọn và số liệu được tổng hợp theo ngày và quý.
+Điều kiện của dữ liệu phái sinh là CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/

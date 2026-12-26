@@ -1,0 +1,13 @@
+{
+  "name": "ShipSense",
+  "dataColors": [
+    "#00766D",
+    "#CF742D",
+    "#102841",
+    "#3B85B8",
+    "#7C6FC0"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#102841",
+  "tableAccent": "#00766D"
+}

@@ -1,0 +1,6 @@
+CR-T01 PASS | n=40, k=4, q=1, MG
+CR-T02 PASS | n=30, k=3, q=0
+CR-T03 PASS | n=40, k=4, q=1, 4 unique IDs, due date and order ID ties
+CR-T04 PASS | 91 days, rate=5%, share=0%, 938 IDs in original order
+CR-T04 PASS | 91 days, rate=10%, share=0%, 1925 IDs in original order
+CR-T04 PASS | 91 days, rate=20%, share=0%, 3889 IDs in original order

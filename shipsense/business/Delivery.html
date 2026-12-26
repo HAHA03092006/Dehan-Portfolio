@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShipSense · Backlog và kiểm thử</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#183448;background:#e3edf2;font:11.3pt/1.39 Arial,sans-serif}
+article{margin:7mm auto;position:relative;width:210mm;height:296.8mm;padding:12mm 15mm 16mm;background:white;break-after:page;box-shadow:0 3px 26px #4a647830}
+article:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#476077;font-size:9.5pt}
+header{border-bottom:1px solid #b9ced8;padding-bottom:8px;margin-bottom:20px}
+footer{position:absolute;left:15mm;right:15mm;bottom:10mm;border-top:1px solid #b9ced8;padding-top:8px}
+header strong{font-size:14pt;font-weight:700;letter-spacing:-.6px}
+header strong {display:flex;align-items:center}header strong svg{width:22px;height:22px;margin-right:7px}
+header strong span{color:#00766d}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,strong{color:#102841}
+h1{font-size:29.5pt;line-height:1.12;letter-spacing:-1px;margin-bottom:15px}
+h2{font-size:22pt;letter-spacing:-.6px;line-height:1.15;margin-bottom:11px}
+h3{font-size:13.4pt;margin:20px 0 7px}
+p+p{margin-top:9px}
+.eyebrow{margin-bottom:10px;color:#00766d;font-size:9.7pt;font-weight:bold;letter-spacing:1.35px;text-transform:uppercase}
+.lead{font-size:13pt;line-height:1.42}
+.small,figcaption{color:#435d70;font-size:10.2pt;line-height:1.38}
+figcaption{margin-top:5px}
+small{font-size:9.7pt}
+.highlight{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:baseline;margin:19px 0;padding:14px 0 16px;background:#102841;color:white;border-radius:7px}
+.highlight>div+div{border-left:1px solid #59839b}
+.highlight div{padding:0 16px;font-size:10.5pt;line-height:1.35}
+.highlight strong{display:block;font-size:25pt;letter-spacing:-.3px;color:#fff}
+.highlight div:last-child strong{color:#7ee3c3}
+aside{margin-top:17px;padding:12px 15px;border-left:4px solid #00766d;background:#e8f6f3;line-height:1.4}
+aside.amber{border-color:#c5802b;background:#fff4de}
+aside strong{color:#005c4b}
+.amber strong{color:#7b430e}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.9pt;line-height:1.35}
+th,td{padding:8px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #d6e2e8}
+th{background:#102841;color:#fff;font-size:10pt}
+td:first-child{color:#00766d;font-weight:700}
+tr:nth-child(odd) td{background:#f4f8fa}
+.nums td,.nums th{text-align:right}
+.nums td:first-child,.nums th:first-child{text-align:left}
+.nums tr.focus td{font-weight:bold;background:#e1f5ee}
+.tight{font-size:10.4pt;line-height:1.32}
+.tight td,.tight th{padding:6px 8px}
+.nobr{white-space:nowrap}
+code{font:9.6pt/1.4 "Courier New",monospace;color:#123e5a}
+figure svg{display:block;width:100%;height:auto}article:nth-child(4) h3{margin-top:14px}article:nth-child(4) .airy{margin-top:11px}
+a{color:#046953;text-decoration:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split p{font-size:10.8pt}
+aside p+p{margin-top:6px}
+.airy{margin-top:16px}
+@media print{body{background:none}article{margin:0;box-shadow:none}}
+em{font-style:normal;color:#00766d}
+.muted{font-weight:normal;color:#466176}
+.new{color:#8D4D02}
+#raci td:not(:first-child),#raci th:not(:first-child){text-align:center}
+#raci td:not(:first-child){font-weight:700}
+#raci td:first-child{font-weight:400;color:#102841}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.lane{background:#edf2f6;padding:10px;border-top:4px solid #57728d}
+.lane:nth-child(2){border-color:#e09943}
+.lane:nth-child(3){border-color:#00766d}
+.lane h3{margin:2px 0 12px;font-size:11.5pt}
+.ticket{background:#fff;border-radius:3px;padding:8px 9px;margin:8px 0;border-bottom:2px solid #c5d5df;line-height:1.27;color:#112b41}
+.ticket p{margin-top:3px;font-size:10.6pt}
+.ticket b{font-size:9pt;color:#00766d;display:flex;justify-content:space-between}
+.ticket span{color:#48667c}
+.lane:nth-child(2) .ticket b{color:#8F580E}
+@media screen and (max-width:800px){article{height:auto;width:100%;padding:20px;margin:10px auto}footer{margin-top:30px;position:static}header{gap:15px}header>span{text-align:right}table{display:block;overflow:auto}table thead,table tbody{display:table;width:100%;min-width:640px}.split,.board{grid-template-columns:1fr}.highlight{grid-template-columns:1fr;gap:8px}.highlight>div+div{border-left:0}header,footer{flex-wrap:wrap}h1{font-size:23pt}h2{font-size:19pt}}
+@media only screen and (min-width:801px){article{height:auto;min-height:296.8mm;padding-bottom:26mm}}
+</style></head>
+<body><article><header><strong><svg viewBox="0 0 24 24" fill="none" stroke="#00766d" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>Ship<span>Sense</span></strong><span>Backlog và kiểm thử &nbsp; / &nbsp; Backlog ưu tiên</span></header><div class="eyebrow">01 &nbsp; / &nbsp; Kế hoạch phát triển theo giá trị</div>
+<h1>Ưu tiên chốt đúng danh sách<br>và <em>giữ được lịch sử bàn giao</em></h1>
+<p>Backlog mô phỏng gom yêu cầu theo hành trình xử lý đơn. Thứ tự ưu tiên xét tác động của lỗi và quan hệ phụ thuộc. Sáu chức năng đầu đã có trong ứng dụng Streamlit.</p>
+<h3>Thứ tự công việc đề xuất</h3>
+<table class="tight">
+<colgroup><col style="width:13%"><col style="width:38%"><col style="width:17%"><col style="width:16%"><col></colgroup>
+<tr><th>Mã</th><th>Nội dung</th><th>Ưu tiên</th><th>Cần có¹</th><th>Đối chiếu</th></tr>
+<tr><td>SS-101</td><td>Lập danh sách đúng hạn mức</td><td>P0 · Must</td><td>—</td><td>AC-01</td></tr><tr><td>SS-102</td><td>Xem tuyến và ngày dự phòng</td><td>P1 · Must</td><td>101</td><td>AC-02</td></tr><tr><td>SS-104</td><td>Chuyển đơn kèm lý do</td><td>P0 · Must</td><td>102</td><td>AC-04</td></tr><tr><td>SS-105</td><td>Giải quyết đơn qua nhiều ca</td><td>P0 · Must</td><td>104</td><td>AC-05</td></tr><tr><td>SS-103</td><td>Ghi nhận đơn đã kiểm tra</td><td>P1 · Must</td><td>102</td><td>AC-03</td></tr><tr><td>SS-106</td><td>Đối chiếu với hai mốc so sánh</td><td>P1 · Must</td><td>101</td><td>AC-06</td></tr><tr><td>SS-107</td><td>Thử phân bổ theo bang nhận</td><td>P1 · Should</td><td>101, 106</td><td>CR-01</td></tr><tr><td>SS-108</td><td>Đo thời gian xử lý từng lượt</td><td>P1 · Should</td><td>103, 105</td><td>Chưa làm</td></tr><tr><td>SS-109</td><td>Bổ sung nhóm lý do bàn giao</td><td>P2 · Could</td><td>104</td><td>Chưa làm</td></tr><tr><td>SS-110</td><td>Tự động liên hệ khách hàng</td><td>P3 · Won’t</td><td>—</td><td>Chưa làm</td></tr>
+</table>
+<figcaption>¹ Số 101 chỉ SS-101. P0 là rủi ro cao nhất, P3 là thấp nhất. Theo MoSCoW, Must là bắt buộc trong bản thử, Should là nên làm, Could là có thể làm, Won’t là ngoài phạm vi hiện tại.</figcaption>
+<h3>Ba mục tiêu phát triển</h3>
+<div class="split">
+<section><p><strong>Đợt 1 · Xếp hạng.</strong> SS-101 và SS-102 bảo đảm đúng số mã, thứ tự và thông tin tại lúc đặt. Chi tiết đơn là điều kiện để kiểm tra và chuyển đơn đúng mã.</p></section>
+<section><p><strong>Đợt 2 · Xử lý và đối chiếu.</strong> SS-103 đến SS-106 khép kín hai nhánh xử lý và so kết quả. Ưu tiên nhánh chuyển đơn vì mất lý do sẽ làm gián đoạn công việc qua ca.</p></section>
+</div>
+<aside><strong>Đợt tiếp theo · Cần quyết định.</strong> SS-107 mới được kiểm tra trên dữ liệu lịch sử. SS-108 cần xác minh cách tính thời gian chờ. SS-109 cần thống nhất nhóm lý do. SS-110 nằm ngoài phạm vi do cần quyền liên hệ và kiểm soát rủi ro cảnh báo sai.</aside>
+<p class="small airy">Đây là cách phân kỳ đề xuất cho hồ sơ mô phỏng. Không có thông tin về thời lượng sprint, nhân sự hoặc cam kết phát hành của doanh nghiệp. Chi tiết từng dòng có trong <code>backlog.csv</code>.</p><footer><span>ShipSense &nbsp; / &nbsp; Hồ sơ dự án mô phỏng</span><span>01 &nbsp; / &nbsp; 05</span></footer></article>
+<article><header><strong><svg viewBox="0 0 24 24" fill="none" stroke="#00766d" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>Ship<span>Sense</span></strong><span>Backlog và kiểm thử &nbsp; / &nbsp; Bảng công việc mô phỏng</span></header><div class="eyebrow">02 &nbsp; / &nbsp; Jira · Bản mô phỏng</div>
+<h2>Chín công việc trong phạm vi theo dõi</h2>
+<p>Trạng thái dưới đây dựa trên sản phẩm và bằng chứng kiểm thử. SS-110 được giữ trong backlog để ghi nhận quyết định loại khỏi phạm vi. Chưa có công việc nào được gửi lên Jira.</p>
+<div class="board"><section class="lane"><h3>Cần làm rõ &nbsp; · &nbsp; 2</h3><div class="ticket"><b>SS-108<span>P1</span></b><p>Đo thời gian xử lý từng lượt</p></div><div class="ticket"><b>SS-109<span>P2</span></b><p>Bổ sung nhóm lý do bàn giao</p></div><p class="small airy">Xác minh cách đo thời gian, chuẩn hóa nhóm lý do trước khi đặc tả.</p></section><section class="lane"><h3>Chờ quyết định &nbsp; · &nbsp; 1</h3><div class="ticket"><b>SS-107<span>P1</span></b><p>Thử phân bổ theo bang nhận</p></div><p class="small airy">CR-01 đã có số liệu thử. Quản lý cần xác định mức đánh đổi chấp nhận được.</p></section><section class="lane"><h3>Đã kiểm thử &nbsp; · &nbsp; 6</h3><div class="ticket"><b>SS-101<span>P0</span></b><p>Lập danh sách đúng hạn mức</p></div><div class="ticket"><b>SS-102<span>P1</span></b><p>Xem tuyến và ngày dự phòng</p></div><div class="ticket"><b>SS-104<span>P0</span></b><p>Chuyển đơn kèm lý do</p></div><div class="ticket"><b>SS-105<span>P0</span></b><p>Giải quyết đơn qua nhiều ca</p></div><div class="ticket"><b>SS-103<span>P1</span></b><p>Ghi nhận đơn đã kiểm tra</p></div><div class="ticket"><b>SS-106<span>P1</span></b><p>Đối chiếu với hai mốc so sánh</p></div></section></div>
+<h3>Khi nào có thể chuyển cột?</h3>
+<div class="split">
+<section><p><strong>Sẵn sàng để làm.</strong> Có người hưởng lợi, mục tiêu, dữ liệu vào, điều kiện ngoại lệ, phụ thuộc và tiêu chí đo được. Thay đổi chính sách cần quyết định riêng của quản lý.</p></section>
+<section><p><strong>Đã kiểm thử.</strong> Chức năng hoạt động ở bản Streamlit, có AC và UAT mô phỏng, chạy lại được và không còn lỗi chặn luồng trong phạm vi đã thử. Chưa có ký duyệt doanh nghiệp.</p></section>
+</div>
+<h3>Ví dụ truy vết &nbsp; · &nbsp; SS-105</h3>
+<p>Trưởng ca muốn thấy các đơn từ ca trước. SS-105 phụ thuộc SS-104 để có lý do gốc. BR-07 giữ sự kiện theo mã. AC-05 yêu cầu tìm lại sau đổi bộ lọc và chỉ kết thúc khi có kết luận. UAT-07, 08 và 09 lần lượt kiểm tra tính liên tục, kết luận và chống ghi đè.</p>
+<p class="small airy">Bản tương tác <code>Jira-board.html</code> cho phép tìm mã, xem chi tiết và lọc ưu tiên. Tệp <code>jira-import.csv</code> gồm Summary, Issue Type, Priority, Description và Labels. Mã mô phỏng nằm trong tiêu đề, trạng thái nằm trong mô tả để tránh áp quy trình giả định lên dự án thật.</p><footer><span>ShipSense &nbsp; / &nbsp; Hồ sơ dự án mô phỏng</span><span>02 &nbsp; / &nbsp; 05</span></footer></article>
+<article><header><strong><svg viewBox="0 0 24 24" fill="none" stroke="#00766d" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>Ship<span>Sense</span></strong><span>Backlog và kiểm thử &nbsp; / &nbsp; CR-01 · Yêu cầu thay đổi</span></header><div class="eyebrow">03 &nbsp; / &nbsp; SS-107 · Đã mô phỏng, chờ quyết định</div>
+<h2>Có nên dành 25% số lượt theo bang?</h2>
+<p>Ở mức kiểm tra 10%, chỉ 1 trong 2.243 đơn đến Minas Gerais được kiểm tra. Đơn này giao đúng hạn. Cả 89 ca trễ tại bang đều nằm ngoài danh sách. Quản lý vận hành là bên có thẩm quyền quyết định trong tình huống giả định.</p>
+<h3>US-07 · Nhu cầu đề xuất</h3>
+<p>Là quản lý, tôi muốn so sánh cách chọn theo điểm với phương án dành trước một phần lượt theo tỷ trọng đơn đến từng bang để đánh giá mức bao phủ mà đội có thể đạt trong cùng hạn mức.</p>
+<h3>BR-09 · Quy tắc mới cần xem xét</h3>
+<table class="tight"><colgroup><col style="width:24%"><col></colgroup>
+<tr><th>Bước</th><th>Quy tắc trong mô phỏng</th></tr>
+<tr><td>1. Tính số lượt</td><td>Giữ k theo BR-02. Mỗi ngày dành trước q = ⌊k × 25 / 100⌋. Nếu q bằng 0 thì giữ cách chọn cũ. Với 348 đơn ở mức 10%, k = 34 và q = 8.</td></tr>
+<tr><td>2. Chia theo bang</td><td>Với n đơn trong ngày và nᵢ đơn đến bang i, cấp phần nguyên của q × nᵢ / n. Các suất dư đi lần lượt cho bang có phần lẻ lớn nhất. Nếu bằng nhau, ưu tiên mã bang tăng dần.</td></tr>
+<tr><td>3. Chọn mã</td><td>Lấy mã điểm cao nhất trong từng bang theo số suất vừa chia. Chọn k − q mã còn lại theo điểm toàn bộ, loại mã đã lấy. Trong từng bước, dùng BR-03 để phân xử điểm trùng.</td></tr>
+<tr><td>4. Hiển thị</td><td>Xếp lại k mã đã chọn theo BR-03. Dự kiến hiển thị lý do chọn và mức dành trước để giải thích vì sao một mã điểm thấp hơn có thể xuất hiện.</td></tr>
+</table>
+<h3>Phân tích tác động nếu đưa vào ca</h3>
+<table class="tight"><colgroup><col style="width:26%"><col></colgroup>
+<tr><th>Phạm vi</th><th>Thay đổi và kiểm soát đề xuất</th></tr>
+<tr><td>FR-01 · FR-02</td><td>Thêm cấu hình tỷ trọng. Lưu phiên bản quy tắc, ngày, k, q và nguồn chọn theo từng mã. Duy trì chế độ 0% làm mặc định.</td></tr>
+<tr><td>FR-03 đến FR-05</td><td>Giữ nguyên trạng thái và lịch sử. Không ghi lại lý do hoặc hủy một đơn đang chờ nếu mã đó rời danh sách sau thay đổi chính sách.</td></tr>
+<tr><td>FR-06 · Dữ liệu</td><td>Thêm so sánh theo bang và toàn kỳ. Không huấn luyện lại mô hình. Quyết định chọn đơn không được truy cập nhãn trễ hoặc ngày nhận.</td></tr>
+<tr><td>Vận hành · QA</td><td>Hướng dẫn trưởng ca đọc suất dành trước, thử lại hai ca liên tiếp. Khi cần quay lại, đặt tỷ trọng 0% từ ca mới, giữ bản chụp và nhật ký ca cũ.</td></tr>
+</table>
+<aside class="amber"><strong>Trạng thái.</strong> Đã thử thuật toán độc lập. Ứng dụng Streamlit vẫn chọn hoàn toàn theo điểm. Các thay đổi cấu hình, giải thích và lưu phiên bản ở trên mới là yêu cầu đề xuất.</aside><footer><span>ShipSense &nbsp; / &nbsp; Hồ sơ dự án mô phỏng</span><span>03 &nbsp; / &nbsp; 05</span></footer></article>
+<article><header><strong><svg viewBox="0 0 24 24" fill="none" stroke="#00766d" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>Ship<span>Sense</span></strong><span>Backlog và kiểm thử &nbsp; / &nbsp; CR-01 · Bằng chứng và khuyến nghị</span></header><div class="eyebrow">04 &nbsp; / &nbsp; So sánh chính sách trên cùng 1.925 lượt</div>
+<h2>Thêm 5 ca tại Minas Gerais, giảm 18 ca toàn kỳ</h2>
+<p>Quý II/2018 có 19.643 đơn và 820 ca trễ. Ở mức kiểm tra 10%, phương án dành trước 25% phân bổ tổng cộng 443 suất theo bang do làm tròn xuống từng ngày.</p>
+<table class="nums tight airy"><colgroup><col style="width:37%"><col style="width:21%"><col style="width:21%"><col></colgroup>
+<tr><th>Chỉ tiêu</th><th>Theo điểm</th><th>Dành 25%</th><th>Chênh lệch</th></tr>
+<tr><td>Số ca trễ phát hiện</td><td>250</td><td>232</td><td>−18</td></tr>
+<tr><td>Recall toàn kỳ</td><td>30,49%</td><td>28,29%</td><td>−2,20 đpt</td></tr>
+<tr><td>Minas Gerais · lượt / ca trễ</td><td>1 / 0</td><td>83 / 5</td><td>+82 / +5</td></tr>
+<tr><td>Bahia · lượt / ca trễ</td><td>363 / 69</td><td>342 / 67</td><td>−21 / −2</td></tr>
+<tr><td>Bang có đơn được chọn</td><td>22 / 27</td><td>22 / 27</td><td>0</td></tr>
+</table>
+<figcaption>Đpt là điểm phần trăm. Hai dòng địa phương minh họa sự dịch chuyển, không đại diện toàn bộ 27 đơn vị. Nguồn tổng hợp Olist · <code>insights/data/summary.csv</code> và <code>states.csv</code>.</figcaption>
+<h3>AC-07 · Kết quả bắt buộc ở lớp chọn đơn</h3>
+<p class="small">Với cùng dữ liệu và mức kiểm tra, chính sách mới phải trả đúng k mã duy nhất, q suất dành trước và thứ tự nhất quán. Ở tỷ trọng 0%, từng mã và vị trí phải khớp bản gốc.</p>
+<table class="tight airy"><colgroup><col style="width:15%"><col style="width:44%"><col></colgroup>
+<tr><th>Ca</th><th>Dữ liệu và thao tác</th><th>Kết quả đã xác minh</th></tr>
+<tr><td>CR-T01</td><td>40 đơn, 15 SP, 15 MG, 10 BA. Kiểm tra 10%, dành trước 25%.</td><td>k = 4, q = 1. MG thắng SP khi bằng phần dư do thứ tự mã.</td></tr>
+<tr><td>CR-T02</td><td>30 đơn, kiểm tra 10%, dành trước 25%.</td><td>k = 3, q = 0. Chọn đúng ba mã theo điểm.</td></tr>
+<tr><td>CR-T03</td><td>Đơn theo suất bang đồng thời nằm trong nhóm điểm cao nhất.</td><td>Chỉ lấy một lần. Đủ k mã, giữ nguyên cách phân xử điểm.</td></tr>
+<tr><td>CR-T04</td><td>Đặt tỷ trọng 0% và đối chiếu từng ngày với quy tắc hiện hành.</td><td>Danh sách và thứ tự khớp từng mã.</td></tr>
+</table>
+<p class="small airy"><strong>Đã kiểm tra.</strong> Cả bốn ca thuật toán đạt. CR-T01 đến 03 dùng dữ liệu dựng, CR-T04 đối chiếu 91 ngày ở cả ba mức kiểm tra. Kết quả trong <code>evidence/cr-01.txt</code>.</p><p class="small"><strong>UAT vận hành chưa chạy.</strong> CR-U01 kiểm tra hiển thị lý do chọn và quyền đổi tỷ trọng. CR-U02 kiểm tra quay về 0% khi sổ còn đơn chưa xử lý, bảo toàn lý do và phiên bản cũ.</p>
+<aside><strong>Khuyến nghị giữ chính sách hiện tại.</strong> Cùng 22 bang có lượt, tổng số ca phát hiện giảm. Ở mức kiểm tra 20%, phương án thử tìm 375 thay vì 373 ca. Đây là phân tích sau kiểm thử. Cần xác định trước mức đánh đổi chấp nhận được rồi xác minh trên một kỳ độc lập.</aside><footer><span>ShipSense &nbsp; / &nbsp; Hồ sơ dự án mô phỏng</span><span>04 &nbsp; / &nbsp; 05</span></footer></article>
+<article><header><strong><svg viewBox="0 0 24 24" fill="none" stroke="#00766d" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>Ship<span>Sense</span></strong><span>Backlog và kiểm thử &nbsp; / &nbsp; Bằng chứng UAT</span></header><div class="eyebrow">05 &nbsp; / &nbsp; Đối chiếu bản Streamlit</div>
+<h2>Mười kịch bản nghiệm thu mô phỏng</h2>
+<p>Dữ liệu mặc định ngày 15/05/2018, tỷ lệ 10%, nhật ký SQLite thử riêng. Trừ hai ca biên 02 và 03, các kịch bản có thêm kiểm tra trình duyệt. Bằng chứng dưới đây của ứng dụng Streamlit gốc, tách biệt với bản mẫu tương tác trên web và CR-01.</p>
+<table class="tight airy">
+<colgroup><col style="width:17%"><col style="width:32%"><col style="width:41%"><col></colgroup>
+<tr><th>Kịch bản</th><th>Điều cần kiểm tra</th><th>Kết quả quan sát</th><th>Kết luận</th></tr>
+<tr><td>UAT-01<br>AC-01</td><td>Đổi mức 5%, 10%, 20% với 348 đơn. Chọn ngày 01/04.</td><td>Lần lượt 17, 34, 69 lượt. Mặc định 10%. Ngày 01/04 có 20 lượt ở mức 10%.</td><td>Đạt</td></tr>
+<tr><td>UAT-02<br>AC-01</td><td>113 mã khác nhau, 9 mã và dữ liệu trùng.</td><td>10% được 11 mã duy nhất và 0 lượt ở mẫu 9 mã. Từ chối đầu vào trùng.</td><td>Đạt</td></tr>
+<tr><td>UAT-03<br>AC-01</td><td>Điểm trùng ở hạng 11 và 12. Thay đổi điểm ở chữ số cuối.</td><td>Ưu tiên hạn, thời điểm đặt, mã. Điểm 0,500000001 cao hơn 0,5 dù hiển thị như nhau.</td><td>Đạt</td></tr>
+<tr><td>UAT-04<br>AC-02</td><td>Mở hạng 1 và kiểm tra dữ liệu trả về.</td><td>SP → MA, hạn 04/06, dự phòng 0. Không trả ngày nhận hoặc nhãn thực.</td><td>Đạt</td></tr>
+<tr><td>UAT-05<br>AC-03</td><td>Ghi nhận đơn đã kiểm tra khi ghi chú trống, tải lại.</td><td>Trạng thái được lưu cho đúng mã. Danh sách vẫn gồm 34 đơn.</td><td>Đạt</td></tr>
+<tr><td>UAT-06<br>AC-04</td><td>Thử lý do chỉ có khoảng trắng, dài 500 và 501 ký tự.</td><td>Chấp nhận 500. Từ chối rỗng và 501. Cắt khoảng trắng ở hai đầu lý do.</td><td>Đạt</td></tr>
+<tr><td>UAT-07<br>AC-04, 05</td><td>Chuyển hạng 20, hạ tỷ lệ còn 5%, tải lại và đổi ngày.</td><td>Đơn không còn trong 17 lượt. Bàn giao vẫn có đơn và lý do ban đầu.</td><td>Đạt</td></tr>
+<tr><td>UAT-08<br>AC-05</td><td>Thử kết luận trống rồi nhập kết luận hợp lệ.</td><td>Từ chối nội dung trống. Lưu được kết luận và vẫn đọc được lý do chuyển.</td><td>Đạt</td></tr>
+<tr><td>UAT-09<br>AC-03–05</td><td>Hai cửa sổ gửi cùng đơn. Thử xử lý trước bước chuyển.</td><td>Chặn bản ghi thứ hai và kết luận sai thứ tự, giữ nguyên sự kiện đầu.</td><td>Đạt</td></tr>
+<tr><td>UAT-10<br>AC-06</td><td>Đối chiếu cùng 34 lượt trong ngày và 1.925 lượt trong quý.</td><td>Ngày 15/05 có 38 đơn trễ. ShipSense tìm 9, gần hạn 3, kỳ vọng ngẫu nhiên 3,7.</td><td>Đạt</td></tr>
+</table>
+<h3>Phạm vi bằng chứng</h3>
+<p class="small">Tệp <code>uat-evidence.csv</code> nối điều kiện đầu vào, thao tác, kỳ vọng và quan sát. Hai trích đoạn <code>evidence/pytest.txt</code> và <code>evidence/chromium.txt</code> ghi nhận lần chạy gốc trên Linux, Python 3.12.14, Chromium 156. Kiểm thử UAT là một phần của 30 kiểm thử tự động của dự án gốc.</p>
+<aside><strong>Chưa xác nhận.</strong> Chưa có người dùng thật ký duyệt, thử tải cao hoặc thử đa máy. Trước thí điểm cần kiểm tra phân quyền, lưu vết theo người dùng và cách khôi phục sau sự cố.</aside><footer><span>ShipSense &nbsp; / &nbsp; Hồ sơ dự án mô phỏng</span><span>05 &nbsp; / &nbsp; 05</span></footer></article></body></html>

@@ -1,0 +1,32 @@
+name: ShipSense Windows checks
+on:
+  push:
+    branches: [shipsense-validation]
+    paths:
+      - 'shipsense/**'
+      - '.github/workflows/shipsense-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python and Chromium dependencies
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 pytest==9.0.2 playwright==1.62.0
+          python -m playwright install chromium
+      - name: Test ranking and historical features
+        working-directory: shipsense/source
+        run: python -m pytest -q tests/test_features.py tests/test_ranking.py
+      - name: Verify the portfolio demo
+        run: python shipsense/validation/check_demo.py

@@ -18,6 +18,30 @@ const skills = [
 
 const projects = [
   {
+    "slug": "shipsense",
+    "category": "logistics",
+    "title": "ShipSense",
+    "tags": "Giao hàng · BRD · UAT · Power BI|Delivery · BRD · UAT · Power BI",
+    "question": "Mỗi ngày chỉ kiểm tra được 10% số đơn. Đội vận hành nên chọn đơn nào trước?|Which orders should the team review when it can only check 10% each day?",
+    "overview": "Trong bản portfolio phát triển từ đồ án nhóm môn Khai thác dữ liệu, tôi mô hình hóa quy trình chọn đơn và bàn giao cho trưởng ca, đặc tả yêu cầu rồi kiểm chứng cách xếp hạng trên dữ liệu Olist. Hồ sơ gồm nguyên mẫu tương tác, ma trận truy vết và phân tích đề xuất thay đổi.|For this portfolio edition of a group data mining project, I mapped order selection and escalation, defined requirements and evaluated the ranking on historical Olist data. The case includes an interactive prototype, a traceability matrix and a change impact assessment.",
+    "metrics": [
+      ["1.925|1,925","Lượt kiểm tra|Reviews"],
+      ["250 / 820","Ca trễ tìm thấy|Late orders found"],
+      ["30,49%|30.49%","Recall"]
+    ],
+    "heading": "Từ yêu cầu đến kiểm thử|From requirements to tests",
+    "examples": [
+      ["Nếu ca giảm người, đơn đã bàn giao có bị mất?|What if the shift loses capacity?", "Ngày 15/05/2018, hạ hạn mức từ 10% xuống 5% khiến danh sách giảm từ 34 xuống 17 đơn. Đơn hạng 20 vẫn phải ở mục Bàn giao với lý do ban đầu. Yêu cầu FR-05 được kiểm tra qua UAT-07 và UAT-08.|On 15 May 2018, cutting the review rate from 10% to 5% shortened the list from 34 to 17 orders. The order ranked 20th had to stay in the handoff queue with its original reason. UAT-07 and UAT-08 check requirement FR-05."],
+      ["Đo hiệu quả thế nào?|How was performance measured?", "Trong quý II/2018, xếp theo rủi ro tìm thấy 250 ca trễ so với 63 ca khi ưu tiên hạn giao gần nhất, cùng 1.925 lượt. Kết quả mô phỏng còn bỏ sót 570 ca.|In Q2 2018, risk ranking surfaced 250 late orders versus 63 for earliest due date with the same 1,925 reviews. The simulation still missed 570 late orders."],
+      ["Có nên dành lượt theo bang?|Should we reserve slots by state?", "Dành trước 25% số lượt mỗi ngày theo sản lượng từng bang giúp phát hiện thêm 5 ca ở Minas Gerais nhưng tổng số ca tìm thấy giảm 18. Tôi đề xuất thử trên giai đoạn mới trước khi đổi quy tắc.|Reserving 25% of daily slots by state volume found five more late orders in Minas Gerais but 18 fewer overall. I recommend a fresh time-based evaluation before changing policy."]
+    ],
+    "conclusion": "Xếp hạng giúp tập trung lượt kiểm tra. Cần thử nghiệm thực địa để biết bao nhiêu đơn có thể được giao đúng hạn nhờ can thiệp.|Ranking helps target reviews. A field trial would be needed to measure how often intervention prevents a delay.",
+    "pdf": "Case-study.pdf",
+    "cover": "shipsense",
+    "repository": "Dehan-Portfolio/tree/main/shipsense",
+    "diagrams": []
+  },
+  {
     "slug": "mekong-shrimp-foods",
     "category": "logistics",
     "title": "Mekong Shrimp Foods",
