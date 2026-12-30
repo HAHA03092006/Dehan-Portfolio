@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="ShipSense_TO_BE" targetNamespace="https://shipsense.local/bpmn">
+  <bpmn:collaboration id="Collab">
+    <bpmn:participant id="Pool" processRef="Process" name="Kiểm tra đơn hàng"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lead" name="Trưởng ca">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Rate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>LeadEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Escalate</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="App" name="ShipSense">
+        <bpmn:flowNodeRef>Order</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Limit</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Staff" name="Nhân viên">
+        <bpmn:flowNodeRef>Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Log</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Cuối ngày">
+      <bpmn:outgoing>From_Start_to_Rate</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Rate" name="Chọn ngày và mức kiểm tra">
+      <bpmn:incoming>From_Start_to_Rate</bpmn:incoming>
+      <bpmn:outgoing>From_Rate_to_Order</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Order" name="Xếp hạng rủi ro">
+      <bpmn:incoming>From_Rate_to_Order</bpmn:incoming>
+      <bpmn:outgoing>From_Order_to_Limit</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Limit" name="Lấy K đơn ưu tiên">
+      <bpmn:incoming>From_Order_to_Limit</bpmn:incoming>
+      <bpmn:outgoing>From_Limit_to_Review</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Review" name="Kiểm tra từng đơn">
+      <bpmn:incoming>From_Limit_to_Review</bpmn:incoming>
+      <bpmn:outgoing>From_Review_to_Check</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Check" name="Cần hỗ trợ?">
+      <bpmn:incoming>From_Review_to_Check</bpmn:incoming>
+      <bpmn:outgoing>From_Check_to_Log</bpmn:outgoing>
+      <bpmn:outgoing>From_Check_to_Escalate</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Log" name="Lưu kết quả">
+      <bpmn:incoming>From_Check_to_Log</bpmn:incoming>
+      <bpmn:outgoing>From_Log_to_End</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="LeadEnd">
+      <bpmn:incoming>From_Escalate_to_LeadEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Escalate" name="Nhận đơn kèm lý do">
+      <bpmn:incoming>From_Check_to_Escalate</bpmn:incoming>
+      <bpmn:outgoing>From_Escalate_to_LeadEnd</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End">
+      <bpmn:incoming>From_Log_to_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="From_Start_to_Rate" sourceRef="Start" targetRef="Rate"/>
+    <bpmn:sequenceFlow id="From_Rate_to_Order" sourceRef="Rate" targetRef="Order"/>
+    <bpmn:sequenceFlow id="From_Order_to_Limit" sourceRef="Order" targetRef="Limit"/>
+    <bpmn:sequenceFlow id="From_Limit_to_Review" sourceRef="Limit" targetRef="Review"/>
+    <bpmn:sequenceFlow id="From_Review_to_Check" sourceRef="Review" targetRef="Check"/>
+    <bpmn:sequenceFlow id="From_Check_to_Log" sourceRef="Check" targetRef="Log" name="Không"/>
+    <bpmn:sequenceFlow id="From_Log_to_End" sourceRef="Log" targetRef="End"/>
+    <bpmn:sequenceFlow id="From_Check_to_Escalate" sourceRef="Check" targetRef="Escalate" name="Có, ghi lý do"/>
+    <bpmn:sequenceFlow id="From_Escalate_to_LeadEnd" sourceRef="Escalate" targetRef="LeadEnd"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" bioc:stroke="#123345" bioc:fill="#ffffff" isHorizontal="true">
+        <dc:Bounds x="30" y="30" width="858" height="390"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lead_di" bpmnElement="Lead" bioc:stroke="#123345" bioc:fill="#ffffff" isHorizontal="true">
+        <dc:Bounds x="60" y="30" width="828" height="135"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="App_di" bpmnElement="App" bioc:stroke="#123345" bioc:fill="#ffffff" isHorizontal="true">
+        <dc:Bounds x="60" y="165" width="828" height="120"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Staff_di" bpmnElement="Staff" bioc:stroke="#123345" bioc:fill="#ffffff" isHorizontal="true">
+        <dc:Bounds x="60" y="285" width="828" height="135"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start" bioc:stroke="#123345" bioc:fill="#d1faef">
+        <dc:Bounds x="107" y="78" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="88" y="119" width="74" height="21"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Rate_di" bpmnElement="Rate" bioc:stroke="#123345" bioc:fill="#ffffff">
+        <dc:Bounds x="182" y="63" width="126" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Order_di" bpmnElement="Order" bioc:stroke="#123345" bioc:fill="#dcf5f2">
+        <dc:Bounds x="182" y="192" width="126" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Limit_di" bpmnElement="Limit" bioc:stroke="#123345" bioc:fill="#dcf5f2">
+        <dc:Bounds x="341" y="192" width="120" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Review_di" bpmnElement="Review" bioc:stroke="#123345" bioc:fill="#ffffff">
+        <dc:Bounds x="341" y="318" width="120" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check" bioc:stroke="#123345" bioc:fill="#fff0cb" isMarkerVisible="true">
+        <dc:Bounds x="528" y="329" width="44" height="44"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="505" y="378" width="90" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Log_di" bpmnElement="Log" bioc:stroke="#123345" bioc:fill="#ffffff">
+        <dc:Bounds x="646" y="318" width="122" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LeadEnd_di" bpmnElement="LeadEnd" bioc:stroke="#123345" bioc:fill="#e7eff5">
+        <dc:Bounds x="813" y="78" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Escalate_di" bpmnElement="Escalate" bioc:stroke="#123345" bioc:fill="#ffffff">
+        <dc:Bounds x="644" y="63" width="126" height="66"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End" bioc:stroke="#123345" bioc:fill="#e7eff5">
+        <dc:Bounds x="813" y="333" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="From_Start_to_Rate_di" bpmnElement="From_Start_to_Rate" bioc:stroke="#214355">
+        <di:waypoint x="143" y="96"/>
+        <di:waypoint x="182" y="96"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Rate_to_Order_di" bpmnElement="From_Rate_to_Order" bioc:stroke="#214355">
+        <di:waypoint x="245" y="129"/>
+        <di:waypoint x="245" y="192"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Order_to_Limit_di" bpmnElement="From_Order_to_Limit" bioc:stroke="#214355">
+        <di:waypoint x="308" y="225"/>
+        <di:waypoint x="341" y="225"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Limit_to_Review_di" bpmnElement="From_Limit_to_Review" bioc:stroke="#214355">
+        <di:waypoint x="401" y="258"/>
+        <di:waypoint x="401" y="318"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Review_to_Check_di" bpmnElement="From_Review_to_Check" bioc:stroke="#214355">
+        <di:waypoint x="461" y="351"/>
+        <di:waypoint x="528" y="351"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Check_to_Log_di" bpmnElement="From_Check_to_Log" bioc:stroke="#214355">
+        <di:waypoint x="572" y="351"/>
+        <di:waypoint x="646" y="351"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="583" y="329" width="48" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Log_to_End_di" bpmnElement="From_Log_to_End" bioc:stroke="#214355">
+        <di:waypoint x="768" y="351"/>
+        <di:waypoint x="813" y="351"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Check_to_Escalate_di" bpmnElement="From_Check_to_Escalate" bioc:stroke="#214355">
+        <di:waypoint x="550" y="329"/>
+        <di:waypoint x="550" y="151"/>
+        <di:waypoint x="707" y="151"/>
+        <di:waypoint x="707" y="129"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="558" y="219" width="82" height="17"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="From_Escalate_to_LeadEnd_di" bpmnElement="From_Escalate_to_LeadEnd" bioc:stroke="#214355">
+        <di:waypoint x="770" y="96"/>
+        <di:waypoint x="813" y="96"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

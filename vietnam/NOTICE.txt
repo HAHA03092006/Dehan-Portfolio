@@ -1,0 +1,15 @@
+Dữ liệu Xe dù trong thư mục vietnam
+
+Tác giả nguồn: Huỳnh Quang Lộc.
+Tên nguồn: Xe dù - Ho Chi Minh City delivery service Dataset.
+Nơi công bố: Kaggle, phiên bản 6, cập nhật ngày 16/09/2024.
+https://www.kaggle.com/datasets/hunhquanglc/xe-d-ho-chi-minh-city-delivery-service-dataset/versions/6
+Giấy phép áp dụng cho dữ liệu nguồn: Apache License, Version 2.0.
+Xem LICENSE-XE-DU.txt hoặc https://www.apache.org/licenses/LICENSE-2.0
+
+ShipSense đã sửa đổi dữ liệu nguồn để tạo orders_vn.csv và các kết quả
+dẫn xuất. Các thay đổi gồm bỏ trường nhận diện, cấp mã mới theo thứ tự
+thời gian, chuyển UTC sang giờ Việt Nam, mã hóa ô lưới và phân nhóm
+khoảng cách. Các tệp kết quả bổ sung đặc trưng, điểm và nhãn phân tích.
+Mã nguồn của quy trình chuyển đổi nằm trong prepare.py và experiment.py.
+Tác giả dữ liệu không tham gia kiểm định các kết luận của ShipSense.

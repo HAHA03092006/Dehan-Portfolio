@@ -1,0 +1,13 @@
+scenario,selection,n_orders,n_late
+olist_daily,both,154,5
+olist_daily,risk_only,1771,237
+olist_daily,due_only,1771,58
+olist_daily,neither,15947,520
+vn_daily,both,22,15
+vn_daily,risk_only,42,20
+vn_daily,due_only,42,22
+vn_daily,neither,754,226
+vn_rolling,both,23,15
+vn_rolling,risk_only,41,18
+vn_rolling,due_only,41,21
+vn_rolling,neither,755,229

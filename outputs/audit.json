@@ -1,0 +1,30 @@
+{
+  "orders": 99441,
+  "delivered_status": 96478,
+  "order_items": 112650,
+  "sellers": 3095,
+  "customers": 99441,
+  "eligible": 96470,
+  "multi_seller": 1275,
+  "late": 6534,
+  "first_order": "2016-09-15 12:16:38",
+  "last_order": "2018-08-29 15:00:37",
+  "selected_model": "forest",
+  "with_slack": 1,
+  "seed": 42,
+  "feature_names": [
+    "origin_state",
+    "destination_state",
+    "days_to_due",
+    "item_count",
+    "freight_value",
+    "slack_days"
+  ],
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3"
+  }
+}

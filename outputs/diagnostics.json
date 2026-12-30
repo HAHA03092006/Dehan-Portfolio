@@ -1,0 +1,53 @@
+{
+  "q1_all_purchases": {
+    "n_orders": 20627,
+    "n_late": 2657
+  },
+  "q1_delivered_after_march": {
+    "n_orders": 3845,
+    "n_late": 1499
+  },
+  "q2_10pct_by_month": {
+    "2018-04": {
+      "n_orders": 6798,
+      "n_late": 306,
+      "n_selected": 667,
+      "random": 30.069493348748768,
+      "due": 20,
+      "risk": 110
+    },
+    "2018-05": {
+      "n_orders": 6749,
+      "n_late": 443,
+      "n_selected": 662,
+      "random": 43.497348956099465,
+      "due": 35,
+      "risk": 105
+    },
+    "2018-06": {
+      "n_orders": 6096,
+      "n_late": 71,
+      "n_selected": 596,
+      "random": 6.957126712222848,
+      "due": 8,
+      "risk": 27
+    }
+  },
+  "q2_10pct_risk_vs_due": {
+    "more": 60,
+    "same": 27,
+    "less": 4
+  },
+  "q2_10pct_paired_bootstrap": {
+    "days_per_block": 7,
+    "n_blocks": 13,
+    "seed": 42,
+    "n_draws": 10000,
+    "n_valid": 10000,
+    "recall_gap_risk_minus_due": 0.21829268292682927,
+    "percentiles_2.5_97.5": [
+      0.1704543233349918,
+      0.28434196944673823
+    ]
+  }
+}
