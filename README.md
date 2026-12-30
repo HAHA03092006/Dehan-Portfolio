@@ -1,10 +1,16 @@
 # ShipSense · Ưu tiên kiểm tra đơn có nguy cơ giao trễ
 
+**[Mở ShipSense trên trình duyệt](https://haha03092006.github.io/Dehan-Portfolio/shipsense-uth/)** · Dùng trên máy tính hoặc điện thoại, không cần tài khoản.
+
 Mỗi ngày chỉ đủ người kiểm tra 10% đơn mới. Chọn theo hạn giao hay theo điểm rủi ro sẽ tìm được nhiều đơn trễ hơn? ShipSense đặt hai cách chọn vào cùng một hạn mức, đối chiếu trên Olist tại Brazil và huấn luyện lại với dữ liệu giao hàng theo giờ tại TP.HCM.
 
 ![Giao diện kiểm tra đơn, tuyến vận chuyển và phiếu xử lý](figures/04_ung_dung.png)
 
-## Mở bản trình diễn
+## Dùng thử trên GitHub Pages
+
+Bản công khai dùng cùng điểm và thứ tự kiểm tra với bản Streamlit. Có 91 ngày kiểm thử Olist và ngày minh họa 20/03/2017. Phần phân tích có cả kết quả của Xe dù tại TP.HCM. Nhật ký mô phỏng lưu riêng trong trình duyệt, không gửi thông báo và không đồng bộ giữa các thiết bị. Chọn **Xuất CSV** để chia sẻ, chỉ nhập ghi chú giả lập.
+
+## Chạy Streamlit trên máy cá nhân
 
 Dùng **nhánh `shipsense-uth`** của đồ án. Tải [ZIP của đúng nhánh](https://github.com/HAHA03092006/Dehan-Portfolio/archive/refs/heads/shipsense-uth.zip) rồi giải nén. Trên Windows có Python 3.12, mở `CHAY_SHIPSENSE.cmd`. Lần đầu cần mạng để cài thư viện. Hoặc dùng các lệnh sau trong thư mục chứa `app.py`.
 
@@ -57,6 +63,18 @@ Nếu Kaggle yêu cầu đăng nhập, tải [Olist v2](https://www.kaggle.com/d
 | Sơ đồ quy trình có thể chỉnh sửa | [BPMN](docs/BPMN) |
 | Đối chiếu số liệu | [Olist](outputs/policy_metrics.csv) · [Xe dù](vietnam/metrics.csv) · [Thời gian cảnh báo](outputs/vn_warning_time.csv) |
 | Kiểm thử | [Pytest và thử nghiệm trình duyệt](tests) |
+
+## Tạo lại bản GitHub Pages
+
+Sau khi cài các gói Python, chạy từ thư mục chứa `app.py`.
+
+```sh
+python tools/build_pages.py
+python -m pytest -q tests/test_web.py
+python -m http.server 8317 --directory dist --bind 127.0.0.1
+```
+
+Mở [bản trên máy](http://127.0.0.1:8317/shipsense-uth/). Tệp [build_pages.py](tools/build_pages.py) tạo riêng thư mục `dist/shipsense-uth/` từ [web](web), [ui](ui) và các bảng điểm. Chỉ 3.911 mã rút gọn thuộc danh sách ưu tiên tối đa 20% được đưa vào web. Mỗi mức thấp hơn lấy đúng số đơn đầu danh sách đã xếp hạng. Bản phát hành nằm ở [thư mục shipsense-uth của nhánh main](https://github.com/HAHA03092006/Dehan-Portfolio/tree/main/shipsense-uth).
 
 ## Nguồn và phạm vi chia sẻ
 

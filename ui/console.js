@@ -313,7 +313,10 @@ export default function (component) {
       button('guide', 'Hướng dẫn', 'book', 'support') +
       '<div class="local">' +
       svg('database', 18) +
-      '<div><b>Dữ liệu cục bộ</b><small>Mô phỏng ngoại tuyến</small></div></div></div></aside>'
+      (d.web ? '<div><b>Bản dùng thử</b><small>' +
+        (d.persistent ? 'Lưu trên trình duyệt' : 'Chỉ lưu trong thẻ này') + '</small></div>'
+        : '<div><b>Dữ liệu cục bộ</b><small>Mô phỏng ngoại tuyến</small></div>') +
+      '</div></div></aside>'
     );
   }
   const heading = (title, sub, controls) =>
@@ -550,7 +553,8 @@ export default function (component) {
       ) +
       label(
         'Ghi chú',
-        '<textarea id="note" maxlength="500" placeholder="Nhập ghi chú hoặc lý do chuyển...">' +
+        '<textarea id="note" maxlength="500" placeholder="' +
+          (d.web ? 'Ghi chú mô phỏng, chỉ lưu trên trình duyệt' : 'Nhập ghi chú hoặc lý do chuyển...') + '">' +
           esc(note) +
           '</textarea>',
       ) +
@@ -686,12 +690,25 @@ export default function (component) {
       '</span></div>'
     );
   }
+  function webGuide() {
+    if (!d.web) return '';
+    return `<h3>Dùng thử trên GitHub Pages</h3>
+      <p>92 ngày đơn hàng đã được chấm điểm trước. Nhật ký chỉ có trên trình duyệt này.
+      Hãy dùng ghi chú giả lập. Để chia sẻ với nhóm, chọn Xuất CSV.</p>
+      <h3>Dữ liệu và mã nguồn</h3>
+      <p><a href="https://github.com/HAHA03092006/Dehan-Portfolio/tree/shipsense-uth" target="_blank" rel="noopener">Mã nguồn và hướng dẫn chạy</a></p>
+      <p><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Olist</a> · Mã rút gọn, dữ liệu đã lọc và xếp hạng theo
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+      <p>Xe dù · Huỳnh Quang Lộc · <a href="./NOTICE.txt" target="_blank" rel="noopener">Nguồn và thay đổi</a> ·
+      <a href="./LICENSE-XE-DU.txt" target="_blank" rel="noopener">Apache 2.0</a>.</p>
+      <p>Bản đồ Natural Earth · Phông Inter <a href="./assets/OFL.txt" target="_blank" rel="noopener">OFL 1.1</a>.</p>`;
+  }
   function popup() {
     if (s.overlay === 'guide')
       return (
         '<div class="modal"><div class="dialog guide"><div class="sheet-head"><h2>Hướng dẫn ShipSense</h2>' +
         button('close', '', 'close', 'square', 'Đóng') +
-        '</div><h3>Lập danh sách</h3><p>Chọn ngày và tỷ lệ kiểm tra tối đa. Số lượt được làm tròn xuống mỗi ngày. Mức 10% của ngày 20/03/2017 cho 11 trên 113 đơn. Khi bằng điểm, ưu tiên hạn sớm, giờ đặt sớm rồi mã tăng dần.</p><h3>Đọc điểm và dự phòng</h3><p>Điểm rủi ro trên thang 100 chỉ dùng để xếp hạng. Thanh bên cạnh thể hiện tỷ lệ so với điểm cao nhất trong ngày. Dự phòng là số ngày tới hạn trừ trung vị thời gian giao tuyến. Bản đồ nối vùng gửi với vùng nhận, không phải lộ trình GPS.</p><h3>Xử lý từng đơn</h3><p>Chọn một dòng để mở phiếu. Chuyển trưởng ca cần có lý do. Nhật ký lưu tại máy, không gửi thông báo ra ngoài. Xuất CSV luôn lấy trọn danh sách ưu tiên dù đang bật bộ lọc.</p><h3>Đối chiếu kết quả</h3><p>Recall tính số đơn trễ phát hiện trên tổng số đơn trễ. Precision chia số đơn trễ phát hiện cho tổng lượt kiểm tra. Mỗi mô hình được huấn luyện riêng cho từng bộ dữ liệu.</p></div></div>'
+        '</div><h3>Lập danh sách</h3><p>Chọn ngày và tỷ lệ kiểm tra tối đa. Số lượt được làm tròn xuống mỗi ngày. Mức 10% của ngày 20/03/2017 cho 11 trên 113 đơn. Khi bằng điểm, ưu tiên hạn sớm, giờ đặt sớm rồi mã tăng dần.</p><h3>Đọc điểm và dự phòng</h3><p>Điểm rủi ro trên thang 100 chỉ dùng để xếp hạng. Thanh bên cạnh thể hiện tỷ lệ so với điểm cao nhất trong ngày. Dự phòng là số ngày tới hạn trừ trung vị thời gian giao tuyến. Bản đồ nối vùng gửi với vùng nhận, không phải lộ trình GPS.</p><h3>Xử lý từng đơn</h3><p>Chọn một dòng để mở phiếu. Chuyển trưởng ca cần có lý do. Nhật ký lưu tại máy, không gửi thông báo ra ngoài. Xuất CSV luôn lấy trọn danh sách ưu tiên dù đang bật bộ lọc.</p><h3>Đối chiếu kết quả</h3><p>Recall tính số đơn trễ phát hiện trên tổng số đơn trễ. Precision chia số đơn trễ phát hiện cho tổng lượt kiểm tra. Mỗi mô hình được huấn luyện riêng cho từng bộ dữ liệu.</p>' + webGuide() + '</div></div>'
       );
     if (s.overlay !== 'calendar') return '';
     const months = [...new Set(allDates.map((i) => i.slice(0, 7)))],

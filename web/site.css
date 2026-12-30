@@ -1,0 +1,9 @@
+body { margin: 0; background: #f5f7fc; }
+.boot { padding: 29vh 20px 0; text-align:center; }
+.boot h1 { margin: 12px 0; }
+.boot p { margin-bottom: 16px; }
+a { color: #204ebd; text-underline-offset: 3px; }
+a:hover { color: #122f8a; }
+.guide a { display: inline-block; }
+.guide h3 { margin-bottom: 4px; }
+.guide p { line-height: 1.65; }

@@ -17,3 +17,5 @@ outputs/new_orders_example.csv
 outputs/predictions_example.csv
 uds-orders*.csv
 .DS_Store
+
+dist/
